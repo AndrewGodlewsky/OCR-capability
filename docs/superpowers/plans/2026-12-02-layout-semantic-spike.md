@@ -10,6 +10,10 @@
 
 **Spec:** [Layout/semantic design](../specs/2026-12-02-layout-semantic-spike-design.md). [Plain-language recommendation](../../next-spike.md). Read both before implementation.
 
+## Current implementation progress
+
+The owner requested starting implementation. The [first-build report](../../spike2-first-build.md) records a runnable, one-page scalar-only Docling/NuExtract batch increment and a two-image Qwen control. Portions of Tasks 1/2/4/5 are present; no whole task below is marked complete. Paddle admission, full structural contracts, rows/packets, general schema mapping, comparison/calibration and service promotion remain pending. The registry stays planned, with separate foundation CI. Preserve failed v0 observations and the Tesseract native-DNS finding.
+
 ## Global constraints
 
 - Preserve current strict/best-effort defaults and original frozen benchmarks. New experiment IDs, source/model/prompt/schema/truth/code hashes and unique output paths are mandatory.
@@ -67,7 +71,7 @@ The coordinator preserves the existing `request_schema`/`compile_schema` admissi
 
 **Consumes:** research pins/rights evidence and the design's ceilings. **Produces:** locked provider images, trusted artifact inventories and validated configuration records.
 
-- [ ] Write failing tests `test_missing_asset_fails_before_opening_document`, `test_changed_projector_or_template_rejected`, `test_unknown_provider_or_url_rejected`: no document read or network fallback may occur.
+- [x] Write failing tests `test_missing_asset_fails_before_opening_document`, `test_changed_projector_or_template_rejected`, `test_unknown_provider_or_url_rejected`: no document read or network fallback may occur.
 - [ ] Select exact artifact files and licenses for Docling, reduced Paddle, NuExtract2B and Qwen2B; resolve the NuExtract GGUF card's provenance discrepancy before using it. Record any candidate that cannot clear the gate. Do not silently adopt restricted alternative weights.
 - [ ] Implement setup-only provisioning and separate locks. Pin full dependency/native inventories and image identities; retain notices. Attempt built-in loaders with remote code disabled. Freeze local model paths and prompt/image budgets.
 - [ ] Build no-network CPU smoke images. Load a fictional one-page input under current and expanded profiles; record peak memory, initialization time, output validity and process termination. Pair correct decoder/projector artifacts; verify actual image use with two different fictional images and the same prompt. Kill the entire owned container/process tree at the deadline; test an engine that spawns a child and confirm no orphan survives.

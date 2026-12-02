@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "providers": {
+    "docling": [
+      {
+        "path": "docling-project--docling-layout-heron/README.md",
+        "url": "https://huggingface.co/docling-project/docling-layout-heron/resolve/8f39ad3c0b4c58e9c2d2c84a38465abf757272d8/README.md",
+        "sha256": "175700839bc7808eac6af1d0c23e4f483606ab2276fe01122f4093e61a1a65b6",
+        "size": 3219,
+        "license": "Apache-2.0"
+      },
+      {
+        "path": "docling-project--docling-layout-heron/config.json",
+        "url": "https://huggingface.co/docling-project/docling-layout-heron/resolve/8f39ad3c0b4c58e9c2d2c84a38465abf757272d8/config.json",
+        "sha256": "fdea30805ce2f5666b147fca941dcdd27ad468e27d6ed21902207d3da056a97d",
+        "size": 3268,
+        "license": "Apache-2.0"
+      },
+      {
+        "path": "docling-project--docling-layout-heron/model.safetensors",
+        "url": "https://huggingface.co/docling-project/docling-layout-heron/resolve/8f39ad3c0b4c58e9c2d2c84a38465abf757272d8/model.safetensors",
+        "sha256": "00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c",
+        "size": 171658996,
+        "license": "Apache-2.0"
+      },
+      {
+        "path": "docling-project--docling-layout-heron/preprocessor_config.json",
+        "url": "https://huggingface.co/docling-project/docling-layout-heron/resolve/8f39ad3c0b4c58e9c2d2c84a38465abf757272d8/preprocessor_config.json",
+        "sha256": "cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1",
+        "size": 444,
+        "license": "Apache-2.0"
+      },
+      {
+        "path": "docling-project--docling-models/README.md",
+        "url": "https://huggingface.co/docling-project/docling-models/resolve/fc0f2d45e2218ea24bce5045f58a389aed16dc23/README.md",
+        "sha256": "d17f233378eff1240b623b36da76ee8b40afcca05d505949713bf03f7e00822a",
+        "size": 3413,
+        "license": "CDLA-Permissive-2.0"
+      },
+      {
+        "path": "docling-project--docling-models/model_artifacts/tableformer/accurate/tableformer_accurate.safetensors",
+        "url": "https://huggingface.co/docling-project/docling-models/resolve/fc0f2d45e2218ea24bce5045f58a389aed16dc23/model_artifacts/tableformer/accurate/tableformer_accurate.safetensors",
+        "sha256": "2a7d6c924b3cd12fb99a09280ca9c33a89c5d60b93253617d2e088c1a40374d9",
+        "size": 212758388,
+        "license": "CDLA-Permissive-2.0"
+      },
+      {
+        "path": "docling-project--docling-models/model_artifacts/tableformer/accurate/tm_config.json",
+        "url": "https://huggingface.co/docling-project/docling-models/resolve/fc0f2d45e2218ea24bce5045f58a389aed16dc23/model_artifacts/tableformer/accurate/tm_config.json",
+        "sha256": "984e122ceb8ccf84d84c9d2882f6f2302a44b4f1e577babd6289892c36f3cffd",
+        "size": 7060,
+        "license": "CDLA-Permissive-2.0"
+      }
+    ],
+    "nuextract": [
+      {
+        "path": "nuextract/NuExtract-2.0-2B-Q8_0.gguf",
+        "url": "https://huggingface.co/numind/NuExtract-2.0-2B-GGUF/resolve/d038fea37fabeac3b790964dd3d2a5061dcbb110/NuExtract-2.0-2B-Q8_0.gguf",
+        "sha256": "764403bd8a6ac12f594f697f9e8690611acda18b20bfde547a24aac9e25c5531",
+        "size": 1646575904,
+        "license": "MIT"
+      },
+      {
+        "path": "nuextract/README.md",
+        "url": "https://huggingface.co/numind/NuExtract-2.0-2B-GGUF/resolve/d038fea37fabeac3b790964dd3d2a5061dcbb110/README.md",
+        "sha256": "0051fa5a440bbbe24333601fe62468d8f0463076404223069c7677808d628234",
+        "size": 7453,
+        "license": "MIT"
+      },
+      {
+        "path": "nuextract/mmproj-BF16.gguf",
+        "url": "https://huggingface.co/numind/NuExtract-2.0-2B-GGUF/resolve/d038fea37fabeac3b790964dd3d2a5061dcbb110/mmproj-BF16.gguf",
+        "sha256": "1dfecc4a9a2ed38443a746df8d5a120d8240bef3dfd535d462548c43a366a8fc",
+        "size": 1334666560,
+        "license": "MIT"
+      }
+    ],
+    "qwen": [
+      {
+        "path": "qwen/Qwen3VL-2B-Instruct-Q8_0.gguf",
+        "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/Qwen3VL-2B-Instruct-Q8_0.gguf",
+        "sha256": "1e8db19207c8ce0733ddd78c2eff8a9e22c27c82f4443df94c25792ed8fe04f2",
+        "size": 1834427424,
+        "license": "Apache-2.0"
+      },
+      {
+        "path": "qwen/README.md",
+        "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/README.md",
+        "sha256": "2f7f75122a301c7022d16f23c98023c1cc31aca3296fcb62b4e77999a3406421",
+        "size": 7855,
+        "license": "Apache-2.0"
+      },
+      {
+        "path": "qwen/mmproj-Qwen3VL-2B-Instruct-F16.gguf",
+        "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/mmproj-Qwen3VL-2B-Instruct-F16.gguf",
+        "sha256": "c3d5afbef5287953acd57b4043d2269456e5761a4eaccb3b71b062996970aea5",
+        "size": 819394848,
+        "license": "Apache-2.0"
+      }
+    ]
+  }
+}

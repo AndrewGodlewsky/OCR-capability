@@ -5,7 +5,7 @@ Each spike tests an extraction approach independently. Sharing a repository give
 ```text
 spikes/
   baseline/           implemented: Python project/lock, src, tests, deploy, Dockerfile
-  layout-semantic/    planned: research and implementation-plan entry point
+  layout-semantic/    first scalar-only batch increment; full experiment pending
 examples/            shared fictional PDFs, schemas and truth
 bench/               frozen public labels and historical baseline evaluation adapters
 evals/               baseline synthetic generator/scorer
@@ -15,7 +15,7 @@ models/              ignored existing baseline weights; future weights use spike
 artifacts/           ignored local data/results; future runs use artifacts/<spike>/<run-id>/
 ```
 
-`spikes/<id>/spike.json` is the command/status register. `planned` means no implementation or successful test claim. `implemented` requires a README, independent `pyproject.toml`/`uv.lock`, Dockerfile, and explicit build/test/audit commands. The root runner validates manifests, invokes argument arrays without a shell, runs from repository root even when invoked elsewhere, and propagates command failures. It is developer tooling for trusted repository manifests, not a sandbox for untrusted commands.
+`spikes/<id>/spike.json` is the command/status register. `planned` means the full experiment is not registered for the uniform command matrix. An explicitly documented implementation increment may have its own foundation checks while broader gates remain pending. `implemented` requires a README, independent `pyproject.toml`/`uv.lock`, Dockerfile, and explicit build/test/audit commands. The root runner validates manifests, invokes argument arrays without a shell, runs from repository root even when invoked elsewhere, and propagates command failures. It is developer tooling for trusted repository manifests, not a sandbox for untrusted commands.
 
 ## Daily commands
 

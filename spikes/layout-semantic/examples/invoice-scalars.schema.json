@@ -1,0 +1,11 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "documentReference": {"type": "string", "description": "The invoice number, not the invoice date"},
+    "sellingCompany": {"type": "string", "description": "The supplier or seller company name"},
+    "moneyCode": {"type": "string", "description": "The three-letter currency code"},
+    "unprintedPurchaseOrder": {"type": ["string", "null"], "description": "The purchase order number; empty if not printed"}
+  },
+  "required": ["documentReference", "sellingCompany", "moneyCode", "unprintedPurchaseOrder"]
+}

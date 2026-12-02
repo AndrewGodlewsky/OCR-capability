@@ -56,3 +56,19 @@ jobs:
       - run: python scripts/spikes.py run ${{ matrix.id }} evaluate
       - run: python scripts/spikes.py run ${{ matrix.id }} build-audit
       - run: python scripts/spikes.py run ${{ matrix.id }} privacy
+  layout-semantic-foundation:
+    # This is an implementation increment, not registration as a fully benchmarked spike.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.6"
+          python-version: "3.12"
+      - run: uv sync --project spikes/layout-semantic --frozen
+      - run: uv run --project spikes/layout-semantic ruff check spikes/layout-semantic
+      - run: uv run --project spikes/layout-semantic ruff format --check spikes/layout-semantic
+      - run: uv run --project spikes/layout-semantic pytest spikes/layout-semantic/tests -m "not integration" -q
+      - run: docker build -f spikes/layout-semantic/Dockerfile --target test -t docjson-layout-test .
+      - run: docker run --rm --network none --read-only --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges:true --tmpfs /tmp:rw,noexec,nosuid,size=536870912,mode=1777 --memory 4g --memory-swap 4g --cpus 4 --pids-limit 128 docjson-layout-test

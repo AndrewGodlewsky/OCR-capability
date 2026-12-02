@@ -55,3 +55,9 @@ This is stronger than choosing a local model, but it is not an enterprise securi
 Start the service with `docker compose up --build -d`, then open `http://localhost:8000`. Load a digital invoice example to show JSON and source evidence; load a scan to show the review outcome. These built-in examples demonstrate the workflow. Present the public benchmark alongside them so the easy demonstration is not mistaken for real-world accuracy.
 
 Supporting material: [full benchmark and per-document results](public-benchmark.md), [architecture](../architecture.md), [recorded decisions](../decisions.md), [remaining work](roadmap.md), and [verification](verification.md).
+
+## Next approach: first working build
+
+The second spike now has a local batch path that reads a PDF with a layout-aware parser and asks a small extraction model for caller-named fields. Initial fictional invoice checks recovered requested identifiers, supplier names and currency while leaving an absent purchase order blank. A separate image-model control read two different invoice numbers but added unwanted Markdown around its JSON.
+
+This is early engineering evidence, not a new accuracy benchmark. The initial version handles one page and string fields; complete line items, complex packets, varied supplier evaluation and confidence calibration remain unfinished. One mixed-page test recovered all row text but detected no table, showing why table completeness needs its own gate. The [build report](spike2-first-build.md) records exact measurements, failed attempts and privacy checks. Baseline remains available for comparison.

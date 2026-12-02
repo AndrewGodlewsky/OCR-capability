@@ -1,0 +1,216 @@
+{
+  "experiment": "layout-semantic-first-build-v1",
+  "cohort": "fictional seen development fixtures only; no public benchmark or holdout",
+  "observations": [
+    {
+      "run": "invoice-native-v0",
+      "kind": "PDF-to-JSON",
+      "data": {
+        "documentReference": null,
+        "sellingCompany": null,
+        "moneyCode": null,
+        "unprintedPurchaseOrder": null
+      },
+      "schema_valid": false,
+      "complete": false,
+      "payload": null,
+      "measurement": {
+        "seconds": 39.01982393000071,
+        "cgroup_peak_bytes": 3374170112
+      },
+      "total_seconds": 57.264999999984866,
+      "provenance": {
+        "arm": "docling-nuextract-scalar-v0",
+        "asset_manifest_sha256": "16fd8655c359b5d317e30e4d8f26a164bd34008b0b88b341ab27e175ac67cbac",
+        "parser_record_sha256": "7be346fc577eb050b52f702d5b96a96ae411c7878d8254f2188b7821c12ff041",
+        "schema_sha256": "9e7d9f3410542b50e57483c0c8c613f0bfb7db5d406e0e82a98b2b99518366da",
+        "prompt_sha256": "344cbd47e0292088f47c1d10e8c3f8c2ae49dd9593fe1818b6a2f8e6fd82e068",
+        "engine_inventory_sha256": "6325b62e68090c09749dd8ab67496c79bb0312d271cb0ee4f8a03f19f6a7ff87"
+      },
+      "runs": {
+        "parser": {
+          "container": "docjson-spike2-b25f0beb762d4d7bb1d4a4d97c582711",
+          "image": "sha256:5261dbcabec187f918c3e43dd1714fe04a0dc7f5f47d9b7c5af0189557124802",
+          "status": "completed",
+          "memory": "6g",
+          "cpus": 4,
+          "timeout_seconds": 600,
+          "cleanup_confirmed": true,
+          "exit_code": 0,
+          "seconds": 16.98399999999674
+        },
+        "semantic": {
+          "container": "docjson-spike2-fb05200169734f4e9f9694bb1029bedd",
+          "image": "sha256:aa6b9a2903720ced53d3c2e5e7e5373a4a02a45af8bcda63030391daedbcdf68",
+          "status": "completed",
+          "memory": "6g",
+          "cpus": 4,
+          "timeout_seconds": 582.7820000000065,
+          "cleanup_confirmed": true,
+          "exit_code": 0,
+          "seconds": 39.937999999994645
+        }
+      },
+      "raw_stop_type": "eos"
+    },
+    {
+      "run": "nuextract-prompt-v1",
+      "kind": "fixed-recognized-text diagnostic",
+      "data": {
+        "documentReference": "INV-00042",
+        "sellingCompany": "Harbor Parts Co.",
+        "moneyCode": "USD",
+        "unprintedPurchaseOrder": null
+      },
+      "schema_valid": true,
+      "complete": false,
+      "payload": null,
+      "measurement": {
+        "seconds": 77.46746826900198,
+        "cgroup_peak_bytes": 3373457408
+      },
+      "total_seconds": null,
+      "provenance": {
+        "arm": "docling-nuextract-scalar-v1",
+        "asset_manifest_sha256": "16fd8655c359b5d317e30e4d8f26a164bd34008b0b88b341ab27e175ac67cbac",
+        "parser_record_sha256": "7be346fc577eb050b52f702d5b96a96ae411c7878d8254f2188b7821c12ff041",
+        "schema_sha256": "9e7d9f3410542b50e57483c0c8c613f0bfb7db5d406e0e82a98b2b99518366da",
+        "prompt_sha256": "5011bc51899d3aca2df18d23270db734e390b85240b2e2ad545adca259eca571",
+        "engine_inventory_sha256": "6325b62e68090c09749dd8ab67496c79bb0312d271cb0ee4f8a03f19f6a7ff87"
+      },
+      "runs": null,
+      "raw_stop_type": "eos"
+    },
+    {
+      "run": "invoice-scanned-v1",
+      "kind": "PDF-to-JSON",
+      "data": {
+        "documentReference": "INV-00042",
+        "sellingCompany": "Harbor Parts Co.",
+        "moneyCode": "USD",
+        "unprintedPurchaseOrder": null
+      },
+      "schema_valid": true,
+      "complete": false,
+      "payload": null,
+      "measurement": {
+        "seconds": 41.0736125479998,
+        "cgroup_peak_bytes": 3373363200
+      },
+      "total_seconds": 60.094000000011874,
+      "provenance": {
+        "arm": "docling-nuextract-scalar-v1",
+        "asset_manifest_sha256": "16fd8655c359b5d317e30e4d8f26a164bd34008b0b88b341ab27e175ac67cbac",
+        "parser_record_sha256": "fefe1f84976f14d6f990fd33ec75e2ee2caa18a9611cb987687b21b4f398cb2c",
+        "schema_sha256": "9e7d9f3410542b50e57483c0c8c613f0bfb7db5d406e0e82a98b2b99518366da",
+        "prompt_sha256": "307261fea1cc089e5161e510060a1083e37da833b92dab8575ce38e23fd5c2ac",
+        "engine_inventory_sha256": "6325b62e68090c09749dd8ab67496c79bb0312d271cb0ee4f8a03f19f6a7ff87"
+      },
+      "runs": {
+        "parser": {
+          "container": "docjson-spike2-a3301821a70f4c5fa3b87ad96183c838",
+          "image": "sha256:49c69f5f8c5c3cb71596b83a7efc366668150369ee3cd65bd0587bf66eeced7c",
+          "status": "completed",
+          "memory": "4g",
+          "cpus": 4,
+          "timeout_seconds": 598.3280000000086,
+          "cleanup_confirmed": true,
+          "exit_code": 0,
+          "seconds": 16.25
+        },
+        "semantic": {
+          "container": "docjson-spike2-8aa9d752fdff4a8b88e60dc3a01c493c",
+          "image": "sha256:69c10c01421fb8b3f3bf9d70e1940d4aa30d48ce89f3fcf1e5e730b60a9a9dd4",
+          "status": "completed",
+          "memory": "4g",
+          "cpus": 4,
+          "timeout_seconds": 582.0780000000086,
+          "cleanup_confirmed": true,
+          "exit_code": 0,
+          "seconds": 42.094000000011874
+        }
+      },
+      "raw_stop_type": "eos"
+    },
+    {
+      "run": "invoice-mixed-v1-final",
+      "kind": "PDF-to-JSON",
+      "data": {
+        "documentReference": "INV-00042",
+        "sellingCompany": "Harbor Parts Co.",
+        "moneyCode": "USD",
+        "unprintedPurchaseOrder": null
+      },
+      "schema_valid": true,
+      "complete": false,
+      "payload": null,
+      "measurement": {
+        "seconds": 31.461140869996598,
+        "cgroup_peak_bytes": 2820263936
+      },
+      "total_seconds": 49.469000000011874,
+      "provenance": {
+        "arm": "docling-nuextract-scalar-v1",
+        "asset_manifest_sha256": "16fd8655c359b5d317e30e4d8f26a164bd34008b0b88b341ab27e175ac67cbac",
+        "parser_record_sha256": "5c56c5ce4e2612ee79a99475a0d372607db91f94b08a189e5b3961275e9215ac",
+        "schema_sha256": "9e7d9f3410542b50e57483c0c8c613f0bfb7db5d406e0e82a98b2b99518366da",
+        "prompt_sha256": "3ac553acb1dac56832fd9fd0b2b83cbab23007745b729150dfab7f402ab24136",
+        "engine_inventory_sha256": "6325b62e68090c09749dd8ab67496c79bb0312d271cb0ee4f8a03f19f6a7ff87"
+      },
+      "runs": {
+        "parser": {
+          "container": "docjson-spike2-e4bd16a7f6ff43be86b79b11961fd422",
+          "image": "sha256:f27ce16652727ffc933019b18ac829e55a2f726163d6fbacfecfe72bf36e1f41",
+          "status": "completed",
+          "memory": "4g",
+          "cpus": 4,
+          "timeout_seconds": 598.3120000000054,
+          "cleanup_confirmed": true,
+          "exit_code": 0,
+          "seconds": 15.344000000011874
+        },
+        "semantic": {
+          "container": "docjson-spike2-660abc3fc82b4d1480bb700d0f590dcb",
+          "image": "sha256:1771de11b74cdd85278308ab3bb91db36f7768613d23de114f0df352c9f5e053",
+          "status": "completed",
+          "memory": "4g",
+          "cpus": 4,
+          "timeout_seconds": 582.9059999999881,
+          "cleanup_confirmed": true,
+          "exit_code": 0,
+          "seconds": 32.203000000008615
+        }
+      },
+      "raw_stop_type": "eos"
+    }
+  ],
+  "qwen_image_control": {
+    "seconds": 42.1255539699996,
+    "peak_bytes": 3994882048,
+    "cases": [
+      {
+        "expected": "RED-9172",
+        "exact_json": false,
+        "input_tokens": 402,
+        "image_sha256": "ea93a8d552cb0ebfac1cdcb7a155f34c3bc02798bf2fd8fa9922fe3efa5625f3",
+        "observed_content": "```json\n{\"invoice_number\": \"RED-9172\"}\n```",
+        "finish_reason": "stop"
+      },
+      {
+        "expected": "BLUE-4836",
+        "exact_json": false,
+        "input_tokens": 402,
+        "image_sha256": "0787a033d0d0f35f34a311f0ab9293bacb588f98921cb42062ef88996f9c7239",
+        "observed_content": "```json\n{\"invoice_number\": \"BLUE-4836\"}\n```",
+        "finish_reason": "stop"
+      }
+    ]
+  },
+  "limitations": [
+    "small fictional fixture panel",
+    "some runs overlapped other development work; no latency distribution claim",
+    "scalar strings only; no complete table/packet scoring",
+    "raw failure v0 retained",
+    "all outputs require review; no calibrated probabilities"
+  ]
+}

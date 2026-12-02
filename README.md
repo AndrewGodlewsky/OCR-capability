@@ -3,7 +3,7 @@
 A monorepo for independently built and tested PDF-to-JSON spikes. [Spike catalogue](spikes/README.md) and [monorepo guide](docs/monorepo.md).
 
 - **[Baseline](spikes/baseline/README.md): implemented.** The existing local service and measured results described below.
-- **[Layout + semantic extraction](spikes/layout-semantic/README.md): planned.** Its own project location; no replacement model implementation or accuracy claim yet.
+- **[Layout + semantic extraction](spikes/layout-semantic/README.md): implementation underway.** Local scalar-only PDF-to-JSON batch path; the full comparison, table extraction and pilot gates remain pending.
 
 Each implemented spike owns its dependency lock, source, tests and Dockerfile. CI discovers runnable spikes from their manifests. The root Docker command still launches the baseline.
 

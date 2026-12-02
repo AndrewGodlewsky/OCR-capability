@@ -1,0 +1,108 @@
+{
+  "experiment": "layout-semantic-first-build-v1",
+  "fixture_scope": "fictional mixed raster-table PDF and saved scanned-invoice scalar mapping; not comprehensive privacy certification",
+  "images": {
+    "docling": {
+      "image": "sha256:f27ce16652727ffc933019b18ac829e55a2f726163d6fbacfecfe72bf36e1f41",
+      "source_matches_worktree": true
+    },
+    "semantic": {
+      "image": "sha256:1771de11b74cdd85278308ab3bb91db36f7768613d23de114f0df352c9f5e053",
+      "source_matches_worktree": true
+    },
+    "docling-audit": {
+      "image": "sha256:3e87ac54caa52fe38b87f4f10b05267410e6649b4eb518be351c1fa37b38fa29",
+      "source_matches_worktree": true,
+      "observations": {
+        "workload_exit_code": 0,
+        "forbidden_initiation_calls": 0,
+        "forbidden_call_details": [],
+        "loopback_model_connects": 0,
+        "interfaces": [
+          [
+            1,
+            "lo"
+          ]
+        ],
+        "external_probe_blocked": {
+          "errno": 101,
+          "type": "OSError"
+        },
+        "scope": "observed workload and descendants only; not host/browser certification"
+      },
+      "run": {
+        "container": "docjson-spike2-379008624550443d810c2601c653f9e2",
+        "image": "sha256:3e87ac54caa52fe38b87f4f10b05267410e6649b4eb518be351c1fa37b38fa29",
+        "status": "completed",
+        "memory": "4g",
+        "cpus": 4,
+        "timeout_seconds": 600,
+        "cleanup_confirmed": true,
+        "exit_code": 0,
+        "seconds": 27.73399999999674
+      }
+    },
+    "semantic-audit": {
+      "image": "sha256:0fe7494b3ab54021463a13a447912c387eccadcf5b9d7d621adf7d6a64bb4905",
+      "source_matches_worktree": true,
+      "observations": {
+        "workload_exit_code": 0,
+        "forbidden_initiation_calls": 0,
+        "forbidden_call_details": [],
+        "loopback_model_connects": 59,
+        "interfaces": [
+          [
+            1,
+            "lo"
+          ]
+        ],
+        "external_probe_blocked": {
+          "errno": 101,
+          "type": "OSError"
+        },
+        "scope": "observed workload and descendants only; not host/browser certification"
+      },
+      "run": {
+        "container": "docjson-spike2-1809d085e1974bbfa02e4d58da20892a",
+        "image": "sha256:0fe7494b3ab54021463a13a447912c387eccadcf5b9d7d621adf7d6a64bb4905",
+        "status": "completed",
+        "memory": "4g",
+        "cpus": 4,
+        "timeout_seconds": 600,
+        "cleanup_confirmed": true,
+        "exit_code": 0,
+        "seconds": 33.48399999999674
+      }
+    }
+  },
+  "source_sha256": {
+    "assets.py": "188992fbc2f13e81a369787a172e7d5447cdeff577f90e02866356920f6b4778",
+    "audit.py": "4298820513ea6bc6eca73ccf9569db68f94624c3c54514aff109d7917fbf418c",
+    "cli.py": "2692e7d27564c94ea3ae2984e4f42a971c36e68a5ccb00817a4a568d67b42624",
+    "container_runtime.py": "91e4d59540d2b824f339dd3b2e8e6cfc4a9a5f36a3cc0f2813b23ee72e98f481",
+    "engine.py": "6f89d6bbfda1fddcdebfa02eb7c4e3a3f9158681b206a781d5503fdf693aa97e",
+    "provision.py": "0f9e682a46131582473efbaffe545f833838979232091032c936ef2befa9a28f",
+    "schema.py": "67a3908d82d924b18a83a1ef0cb0d15b09c27edd51309cad2a17eb543d62c312",
+    "semantic.py": "eeb3f3e2a61eb85248c28ecbefcb92490ff226e92b2d4b79a05ee6fa33fa6650",
+    "semantic_smoke.py": "ff829ca5974baf52ddfbcba87eeabeb5e17f094842ca653af4174b03df86ccdc",
+    "vision_smoke.py": "bd9de3f1186e82a075037b7a1f8f449f0f2b7c26b431141ed242d86d499bff05",
+    "worker.py": "ff9d272dad92fee1b8bbbed604014c71d106f90f35fabfc505c7850e6ce1c335",
+    "__init__.py": "8f9acba5340dfdb609f81088480320c4881ecd1e97c484c6db5583de70eaec38",
+    "parsers/docling.py": "ef005405ab516258dd352fb94c8a1d25b0feecb082647ca37959544edb46ab7f",
+    "parsers/native.py": "5ee583b177193792d2bde33dfb7baedd375b0b5a3e5049fa3541ac6052ae3fab",
+    "parsers/__init__.py": "c30fcd211fd16aa48f2a575608222c50ff6bd92be3b0648dc2462f729f34e847"
+  },
+  "uv_lock_sha256": "68534f4fc61aa6e2a419e98ac1c3eba7ba332949fc719dfc007e4989cc425e19",
+  "asset_manifest_sha256": "16fd8655c359b5d317e30e4d8f26a164bd34008b0b88b341ab27e175ac67cbac",
+  "history": {
+    "initial_docling_forbidden_calls": 2,
+    "cause": "Tesseract version check -> libcurl -> LDAP -> DNS for own hostname",
+    "fix": "fixed container hostname with loopback /etc/hosts mapping"
+  },
+  "limits": [
+    "no full host/browser audit",
+    "no interactive API audit",
+    "Qwen privacy workload not yet audited",
+    "other models and input classes pending"
+  ]
+}
