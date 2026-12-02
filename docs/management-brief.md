@@ -34,7 +34,9 @@ These are raw model scores, not measured probabilities. In a replay of the known
 
 ## Recommended next investment
 
-Continue with a bounded second experiment focused on document layout and complete table rows. Compare a locally hosted layout/table tool, improve the association between labels and values, and add a practical source-page review/correction workflow. Keep the current benchmark as a regression check and record every failure.
+Continue with a bounded second experiment that preserves document layout and complete table rows, then uses a local model to assign their meaning. The [research-backed recommendation](next-spike.md) starts with Docling plus NuExtract, compares a second table reader and a direct-image model, and keeps the existing local security boundary. None of these replacements has been tested in this repository yet.
+
+First establish which approach improves complete business outputs on the known failures. Then test the chosen configuration on new public layouts reserved in advance, recording errors, CPU cost and every timeout. The plan has explicit proceed, narrow-scope and stop decisions; a newer model or well-formed JSON alone is not success. A practical source-page review/correction workflow remains part of a later supervised pilot.
 
 Then obtain authorized customer documents from several suppliers. Reserve whole supplier layouts for testing, agree tolerances for critical fields before the test, and measure human review time as well as correctness. That evidence should determine whether the remaining automation benefit justifies investment.
 

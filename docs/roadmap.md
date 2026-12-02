@@ -2,6 +2,8 @@
 
 The spike is a way to make the next investment decision with evidence. Work in this order; do not replace measured quality with a larger model by default.
 
+The immediate technical work is now specified in the [next-spike recommendation](next-spike.md), [design](superpowers/specs/2026-12-02-layout-semantic-spike-design.md) and [implementation plan](superpowers/plans/2026-12-02-layout-semantic-spike.md). Compare Docling/NuExtract, reduced Paddle with the same mapper, and direct-image Qwen under explicit CPU and privacy gates. Begin with public/fictional data; the authorized customer pilot below remains a separate gate. These candidates are researched, not installed or benchmarked.
+
 | Priority | Work | Completion evidence |
 |---|---|---|
 | P0 | Authorized real-document corpus and evaluation | Supplier/layout holdouts; per-field and complete-row accuracy; wrong acceptance and review rates; latency and review time |
@@ -32,6 +34,7 @@ The [original implementation backlog](superpowers/plans/2026-12-02-document-extr
 
 ## GitHub tracking
 
+- [Spike 2: compare local layout and semantic extraction with image-to-JSON](https://github.com/AndrewGodlewsky/OCR-capability/issues/7)
 - [Pilot: evaluate authorized real documents with supplier-layout holdouts](https://github.com/AndrewGodlewsky/OCR-capability/issues/1)
 - [Improve OCR and table completeness without silent omissions](https://github.com/AndrewGodlewsky/OCR-capability/issues/2)
 - [Benchmark GLiNER2 semantic extraction against the label baseline](https://github.com/AndrewGodlewsky/OCR-capability/issues/3)

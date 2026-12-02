@@ -88,3 +88,9 @@ See the [presenter guide](presentation/README.md) for the source map and mainten
 Accuracy code/labels and historical public benchmark results were not retuned. Dependency/model/deployment changes require a fresh privacy run; bounded observations are not an absolute guarantee against every future input or host compromise.
 
 The first native-Linux CI audit stopped on an overly specific expected nftables diagnostic: invalid rules failed closed as intended, but nftables emitted `No symbol type information` rather than `syntax error`. The harness now identifies the failing policy/line while retaining the nonzero-exit and no-application-start checks. Synthetic output/trace permissions also explicitly support distinct Linux host/container UIDs. These observer portability changes do not weaken production permissions or the firewall.
+
+## Next-spike research and plan (2026-12-02)
+
+The [recommendation](next-spike.md), four linked primary-source research ledgers, design and task plan are documentation-only. No replacement parser/model packages or weights were installed, no proposed inference was executed, and the running service/dependencies were not changed. Upstream benchmark and CPU claims are explicitly separate from measurements on this machine.
+
+An independent design review identified and resolved missing verifier-cost attribution, absent/ambiguous-fact scoring, failed-job latency denominators, resource/chunk/termination policy, public-versus-private corpus scope, and the distinction between structured-row grouping and image-only page processing. Relative Markdown targets and whitespace checks passed. Existing application test/containment results above apply to their recorded implementation; they are not tests of the proposed candidates. The push workflow rechecks the existing application, presentation and baseline privacy harness on the documentation revision.

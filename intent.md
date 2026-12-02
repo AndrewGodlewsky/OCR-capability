@@ -37,3 +37,7 @@ The owner requested polished architectural diagrams and HTML slides explaining t
 ## Confidentiality requirement
 
 The owner requires sensitive documents to remain on the local computer. Enforce no new outbound network connections in the supported Docker runtime, audit the invoked application/library paths and test synthetic extraction under packet/native-call monitoring. Separate setup downloads and explicit local result delivery from runtime egress. Never claim that an application audit proves the entire host, browser, every native dependency or future inputs cannot leak. The [privacy report](docs/security/privacy-audit.md) is the evidence and boundary record.
+
+## Next-spike research
+
+The owner requested deep research into alternative GitHub repositories and methods, followed by a plan. The [recommendation](docs/next-spike.md) compares layout-preserving parsers plus semantic extraction against direct-image extraction, retaining CPU operation, dynamic caller fields, evidence and containment. This research delivery does not implement the proposed stack or establish new accuracy results. The linked design and task plan define the next bounded experiment and its decision gates.

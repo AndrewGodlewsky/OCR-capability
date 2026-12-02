@@ -59,7 +59,7 @@ CLI exit codes: `0` accepted, `2` needs review, `1` failed. `--out` writes the f
 | Operator | [Deployment](docs/deployment.md) |
 | License reviewer | [Inventory](docs/licenses/README.md), [GLiNER2 assessment](docs/research/gliner2-assessment.md) |
 
-The [enterprise design](docs/self-hosted-document-extraction-design.md) is the longer-term direction. The [spike plan and ledger](docs/superpowers/plans/2026-12-02-working-spike.md) track this delivery. Proposed enterprise features are not implemented features.
+The [next-spike recommendation](docs/next-spike.md) compares local layout parsers and semantic models, with source/license research and a gated implementation plan. It is proposed work, not a new measured result. The [enterprise design](docs/self-hosted-document-extraction-design.md) is the longer-term direction. The [spike plan and ledger](docs/superpowers/plans/2026-12-02-working-spike.md) track the current delivery. Proposed features are not implemented features.
 
 ## Tests and evaluation
 
