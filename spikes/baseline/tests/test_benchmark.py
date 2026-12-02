@@ -267,3 +267,21 @@ def test_model_rejects_baseline_from_other_catalogue(tmp_path, monkeypatch):
     )
     with pytest.raises(ValueError, match="catalogue"):
         comparison_inputs([report], [manifest])
+
+
+def test_relocated_extractor_preserves_logical_hash_keys(tmp_path):
+    from bench.catalogue import digest, extractor_digest, file_digest
+
+    source = tmp_path / "spikes/baseline/src/docjson/schema.py"
+    source.parent.mkdir(parents=True)
+    source.write_text("# fictional source\n")
+    assert extractor_digest(tmp_path) == digest({"src/docjson/schema.py": file_digest(source)})
+
+
+def test_extractor_digest_rejects_missing_source_tree(tmp_path):
+    import pytest
+
+    from bench.catalogue import extractor_digest
+
+    with pytest.raises(ValueError, match="source"):
+        extractor_digest(tmp_path)

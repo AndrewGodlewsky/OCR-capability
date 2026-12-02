@@ -24,7 +24,7 @@ The two guides are packet stress cases with requested facts on physical page 7, 
 
 ## Readable values do not become labeled fields
 
-The [scalar matcher](../../src/docjson/extraction.py) requires a recognized line to begin with a known label followed by `:` or `#` and its value. It does not associate a box label with the line below it, or understand a multi-column row of labels above a row of values. Schema descriptions describe these roles for the benchmark but do not drive this baseline's matching.
+The [scalar matcher](../../spikes/baseline/src/docjson/extraction.py) requires a recognized line to begin with a known label followed by `:` or `#` and its value. It does not associate a box label with the line below it, or understand a multi-column row of labels above a row of values. Schema descriptions describe these roles for the benchmark but do not drive this baseline's matching.
 
 The native ovrseas packing list illustrates the gap clearly. Recognized text preserves `Invoice Number Invoice Date Reference Buyer Reference`, followed by `INV-2025-001234 11 Jan 2025 SHP-2025-0042 PO-78542`. Both party names also survive. Nevertheless all six scalar fields are unresolved. This is a field-association limitation on native text, not an OCR failure.
 

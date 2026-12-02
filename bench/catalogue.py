@@ -26,10 +26,16 @@ def file_digest(path):
 
 
 def extractor_digest(root=Path(".")):
+    project = root / "spikes/baseline"
+    if not project.is_dir():
+        project = root  # Containers retain the original /app/src layout.
+    source = project / "src/docjson"
+    if not (source / "__init__.py").is_file() and not any(source.glob("*.py")):
+        raise ValueError("Extractor source tree is missing or empty")
     return digest(
         {
-            p.relative_to(root).as_posix(): file_digest(p)
-            for p in sorted((root / "src/docjson").rglob("*"))
+            p.relative_to(project).as_posix(): file_digest(p)
+            for p in sorted(source.rglob("*"))
             if p.is_file() and "__pycache__" not in p.parts
         }
     )

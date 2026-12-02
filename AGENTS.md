@@ -1,63 +1,32 @@
-# Agent handoff
+﻿# Document extraction monorepo handoff
 
-Read `intent.md`, `decisions.md`, `architecture.md`, then `docs/superpowers/plans/2026-12-02-working-spike.md` for progress. This is a **spike**; the enterprise plan is future work, not the implemented contract.
+Read [intent](intent.md), [decisions](decisions.md), [architecture](architecture.md), then [monorepo conventions](docs/monorepo.md). This repository contains experiments, not a production enterprise contract.
 
-## Working rules
+## Choose the project
 
-- The owner requested commits and pushes to `main`. No force pushes or history rewrites. Check current instructions before publishing additional work.
-- Record tradeoffs in `decisions.md`; keep `docs/management-brief.md` nontechnical and the roadmap/issues current.
-- No hosted document/inference APIs. Downloads happen only during explicit setup/build. Runtime must work offline. GPU is optional future work.
-- Sensitive workloads use the protected Docker profile: kernel egress denial must load before Python, then UID 10001/all capabilities dropped. Read `docs/security/privacy-audit.md`; offline flags alone are not containment. Keep local tokens in ignored `.env` and never print them.
-- No browser/UI automation unless explicitly requested. HTTP tests are available. Record manual UI checks as unverified if not performed.
-- Use Python 3.12 and `uv.lock`. `uv run` without `--extra gliner` may remove optional packages; retain the extra during model work.
-- No generic agent frameworks, vector databases, or production persistence without demonstrated need.
+- `spikes/baseline/`: implemented local PDF/image extraction and protected demo. Read its [AGENTS.md](spikes/baseline/AGENTS.md) before touching it **or its root adapters**.
+- `spikes/layout-semantic/`: planned next experiment. Read its local handoff and linked design/plan; do not report its reserved directory as a working implementation.
+- `python scripts/spikes.py list` shows status; `check` validates manifests; `run <id> <command>` invokes declared operations from repository root. CI discovers implemented spikes automatically.
+- Each spike owns an independent Python project, lock, source, tests and Dockerfile. No shared uv dependency workspace. Scope lint/format to the owning spike and explicitly shared tooling; never impose one spike's rules on siblings.
 
-## Invariants and code map
+## Repository boundaries
 
-- `schema.py`: validate supported subset before parsing; reject unknown assertions/references. Never fetch references.
-- `recognition.py`: PDF/OCR and geometry; PDFium calls stay inside child processes, never shared across threads.
-- `extraction.py`: label/column association, normalization, evidence, original-schema validation.
-- `pipeline.py`: common API/CLI orchestration. `worker.py`: subprocess lifecycle and timeout. Uploads/results are ephemeral.
-- `privacy.py`: local Host/Origin, pre-parser authentication and response policies. `deploy/`: fail-closed firewall bootstrap. `trusted-model.json`: independent model trust anchor; provisioning must never rewrite it. Worker environments exclude server/cloud credentials.
-- Every accepted scalar has evidence. Missing/conflicting/unknown values block publication. Defaults, constants, optionality and nullability do not authorize invention or unverified absence.
-- All OCR/mixed results require review until calibration supports revisiting D007. Model suggestions never become accepted payloads.
-- Repeated rows stay distinct and ordered; never merge by SKU/equal text. Uncertain layouts need review.
-- Canonical page text is recognized text, not ground truth. Evidence offsets are half-open Unicode indices; boxes normalized top-left. OCR word boxes are approximations within text regions.
-- UI displays document text through `textContent`, never raw HTML.
+Shared `examples/` and frozen `bench/` labels/reports stay at repository root. `bench/` execution code, `evals/`, model provisioning, UI tests and privacy scripts are currently **baseline adapters**, not a generic provider interface. Preserve benchmark truth and historical reports; new algorithms need new experiment IDs, pinned provenance and separate reports. The observed corpus is development data, not a new holdout.
 
-## Verification
+Root `compose.yaml`/`compose.model.yaml` still launch baseline. `models/`, `artifacts/` and `.env` remain ignored local state; never print tokens or move/delete user data. The old root `.venv` is inactive after source relocation. Select `--project spikes/baseline` explicitly; retain `--extra gliner` during model work. New spikes must use separate image tags, output namespaces and ports/Compose project names.
 
-```sh
-uv sync --frozen --python 3.12
-uv run pytest -m "not model" -q
-uv run ruff check .
-uv run ruff format --check .
-node --test scripts/test_ui.mjs
-uv run python -m evals.run
-docker build --target test -t docjson-test .
-docker run --rm --network none --memory 4g --cpus 4 docjson-test
-docker compose up --build -d
-```
+## Non-negotiable behavior
 
-Model tests require `uv sync --frozen --extra gliner`, the explicit download script, then `uv run --extra gliner pytest -m model -q`. Default CI skips the model test. Do not report skips as passes.
+- No hosted document/inference APIs, runtime downloads, external schema references or secret-bearing worker environments. Setup downloads are explicit. CPU baseline; GPU optional.
+- Sensitive workloads use enforced Docker egress denial before Python imports, then UID 10001/all capabilities dropped. Read [privacy audit](docs/security/privacy-audit.md). Native Windows and whole-host/browser controls are separate boundaries.
+- Every accepted scalar needs source evidence. Missing/conflicting facts and unknown completeness block publication. Best-effort approval payload stays null; raw scores are not probabilities. Repeated physical rows remain distinct and ordered.
+- No browser/UI automation unless explicitly requested. HTTP/Node checks are available; unperformed visual checks stay unverified.
+- Record material tradeoffs in decisions.md, keep the management brief readable, and update affected architecture/intent/roadmap docs. No generic agent frameworks or persistence without demonstrated need.
 
-Write regression tests before functional fixes. Run targeted checks while developing and the full applicable suite at completion. Re-run container/offline checks after dependency, isolation, OCR, or deployment changes. Preserve failed evaluations; never change truth to match output.
+## Verification and publishing
 
-`examples/` contains fictional PDFs, schemas and truth; `evals/generate.py` creates them. `evals/run.py` measures the corpus. `scripts/` provides setup/inventory utilities, never invoked by runtime requests. `models/` and `artifacts/` are ignored local state; do not clean up user data. Never commit private documents, credentials, weights or environments.
+Write regression tests before functional fixes. Run affected spike tests, meaningful integration/evaluation checks and lint/format. Build/run offline containers after path/dependency/deployment/OCR changes. Baseline privacy changes require the real-model audit when local weights exist; the exact commands and invariants are in its handoff. Never report model skips as inference passes or change truth to match output.
 
-Before declaring completion, check pushed HEAD against `origin/main`, inspect CI, and distinguish measured results from unverified limits.
+Repository checks: `python -m unittest discover -s scripts -p test_spikes.py`, `python scripts/spikes.py check`, and `node --test scripts/test_ui.mjs scripts/test_presentation.mjs`.
 
-For privacy/dependency/deployment changes, build `docker build --target audit -t docjson-audit .`, then run `uv run --extra gliner python scripts/audit_privacy.py --model-dir models/gliner2-base-v1`. Without weights, omit the model argument and disclose the missing inference coverage. The harness uses fictional inputs only; never capture sensitive documents. Raw traces remain ignored; compact evidence belongs in `docs/security/`. Do not claim this container audit verifies the whole host/browser. Native Windows execution has no equivalent enforced network boundary.
-
-
-## Public benchmark handoff
-
-Read `docs/public-benchmark.md` and `docs/benchmark-protocol.md` before evaluation changes. `bench/frozen.json` is the original audited gold set; `bench/variants-v2-frozen.json` is the scored derivative set (v1 is retained unscored history). Never edit frozen truth to match predictions. Create a new version and document source-backed corrections. Public PDF bytes/raw outputs are ignored; `bench.fetch` refuses URL drift. Some dynamic sources may no longer reproduce. Do not silently substitute downloads.
-
-Baseline code is hash-checked; changing `src/docjson` requires a separately versioned experiment. Once viewed, these samples are regression/development data, not an untouched holdout. Keep originals, publisher groups, packets and controlled variants separate. Tests of benchmark metadata/scoring run without downloading third-party PDFs. Run commands and limitations are in the public benchmark report.
-
-## Best-effort work
-
-For response/threshold changes, read `docs/best-effort.md` and the best-effort plan/spec. `best_effort.py` owns template compilation/selection; `recognition.recognize_image` performs direct image OCR. Preserve strict default behavior. `payload` is always null for best effort; raw model score is never a calibrated probability. Null scores are unknown. Preserve alternatives, shared-span conflicts, missing fields and unverified row completeness.
-
-Historical public benchmarks belong to commit `0247487`; current source intentionally fails their frozen-code guard. Use that revision in a separate checkout for original runs, or a new versioned experiment. `bench.best_effort` replays saved observed outputs, not a new holdout. The model overlay is `compose.model.yaml`; base Docker does not include model dependencies.
+The owner requests commits/pushes to `main`; no force pushes or history rewrites. Check clean/known changes, pushed HEAD against origin/main and final CI. State measured results separately from planned capabilities and unverified limits.

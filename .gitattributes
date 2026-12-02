@@ -1,2 +1,2 @@
 # Linux bootstrap scripts must stay executable from Windows Docker builds.
-deploy/* text eol=lf
+spikes/*/deploy/* text eol=lf

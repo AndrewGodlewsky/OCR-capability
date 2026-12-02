@@ -16,11 +16,11 @@ Set `DOCJSON_API_TOKEN` in your environment or an ignored `.env` before starting
 
 ## Local Python
 
-Development only: `uv sync --frozen --python 3.12`, then `uv run docjson serve`. It listens on 127.0.0.1 by default. Local Python preserves wall-time isolation and privacy flags but does not inherit Docker memory, network or filesystem controls. Do not assume native Windows execution has the protected container's egress guarantee. Use the protected Docker service for sensitive tests. All CLI modes, including GLiNER suggestions, use an isolated child whose parser/model diagnostics are discarded.
+Development only: `uv sync --project spikes/baseline --frozen --python 3.12`, then `uv run --project spikes/baseline docjson serve`. It listens on 127.0.0.1 by default. Local Python preserves wall-time isolation and privacy flags but does not inherit Docker memory, network or filesystem controls. Do not assume native Windows execution has the protected container's egress guarantee. Use the protected Docker service for sensitive tests. All CLI modes, including GLiNER suggestions, use an isolated child whose parser/model diagnostics are discarded.
 
 ## Optional model image
 
-Provision weights on the host with the README's explicit download command. Build `docker build --target model -t docjson-model .`. Mount only the required model and input/result locations; never include weights in Git. The model image uses CPU-only PyTorch. A GPU image is not shipped or validated by this spike.
+Provision weights on the host with the README's explicit download command. Build `docker build -f spikes/baseline/Dockerfile --target model -t docjson-model .`. Mount only the required model and input/result locations; never include weights in Git. The model image uses CPU-only PyTorch. A GPU image is not shipped or validated by this spike.
 
 Example offline model smoke test:
 
@@ -44,14 +44,14 @@ Access logs are disabled and subprocess stdout/stderr are discarded to avoid doc
 |---|---|
 | Docker daemon unavailable | Start Docker Desktop/engine; confirm `docker info` works |
 | Port 8000 already in use | Change the host side of Compose's port mapping |
-| Example missing in local install | Run from repository root; `uv run python -m evals.generate`, or set `DOCJSON_EXAMPLES` |
+| Example missing in local install | Run from repository root; `uv run --project spikes/baseline python -m evals.generate`, or set `DOCJSON_EXAMPLES` |
 | 401 | Configure the same token in the service and UI/client |
 | 403 | Use localhost/127.0.0.1 and same-origin requests; remote Host/Origin values are rejected |
 | Container exits at nftables setup | Keep the documented bootstrap capabilities and supported Docker Linux kernel; do not bypass the failing boundary |
 | 422 | Read diagnostic; schema subset and PDF limits are explicit |
 | Scanned document needs review | Expected policy, even if all candidate fields look correct |
 | Table coverage issue | Every page needs a complete matching table header; cover/continuation pages need review |
-| Model import fails | Use `uv sync --frozen --extra gliner`, and retain that extra in subsequent `uv run` commands |
+| Model import fails | Use `uv sync --project spikes/baseline --frozen --extra gliner`, and retain that extra in subsequent `uv run` commands |
 | Model hash mismatch | Re-provision the pinned bundle explicitly; never fetch weights during a request |
 
 Browser UI has not been manually verified through UI automation. HTTP routes and application behavior are tested; perform the README walkthrough in your own browser before presenting.

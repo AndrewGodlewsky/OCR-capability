@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 import test from 'node:test';
 
-const html = await readFile(new URL('../src/docjson/static/index.html', import.meta.url), 'utf8');
+const html = await readFile(new URL('../spikes/baseline/src/docjson/static/index.html', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 function element() {
   return {value:'',files:[],textContent:'',className:'',disabled:false,hidden:false,

@@ -6,6 +6,8 @@ __pycache__/
 .superpowers/
 /artifacts/
 /models/
+spikes/*/models/
+spikes/*/artifacts/
 .env
 *.egg-info/
 dist/

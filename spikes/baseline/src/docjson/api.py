@@ -21,7 +21,15 @@ app = FastAPI(title="Document extraction spike", version="0.1.0", docs_url=None,
 slots = threading.BoundedSemaphore(2)
 MAX_BODY_BYTES = MAX_PDF_BYTES + MAX_SCHEMA_BYTES + 1024 * 1024
 EXAMPLES = Path(
-    os.environ.get("DOCJSON_EXAMPLES", Path(__file__).resolve().parents[2] / "examples")
+    os.environ.get("DOCJSON_EXAMPLES")
+    or next(
+        (
+            p / "examples"
+            for p in Path(__file__).resolve().parents
+            if (p / "examples/manifest.json").is_file()
+        ),
+        Path(__file__).resolve().parents[2] / "examples",
+    )
 )
 KINDS = {"invoice", "packing-list", "shipping-document"}
 

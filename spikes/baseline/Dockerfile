@@ -9,8 +9,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2
     && pip install --no-cache-dir uv==0.13.6 \
     && useradd --create-home --uid 10001 docjson
 WORKDIR /app
-COPY pyproject.toml uv.lock ./
-COPY src ./src
+COPY spikes/baseline/pyproject.toml spikes/baseline/uv.lock ./
+COPY spikes/baseline/src ./src
 RUN uv sync --frozen --no-dev
 COPY examples ./examples
 COPY evals ./evals
@@ -19,14 +19,14 @@ ENV PATH="/app/.venv/bin:$PATH"
 
 FROM base AS test
 RUN uv sync --frozen
-COPY tests ./tests
+COPY spikes/baseline/tests ./tests
 USER docjson
 CMD ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider"]
 
 FROM base AS protected
 RUN apt-get update && apt-get install -y --no-install-recommends nftables util-linux \
     && rm -rf /var/lib/apt/lists/*
-COPY deploy ./deploy
+COPY spikes/baseline/deploy ./deploy
 RUN chmod 755 /app/deploy/entrypoint.sh
 ENTRYPOINT ["/app/deploy/entrypoint.sh"]
 EXPOSE 8000

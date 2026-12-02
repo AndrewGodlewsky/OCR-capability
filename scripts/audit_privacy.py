@@ -16,6 +16,7 @@ from reportlab.pdfbase.pdfdoc import PDFDictionary, PDFName, PDFString
 from reportlab.pdfgen.canvas import Canvas
 
 ROOT = Path(__file__).resolve().parents[1]
+PROJECT = ROOT / "spikes/baseline"
 STATUS_CODE = """
 import json
 from pathlib import Path
@@ -146,15 +147,18 @@ def main():
             "image", "inspect", args.image, "--format", "{{.Id}}"
         ).stdout.strip()
         report["source_hashes"] = {
-            p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            p.relative_to(PROJECT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for folder in ("src/docjson", "deploy")
-            for p in sorted((ROOT / folder).rglob("*"))
+            for p in sorted((PROJECT / folder).rglob("*"))
             if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"
         }
         report["host_configuration_hashes"] = {
             path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
             for path in (
-                "Dockerfile",
+                "spikes/baseline/Dockerfile",
+                "spikes/baseline/pyproject.toml",
+                "spikes/baseline/uv.lock",
+                "spikes/baseline/spike.json",
                 "compose.yaml",
                 "compose.model.yaml",
                 "scripts/audit_privacy.py",

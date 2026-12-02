@@ -2,6 +2,7 @@ services:
   docjson:
     build:
       context: .
+      dockerfile: spikes/baseline/Dockerfile
       target: runtime
     ports:
       - "127.0.0.1:8000:8000"

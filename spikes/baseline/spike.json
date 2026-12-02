@@ -1,0 +1,124 @@
+{
+  "id": "baseline",
+  "status": "implemented",
+  "description": "Native PDF, local OCR, label/table rules and optional GLiNER2",
+  "commands": {
+    "sync": [
+      "uv",
+      "sync",
+      "--project",
+      "spikes/baseline",
+      "--frozen",
+      "--python",
+      "3.12"
+    ],
+    "lint": [
+      "uv",
+      "run",
+      "--project",
+      "spikes/baseline",
+      "ruff",
+      "check",
+      "--config",
+      "spikes/baseline/pyproject.toml",
+      "spikes/baseline",
+      "bench",
+      "evals",
+      "scripts",
+      "docs/presentation/build.py"
+    ],
+    "format": [
+      "uv",
+      "run",
+      "--project",
+      "spikes/baseline",
+      "ruff",
+      "format",
+      "--check",
+      "--config",
+      "spikes/baseline/pyproject.toml",
+      "spikes/baseline",
+      "bench",
+      "evals",
+      "scripts",
+      "docs/presentation/build.py"
+    ],
+    "test": [
+      "uv",
+      "run",
+      "--project",
+      "spikes/baseline",
+      "pytest",
+      "spikes/baseline/tests",
+      "-m",
+      "not model",
+      "-q"
+    ],
+    "build": [
+      "docker",
+      "build",
+      "-f",
+      "spikes/baseline/Dockerfile",
+      "--target",
+      "test",
+      "-t",
+      "docjson-test",
+      "."
+    ],
+    "test-offline": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--memory",
+      "4g",
+      "--cpus",
+      "4",
+      "--pids-limit",
+      "128",
+      "docjson-test"
+    ],
+    "evaluate": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--memory",
+      "4g",
+      "--cpus",
+      "4",
+      "docjson-test",
+      "python",
+      "-m",
+      "evals.run",
+      "--out",
+      "/tmp/evaluation.json"
+    ],
+    "build-audit": [
+      "docker",
+      "build",
+      "-f",
+      "spikes/baseline/Dockerfile",
+      "--target",
+      "audit",
+      "-t",
+      "docjson-audit",
+      "."
+    ],
+    "privacy": [
+      "uv",
+      "run",
+      "--project",
+      "spikes/baseline",
+      "python",
+      "scripts/audit_privacy.py"
+    ],
+    "test-ui": [
+      "node",
+      "--test",
+      "scripts/test_ui.mjs"
+    ]
+  }
+}

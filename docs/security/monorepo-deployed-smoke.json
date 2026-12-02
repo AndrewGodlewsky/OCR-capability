@@ -1,0 +1,31 @@
+{
+  "synthetic_only": true,
+  "image_id": "sha256:dc367a65aacbf7703828663584bee3bb68803227b6a7cbffeb9fa1ef1c68e8c3",
+  "publication": {
+    "8000/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "8000"
+      }
+    ]
+  },
+  "source_matches_checkout": true,
+  "token_configured": true,
+  "server_privileges": [
+    {
+      "Name": "docjson",
+      "Uid": "10001\t10001\t10001\t10001",
+      "Gid": "10001\t10001\t10001\t10001",
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapBnd": "0000000000000000",
+      "CapAmb": "0000000000000000",
+      "NoNewPrivs": "1"
+    }
+  ],
+  "strict_status": "accepted",
+  "model_status": "best_effort",
+  "model_scored_fields": 5,
+  "browser_verification": "not performed"
+}

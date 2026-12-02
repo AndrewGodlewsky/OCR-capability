@@ -1,4 +1,11 @@
-# Self-hosted document extraction spike
+# Self-hosted document extraction experiments
+
+A monorepo for independently built and tested PDF-to-JSON spikes. [Spike catalogue](spikes/README.md) and [monorepo guide](docs/monorepo.md).
+
+- **[Baseline](spikes/baseline/README.md): implemented.** The existing local service and measured results described below.
+- **[Layout + semantic extraction](spikes/layout-semantic/README.md): planned.** Its own project location; no replacement model implementation or accuracy claim yet.
+
+Each implemented spike owns its dependency lock, source, tests and Dockerfile. CI discovers runnable spikes from their manifests. The root Docker command still launches the baseline.
 
 Upload a PDF and a JSON Schema; get a JSON result with source evidence. Runs locally on CPU, including OCR. No Azure account, hosted inference, or GPU is required.
 
@@ -30,7 +37,7 @@ Select **Best effort with field scores** on the upload page. Supply a JSON Schem
 For local model scores, provision weights and start the optional profile:
 
 ```sh
-uv run --extra gliner python scripts/download_model.py
+uv run --project spikes/baseline --extra gliner python scripts/download_model.py
 docker compose -f compose.yaml -f compose.model.yaml up --build -d
 ```
 
@@ -41,9 +48,9 @@ Then check **Include local model suggestions**. Without model inference, valid b
 Install [uv](https://docs.astral.sh/uv/), then:
 
 ```sh
-uv sync --frozen --python 3.12
-uv run docjson serve
-uv run docjson extract --pdf examples/pdfs/invoice-native.pdf --schema examples/schemas/invoice.json --out artifacts/result.json --payload-out artifacts/payload.json
+uv sync --project spikes/baseline --frozen --python 3.12
+uv run --project spikes/baseline docjson serve
+uv run --project spikes/baseline docjson extract --pdf examples/pdfs/invoice-native.pdf --schema examples/schemas/invoice.json --out artifacts/result.json --payload-out artifacts/payload.json
 ```
 
 CLI exit codes: `0` accepted, `2` needs review, `1` failed. `--out` writes the full extraction result. `--payload-out` writes only accepted JSON; on review it does not change an existing file at that path. Always check the exit code or use a fresh output path.
@@ -64,26 +71,26 @@ The [next-spike recommendation](docs/next-spike.md) compares local layout parser
 ## Tests and evaluation
 
 ```sh
-uv run pytest -m "not model" -q
-uv run ruff check .
-uv run ruff format --check .
+uv run --project spikes/baseline pytest spikes/baseline/tests -m "not model" -q
+python scripts/spikes.py run baseline lint
+python scripts/spikes.py run baseline format
 node --test scripts/test_ui.mjs
-uv run python -m evals.run
-docker build --target test -t docjson-test .
+uv run --project spikes/baseline python -m evals.run
+docker build -f spikes/baseline/Dockerfile --target test -t docjson-test .
 docker run --rm --network none --memory 4g --cpus 4 docjson-test
 ```
 
-Synthetic examples and truth are committed. Regenerate with `uv run python -m evals.generate`. Evaluation reports exact matches, candidate field accuracy, review outcomes and false acceptances. These templates are development fixtures, not a held-out production benchmark.
+Synthetic examples and truth are committed. Regenerate with `uv run --project spikes/baseline python -m evals.generate`. Evaluation reports exact matches, candidate field accuracy, review outcomes and false acceptances. These templates are development fixtures, not a held-out production benchmark.
 
 The Node check uses Node 20+ to exercise page state without browser automation; it is not a visual UI test. See [final verification](docs/verification.md) for exact results and review fixes.
 
 ## Optional local GLiNER2 experiment
 
 ```sh
-uv sync --frozen --extra gliner
-uv run --extra gliner python scripts/download_model.py
-uv run --extra gliner pytest -m model -q
-uv run --extra gliner docjson suggest --result artifacts/result.json --schema examples/schemas/invoice.json --out artifacts/suggestions.json
+uv sync --project spikes/baseline --frozen --extra gliner
+uv run --project spikes/baseline --extra gliner python scripts/download_model.py
+uv run --project spikes/baseline --extra gliner pytest spikes/baseline/tests -m model -q
+uv run --project spikes/baseline --extra gliner docjson suggest --result artifacts/result.json --schema examples/schemas/invoice.json --out artifacts/suggestions.json
 ```
 
 Setup downloads approximately 845 MB into ignored `models/`. Inference checks file hashes and uses local CPU weights. Suggestions include exact page text offsets and model scores, but always require review. Arrays use the separate table baseline. See [model findings](docs/evaluation.md).

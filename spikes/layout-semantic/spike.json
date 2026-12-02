@@ -1,0 +1,6 @@
+{
+  "id": "layout-semantic",
+  "status": "planned",
+  "description": "Layout-preserving parsers and local semantic/image extraction",
+  "commands": {}
+}

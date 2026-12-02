@@ -1,4 +1,6 @@
-# Current spike architecture
+# Monorepo and current baseline architecture
+
+The repository contains independent projects under [spikes/](spikes/README.md). The architecture below describes `spikes/baseline`; `spikes/layout-semantic` remains planned. Each implemented spike owns its Python project/lock, source, tests, Dockerfile and command manifest. The root runner/CI discover those manifests; shared fixtures, historical benchmarks and documentation stay at repository scope. See [ownership and build conventions](docs/monorepo.md).
 
 A PDF and JSON Schema enter one local service. Best-effort mode also accepts a single PNG/JPEG and an example JSON template. The service reads words and positions, proposes facts, checks the requested structure, and returns JSON with source evidence. No external AI service participates. See the [six-view architecture gallery](docs/diagrams/index.html) and [management presentation](docs/presentation/index.html).
 

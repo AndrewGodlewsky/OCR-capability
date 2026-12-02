@@ -119,13 +119,13 @@ We replayed the previously observed public model outputs through this contract o
 | 0.95 | Require unambiguous field | 17 | 15 | 2 |
 | 0.99 | Require unambiguous field | 15 | 14 | 1 |
 
-The high-score errors demonstrate why a universal cutoff is insufficient. Conflict checks help on these observed cases while reducing coverage; even the strictest listed combination still has an error. Two fields have no schema-valid selected model value and are excluded from numerical thresholds. [Machine-readable replay](benchmarks/best-effort-v1.json) records inputs and projection-code hashes. The replay command needs the original ignored raw artifacts: `uv run --extra gliner python -m bench.best_effort --out artifacts/best-effort/new-replay.json`.
+The high-score errors demonstrate why a universal cutoff is insufficient. Conflict checks help on these observed cases while reducing coverage; even the strictest listed combination still has an error. Two fields have no schema-valid selected model value and are excluded from numerical thresholds. [Machine-readable replay](benchmarks/best-effort-v1.json) records inputs and projection-code hashes. The replay command needs the original ignored raw artifacts: `uv run --project spikes/baseline --extra gliner python -m bench.best_effort --out artifacts/best-effort/new-replay.json`.
 
 ## Run it
 
 ```sh
-uv run --extra gliner docjson best-effort --document examples/pdfs/invoice-native.pdf --template examples/best-effort/template.json --out artifacts/best-effort/template-result.json
-uv run --extra gliner docjson best-effort --document examples/pdfs/invoice-native.pdf --schema examples/best-effort/schema.json --model-dir models/gliner2-base-v1 --out artifacts/best-effort/model-result.json
+uv run --project spikes/baseline --extra gliner docjson best-effort --document examples/pdfs/invoice-native.pdf --template examples/best-effort/template.json --out artifacts/best-effort/template-result.json
+uv run --project spikes/baseline --extra gliner docjson best-effort --document examples/pdfs/invoice-native.pdf --schema examples/best-effort/schema.json --model-dir models/gliner2-base-v1 --out artifacts/best-effort/model-result.json
 ```
 
 A [recorded synthetic response](benchmarks/best-effort-example.json) shows the actual output. The second example uses custom nested names (`billing.reference`, `billing.amount_due`) with printed titles and descriptions. CLI exit zero means a completed best-effort response, not accepted data. `--model-dir` is optional; without it numerical confidence remains unavailable.
@@ -140,7 +140,7 @@ curl -F "document=@examples/pdfs/invoice-native.pdf" -F "schema=<examples/best-e
 To enable the model in Docker after explicitly downloading the weights:
 
 ```sh
-uv run --extra gliner python scripts/download_model.py
+uv run --project spikes/baseline --extra gliner python scripts/download_model.py
 docker compose -f compose.yaml -f compose.model.yaml up --build -d
 ```
 

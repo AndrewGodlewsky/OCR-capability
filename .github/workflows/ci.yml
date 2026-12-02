@@ -1,4 +1,4 @@
-name: Spike checks
+﻿name: Spike checks
 on:
   push:
     branches: [main]
@@ -6,7 +6,38 @@ on:
 permissions:
   contents: read
 jobs:
+  repository:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.spikes.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.6"
+          python-version: "3.12"
+      - run: python -m unittest discover -s scripts -p test_spikes.py
+      - run: python scripts/spikes.py check
+      - id: spikes
+        name: Discover implemented spikes
+        shell: python
+        run: |
+          import os, subprocess, sys
+          matrix = subprocess.check_output([sys.executable, "scripts/spikes.py", "matrix"], text=True).strip()
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"matrix={matrix}\n")
+      - name: Test baseline UI and management presentation without browser automation
+        run: node --test scripts/test_ui.mjs scripts/test_presentation.mjs
+      - name: Verify presentation sources reproduce the committed artifacts
+        run: |
+          python docs/presentation/build.py
+          git diff --exit-code -- docs/diagrams docs/presentation
   cpu-spike:
+    needs: repository
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.repository.outputs.matrix) }}
+    name: CPU / ${{ matrix.id }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -15,23 +46,12 @@ jobs:
         with:
           version: "0.13.6"
           python-version: "3.12"
-      - run: uv sync --frozen
-      - run: uv run ruff check .
-      - run: uv run ruff format --check .
-      - name: Test UI state transitions without browser automation
-        run: node --test scripts/test_ui.mjs
-      - name: Check management presentation without browser automation
-        run: node --test scripts/test_presentation.mjs
-      - name: Verify presentation sources reproduce the committed artifacts
-        run: |
-          python docs/presentation/build.py
-          git diff --exit-code -- docs/diagrams docs/presentation
-      - run: docker build --target test -t docjson-test .
-      - name: Test CPU extraction without networking
-        run: docker run --rm --network none --memory 4g --cpus 4 --pids-limit 128 docjson-test
-      - name: Evaluate the synthetic corpus without networking
-        run: docker run --rm --network none --memory 4g --cpus 4 docjson-test python -m evals.run --out /tmp/evaluation.json
-      - name: Build instrumented privacy audit image
-        run: docker build --target audit -t docjson-audit .
-      - name: Verify firewall and baseline workload under native-call and packet monitoring
-        run: uv run python scripts/audit_privacy.py
+      - run: python scripts/spikes.py run ${{ matrix.id }} sync
+      - run: python scripts/spikes.py run ${{ matrix.id }} lint
+      - run: python scripts/spikes.py run ${{ matrix.id }} format
+      - run: python scripts/spikes.py run ${{ matrix.id }} test
+      - run: python scripts/spikes.py run ${{ matrix.id }} build
+      - run: python scripts/spikes.py run ${{ matrix.id }} test-offline
+      - run: python scripts/spikes.py run ${{ matrix.id }} evaluate
+      - run: python scripts/spikes.py run ${{ matrix.id }} build-audit
+      - run: python scripts/spikes.py run ${{ matrix.id }} privacy

@@ -2,6 +2,8 @@
 
 The spike is a way to make the next investment decision with evidence. Work in this order; do not replace measured quality with a larger model by default.
 
+The [monorepo structure](monorepo.md) now isolates implemented and planned spikes with independent locks/builds/tests and automatic CI discovery. The [baseline](../spikes/baseline/README.md) remains runnable; [layout-semantic](../spikes/layout-semantic/README.md) is a planned entry, not a completed experiment.
+
 The immediate technical work is now specified in the [next-spike recommendation](next-spike.md), [design](superpowers/specs/2026-12-02-layout-semantic-spike-design.md) and [implementation plan](superpowers/plans/2026-12-02-layout-semantic-spike.md). Compare Docling/NuExtract, reduced Paddle with the same mapper, and direct-image Qwen under explicit CPU and privacy gates. Begin with public/fictional data; the authorized customer pilot below remains a separate gate. These candidates are researched, not installed or benchmarked.
 
 | Priority | Work | Completion evidence |

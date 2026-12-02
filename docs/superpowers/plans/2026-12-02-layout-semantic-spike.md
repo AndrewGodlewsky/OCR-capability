@@ -20,7 +20,7 @@
 - Batch challengers use no-network containers. Interactive promotion requires fail-closed firewall bootstrap, UID 10001/all capabilities dropped and a fresh synthetic native-call/packet audit. The old image's evidence does not certify new dependencies.
 - No runtime model download, hosted fallback, external URL/schema access or unreviewed model Python. Keep weight/projector/template/config/license manifests independent of downloads.
 - No private PDFs, extracted text, raw traces, tokens or weights in Git/CI. No browser control without explicit user instruction. Commit/push main without force; verify exact pushed HEAD and CI before handoff.
-- Keep current root environment intact; `uv run --extra gliner` retains the installed optional model. Challenger dependency resolution belongs in its own project/image.
+- Keep the baseline environment intact; `uv run --project spikes/baseline --extra gliner` retains the installed optional model. Challenger dependency resolution belongs in its own project/image.
 
 ## File structure and interfaces
 
@@ -28,16 +28,16 @@ The following paths and commands are planned; they do not exist merely because t
 
 | Files | Responsibility |
 |---|---|
-| `experiments/spike2/README.md`, `pyproject.toml`, `environments/{docling,paddle,semantic}/`, `Dockerfile` | Reproducible isolated environments and operator commands; avoid changing the root lock for comparison |
-| `experiments/spike2/spike2/{contracts,worker}.py` | Validate JSON records and dispatch a single declared provider job; no user-supplied executable/model URL |
-| `experiments/spike2/spike2/parsers/{native,docling,paddle}.py` | Convert one document to the design's `StructuredDocument` JSON record |
-| `experiments/spike2/spike2/{scope,tables}.py` | Document selection/coverage and physical row/continuation handling |
-| `experiments/spike2/spike2/models/{llama,nuextract,qwen}.py` | Pinned local execution, prompt preparation, token/stop metadata and proposals |
-| `experiments/spike2/spike2/projection.py` | Evidence resolution, schema validation and best-effort-compatible grounded projection |
-| `bench/spike2.py`, `bench/spike2_metrics.py`, `bench/experiments/spike2-v1.json` | Immutable experiment runner, original business metrics plus new diagnostic measures |
+| `spikes/layout-semantic/README.md`, `pyproject.toml`, `environments/{docling,paddle,semantic}/`, `Dockerfile` | Reproducible isolated environments and operator commands; avoid changing the baseline lock for comparison |
+| `spikes/layout-semantic/spike2/{contracts,worker}.py` | Validate JSON records and dispatch a single declared provider job; no user-supplied executable/model URL |
+| `spikes/layout-semantic/spike2/parsers/{native,docling,paddle}.py` | Convert one document to the design's `StructuredDocument` JSON record |
+| `spikes/layout-semantic/spike2/{scope,tables}.py` | Document selection/coverage and physical row/continuation handling |
+| `spikes/layout-semantic/spike2/models/{llama,nuextract,qwen}.py` | Pinned local execution, prompt preparation, token/stop metadata and proposals |
+| `spikes/layout-semantic/spike2/projection.py` | Evidence resolution, schema validation and best-effort-compatible grounded projection |
+| `bench/spike2.py`, `bench/spike2_metrics.py`, `bench/spikes/layout-semantic-v1.json` | Immutable experiment runner, original business metrics plus new diagnostic measures |
 | `scripts/provision_spike2.py`, `docs/models/spike2/` | Explicit setup-only downloads, independent selected-artifact and notice manifests |
-| `experiments/spike2/tests/`, `tests/test_spike2_benchmark.py` | Candidate contract/adapter tests and lightweight benchmark integration tests |
-| Later: `src/docjson/{api,worker}.py`, `src/docjson/static/index.html`, `compose.spike2.yaml`, `scripts/audit_privacy.py` | Opt-in promotion of the winning path, only after benchmark and containment gates |
+| `spikes/layout-semantic/tests/`, `spikes/layout-semantic/tests/test_spike2_benchmark.py` | Candidate contract/adapter tests and lightweight benchmark integration tests |
+| Later: `spikes/baseline/src/docjson/{api,worker}.py`, `spikes/baseline/src/docjson/static/index.html`, `compose.spike2.yaml`, `scripts/audit_privacy.py` | Opt-in promotion of the winning path, only after benchmark and containment gates |
 
 Use JSON-serializable dictionaries for cross-process records; contract validation in `contracts.py` checks the required fields/types in the spec. Exact entry points:
 
@@ -63,7 +63,7 @@ The coordinator uses existing `request_schema`/`compile_schema` admission before
 
 ### Task 1: Freeze the experiment and prove artifact/runtime feasibility
 
-**Files:** experiment README/config/environments/Dockerfile/contracts/worker, provisioning script, selected manifests and `experiments/spike2/tests/test_assets.py`.
+**Files:** experiment README/config/environments/Dockerfile/contracts/worker, provisioning script, selected manifests and `spikes/layout-semantic/tests/test_assets.py`.
 
 **Consumes:** research pins/rights evidence and the design's ceilings. **Produces:** locked provider images, trusted artifact inventories and validated configuration records.
 
@@ -71,7 +71,7 @@ The coordinator uses existing `request_schema`/`compile_schema` admission before
 - [ ] Select exact artifact files and licenses for Docling, reduced Paddle, NuExtract2B and Qwen2B; resolve the NuExtract GGUF card's provenance discrepancy before using it. Record any candidate that cannot clear the gate. Do not silently adopt restricted alternative weights.
 - [ ] Implement setup-only provisioning and separate locks. Pin full dependency/native inventories and image identities; retain notices. Attempt built-in loaders with remote code disabled. Freeze local model paths and prompt/image budgets.
 - [ ] Build no-network CPU smoke images. Load a fictional one-page input under current and expanded profiles; record peak memory, initialization time, output validity and process termination. Pair correct decoder/projector artifacts; verify actual image use with two different fictional images and the same prompt. Kill the entire owned container/process tree at the deadline; test an engine that spawns a child and confirm no orphan survives.
-- [ ] Run `uv run --project experiments/spike2 pytest experiments/spike2/tests/test_assets.py -q`; require all tests passing plus actual successful smoke records for admitted candidates. Commit the manifests/configuration and measured blockers.
+- [ ] Run `uv run --project spikes/layout-semantic pytest spikes/layout-semantic/tests/test_assets.py -q`; require all tests passing plus actual successful smoke records for admitted candidates. Commit the manifests/configuration and measured blockers.
 
 ### Task 2: Preserve source structure with native and Docling adapters
 
@@ -113,11 +113,11 @@ The coordinator uses existing `request_schema`/`compile_schema` admission before
 
 ### Task 6: Complete the bounded parser/model comparison
 
-**Files:** Paddle adapter, benchmark runner/metrics/manifest, `tests/test_spike2_benchmark.py`, versioned experiment reports. **Consumes:** same schemas/truth and selected mapper across parser arms.
+**Files:** Paddle adapter, benchmark runner/metrics/manifest, `spikes/layout-semantic/tests/test_spike2_benchmark.py`, versioned experiment reports. **Consumes:** same schemas/truth and selected mapper across parser arms.
 
 - [ ] Write benchmark regressions: timeout/OOM/unavailable provider stays in denominator and counts as a usability deadline miss; existing report refused; changed input/template/hash aborts; raw proposals cannot replace delivered-data metrics; variants cannot count as new source groups. Add present/absent/ambiguous field, correct abstention, unresolved-null, null-versus-empty-array, inserted/reordered/duplicate-row, extra-value and exact-table fixtures using the spec's scorer definitions.
 - [ ] Add reduced PP-StructureV3 with explicitly named local submodels and the compatible PaddleX lock. Use identical NuExtract mapper instructions/normalization and record image/token differences. Add native/template controls on applicable known layouts with setup effort recorded separately.
-- [ ] Implement `python -m bench.spike2 --manifest bench/experiments/spike2-v1.json --out artifacts/spike2/<unique>/report.json`. Keep old frozen guards intact; new manifest records its own code and artifacts. Run 24 originals and ten variants, reporting standalone/annotated/packet/derivative cohorts separately.
+- [ ] Implement `python -m bench.spike2 --manifest bench/spikes/layout-semantic-v1.json --out artifacts/spike2/<unique>/report.json`. Keep old frozen guards intact; new manifest records its own code and artifacts. Run 24 originals and ten variants, reporting standalone/annotated/packet/derivative cohorts separately.
 - [ ] Run each admitted main arm once, then targeted ablations with explicit new IDs. Repeated smoke inputs measure variance/cold versus warm cost; repeats are not independent accuracy cases. No full cross-product or unbounded tuning.
 - [ ] Publish a failure breakdown and choose a winner using complete outputs, evidence, resource cost and confidentiality. A named reserve can enter only with a recorded hypothesis and the same gates. Commit all compact results, not raw source documents.
 

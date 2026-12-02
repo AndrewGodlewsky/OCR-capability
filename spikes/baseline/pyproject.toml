@@ -28,7 +28,7 @@ packages = ["src/docjson"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "../.."]
 markers = ["ocr: real local OCR integration", "model: requires downloaded local GLiNER2 weights"]
 
 [tool.ruff]
@@ -37,6 +37,9 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["docjson", "bench", "evals", "scripts"]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"

@@ -4,6 +4,8 @@
 
 The audit uses fictional fixtures only. No customer documents, credentials or extracted private data were sent to research sites, cloud inference, packet-analysis services or external testing services. Build/setup still downloads public dependencies and model weights. Public documentation research and GitHub publishing are development activities, separate from the protected runtime.
 
+After the monorepo relocation, a [new real-model audit](monorepo-runtime-audit.json) and [deployed-service smoke](monorepo-deployed-smoke.json) reverified the new build paths and current source bytes. The audit observed zero forbidden initiation calls/workload drops, with deliberate IPv4 probes blocked. Historical evidence below is retained; the IPv6 route and whole-host/browser limitations remain.
+
 ## What the audit found
 
 | Finding in the previous spike | Resolution |
@@ -36,8 +38,8 @@ Kernel mechanics: [Netfilter chain policy and output hooks](https://wiki.nftable
 Build the dedicated audit image, then run the synthetic-only harness:
 
 ```sh
-docker build --target audit -t docjson-audit .
-uv run --extra gliner python scripts/audit_privacy.py --model-dir models/gliner2-base-v1
+docker build -f spikes/baseline/Dockerfile --target audit -t docjson-audit .
+uv run --project spikes/baseline --extra gliner python scripts/audit_privacy.py --model-dir models/gliner2-base-v1
 ```
 
 Weights must already be provisioned. Omitting `--model-dir` explicitly omits real model inference and live model-worker sampling. The audit image adds local tracing tools; the normal runtime image does not. The harness creates and removes its own containers and named bridge; it does not alter host firewall rules or other application containers. Failed evidence is retained rather than overwritten.
