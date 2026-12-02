@@ -109,3 +109,5 @@ The existing project moved to `spikes/baseline`; `spikes/layout-semantic` is pla
 - [Fresh real-model privacy audit](security/monorepo-runtime-audit.json) passed: zero observed forbidden network-initiation calls or workload firewall drops, 538 captured local API packets, five deliberate IPv4 probe drops, two fail-closed startup cases, and server/live-worker privilege checks. IPv6 lacked a usable route, so its blocking rule remains unexercised by that probe. This does not audit the entire host/browser.
 
 CI now discovers implemented spikes and gives each its own build/test/evaluation/privacy job. The original public measurements and historical privacy records remain unchanged. The proposed layout/semantic and classifier models have not been implemented by this migration.
+
+The first monorepo CI run passed repository checks but failed in setup-uv's post-job cache save: the discovery-only job installs no dependencies and had no cache directory. Disable caching for that job; implemented-spike jobs retain dependency caching. This was CI orchestration, not a runtime or extraction failure.
