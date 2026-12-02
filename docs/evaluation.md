@@ -50,3 +50,8 @@ Final independent-review fixes added six native regression cases and two UI stat
 Run the README's test/evaluation commands. `evals.run` exits nonzero if it observes a false acceptance. Review count, candidate correctness and exact matches are reported separately; a zero false-acceptance count alone is insufficient because a system can simply decline everything.
 
 Next: use authorized real PDFs, freeze truth before extraction, hold out complete supplier layouts, add degraded scans/rotations, measure field and row association separately, and report review effort and uncertainty. Preserve failed outcomes. Do not tune truth or omit hard cases to improve the score.
+
+
+## Public benchmark extension
+
+The [24-original public benchmark](public-benchmark.md) supersedes the known-template demonstration as evidence of generalization: 77/486 values and 5/58 complete rows matched, with zero complete candidates and all documents held for review. Ten controlled derivatives are reported separately. On a preregistered 61-scalar comparison, GLiNER2 top suggestions matched 25 values versus seven for the label baseline, but 36 model top choices were wrong. These are convenience-sample findings, not production accuracy. See the report for source evidence, per-document failures, timings and reproduction.

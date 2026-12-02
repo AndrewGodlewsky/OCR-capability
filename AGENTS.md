@@ -44,3 +44,10 @@ Write regression tests before functional fixes. Run targeted checks while develo
 `examples/` contains fictional PDFs, schemas and truth; `evals/generate.py` creates them. `evals/run.py` measures the corpus. `scripts/` provides setup/inventory utilities, never invoked by runtime requests. `models/` and `artifacts/` are ignored local state; do not clean up user data. Never commit private documents, credentials, weights or environments.
 
 Before declaring completion, check pushed HEAD against `origin/main`, inspect CI, and distinguish measured results from unverified limits.
+
+
+## Public benchmark handoff
+
+Read `docs/public-benchmark.md` and `docs/benchmark-protocol.md` before evaluation changes. `bench/frozen.json` is the original audited gold set; `bench/variants-v2-frozen.json` is the scored derivative set (v1 is retained unscored history). Never edit frozen truth to match predictions. Create a new version and document source-backed corrections. Public PDF bytes/raw outputs are ignored; `bench.fetch` refuses URL drift. Some dynamic sources may no longer reproduce. Do not silently substitute downloads.
+
+Baseline code is hash-checked; changing `src/docjson` requires a separately versioned experiment. Once viewed, these samples are regression/development data, not an untouched holdout. Keep originals, publisher groups, packets and controlled variants separate. Tests of benchmark metadata/scoring run without downloading third-party PDFs. Run commands and limitations are in the public benchmark report.

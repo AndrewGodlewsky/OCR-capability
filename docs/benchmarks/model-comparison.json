@@ -1,0 +1,747 @@
+{
+  "complete": true,
+  "run_id": "89c90fb77d274d8fab586d011c5b334d",
+  "finished_at": "2026-12-02T08:23:26.818240+00:00",
+  "subset": {
+    "purpose": "Predeclared before baseline predictions; scalar-only CPU comparison on diverse originals and isolated actual invoice",
+    "cases": [
+      "invoice-examplepdf",
+      "invoice-sliced",
+      "invoice-tcpdf",
+      "invoice-sectiontotal",
+      "logistics-ovrseas-bill",
+      "logistics-exportdoc-packing",
+      "complex-filedone-scan",
+      "complex-parseur-stamped",
+      "complex-german-duplicate",
+      "complex-epa-redacted--page2"
+    ],
+    "selection": "Coverage of native labels, totals, multilingual numbers, raster tables, stamps, and real redacted page; not selected on observed accuracy.",
+    "timeout_seconds": 180,
+    "selection_rule": "Highest model_score per field, stable original order on ties; also report any exact candidate separately.",
+    "normalization": "Use the unchanged baseline normalize function on suggestion text and the same scalar schema. No locale conversion, currency stripping, Unicode compatibility folding or case folding.",
+    "array_scope": "Excluded from both models compared scalar denominators; full baseline report still includes rows."
+  },
+  "subset_sha256": "d1eb408e2a3dbfc75d3ee4ded6e16060b2f2539ab51cbb7bc14eef4d43304ad9",
+  "inputs": [
+    {
+      "path": "bench/frozen.json",
+      "sha256": "7580914767df94ac35298376e479e612f7e53fdac08a73e914b8981838a5ba43"
+    },
+    {
+      "path": "bench/variants-v2-frozen.json",
+      "sha256": "534188085af158a9512030efb4ea3c36c16873256af8c7a56f053c5434cf45a0"
+    },
+    {
+      "path": "artifacts/benchmark/public-baseline.json",
+      "sha256": "fea639d0e1dcc7cd5fa7ba2239d8af1afb2c464d1e9c5aeb02bcb42e1e06628e"
+    },
+    {
+      "path": "artifacts/benchmark/variants-baseline.json",
+      "sha256": "b2a34e91f0a43a4aa2b09f20fc941046a5988dba8a4a2613a24b46cef54c9bee"
+    }
+  ],
+  "extractor_sha256": "16652ab70628716b7c44428ffd81e72349d0c91d919d4dacd8413b57079babbc",
+  "device": "cpu",
+  "threads": 2,
+  "automatic_payloads": 0,
+  "summary": {
+    "expected": 61,
+    "returned": 61,
+    "top_correct": 25,
+    "any_correct": 38,
+    "suggestions": 226,
+    "correct_suggestions": 51,
+    "baseline_correct": 7,
+    "baseline_returned": 7,
+    "wall_seconds": 147.674,
+    "window_failures": 0,
+    "failed_cases": 0,
+    "top_recall": 0.4098360655737705,
+    "top_precision": 0.4098360655737705,
+    "any_recall": 0.6229508196721312,
+    "suggestion_precision": 0.22566371681415928,
+    "baseline_recall": 0.11475409836065574,
+    "baseline_precision": 1.0
+  },
+  "cases": [
+    {
+      "id": "invoice-examplepdf",
+      "source_group": "81bce86b188c720cf899574506f3faa88b77c801f36465d2441516b7febd8982",
+      "wall_seconds": 9.519,
+      "error": null,
+      "raw_result": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/invoice-examplepdf.json",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "window_failures": 0,
+      "baseline_correct": 3,
+      "baseline_returned": 3,
+      "expected": 7,
+      "returned": 7,
+      "top_correct": 6,
+      "any_correct": 7,
+      "suggestions": 8,
+      "correct_suggestions": 7,
+      "fields": [
+        {
+          "path": "/invoice_number",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/invoice_date",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 2,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/due_date",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/terms",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/subtotal",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/tax",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/total_due",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        }
+      ]
+    },
+    {
+      "id": "invoice-sliced",
+      "source_group": "c2de358a0974f9b047aed8e457def7d4b1b39170f44819ec3152b42db787d72e",
+      "wall_seconds": 10.22,
+      "error": null,
+      "raw_result": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/invoice-sliced.json",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "window_failures": 0,
+      "baseline_correct": 0,
+      "baseline_returned": 0,
+      "expected": 6,
+      "returned": 6,
+      "top_correct": 4,
+      "any_correct": 4,
+      "suggestions": 9,
+      "correct_suggestions": 5,
+      "fields": [
+        {
+          "path": "/invoice_number",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 2,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/order_number",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/invoice_date",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 2,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/due_date",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 1,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/total_due",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 2,
+          "correct_suggestions": 2
+        },
+        {
+          "path": "/tax",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        }
+      ]
+    },
+    {
+      "id": "invoice-tcpdf",
+      "source_group": "0d154abfdb1a005fe81c6032e803a0100203bff14ee6268f6c1df238e2ea8e22",
+      "wall_seconds": 11.57,
+      "error": null,
+      "raw_result": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/invoice-tcpdf.json",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "window_failures": 0,
+      "baseline_correct": 0,
+      "baseline_returned": 0,
+      "expected": 6,
+      "returned": 6,
+      "top_correct": 5,
+      "any_correct": 5,
+      "suggestions": 15,
+      "correct_suggestions": 7,
+      "fields": [
+        {
+          "path": "/invoice_number",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 5,
+          "correct_suggestions": 2
+        },
+        {
+          "path": "/invoice_date",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/delivery_date",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/order_reference",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 3,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/project",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 3,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/grand_total",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 2,
+          "correct_suggestions": 2
+        }
+      ]
+    },
+    {
+      "id": "invoice-sectiontotal",
+      "source_group": "6c3cd1e6049d2f2f84320d88254fbff28bdc98c475606b44c761b3cd47608884",
+      "wall_seconds": 11.18,
+      "error": null,
+      "raw_result": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/invoice-sectiontotal.json",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "window_failures": 0,
+      "baseline_correct": 2,
+      "baseline_returned": 2,
+      "expected": 6,
+      "returned": 6,
+      "top_correct": 3,
+      "any_correct": 5,
+      "suggestions": 14,
+      "correct_suggestions": 7,
+      "fields": [
+        {
+          "path": "/invoice_number",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 3,
+          "correct_suggestions": 2
+        },
+        {
+          "path": "/invoice_date",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 3,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/due_date",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 2,
+          "correct_suggestions": 2
+        },
+        {
+          "path": "/total",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 2,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/vat_total",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 3,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/company_registration",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        }
+      ]
+    },
+    {
+      "id": "logistics-ovrseas-bill",
+      "source_group": "90c25826f372d8ddc14d55dca2111268d18bb8f1386897d0136dc39e1b9b30ce",
+      "wall_seconds": 13.939,
+      "error": null,
+      "raw_result": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/logistics-ovrseas-bill.json",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "window_failures": 0,
+      "baseline_correct": 0,
+      "baseline_returned": 0,
+      "expected": 6,
+      "returned": 6,
+      "top_correct": 0,
+      "any_correct": 1,
+      "suggestions": 27,
+      "correct_suggestions": 1,
+      "fields": [
+        {
+          "path": "/bill_number",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 4,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/shipper",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 6,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/consignee",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 4,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/vessel",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 3,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/port_of_loading",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 9,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/freight_charges",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 1,
+          "correct_suggestions": 0
+        }
+      ]
+    },
+    {
+      "id": "logistics-exportdoc-packing",
+      "source_group": "fc3cc01f3956b88f7cf7b855aeb11f27b16b50da45ebb9a4ed8afcd89ed8ba95",
+      "wall_seconds": 11.392,
+      "error": null,
+      "raw_result": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/logistics-exportdoc-packing.json",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "window_failures": 0,
+      "baseline_correct": 2,
+      "baseline_returned": 2,
+      "expected": 6,
+      "returned": 6,
+      "top_correct": 2,
+      "any_correct": 3,
+      "suggestions": 13,
+      "correct_suggestions": 3,
+      "fields": [
+        {
+          "path": "/document_number",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 2,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/date",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/seller",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 1,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/buyer",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 1,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/incoterm",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 4,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/port_of_destination",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 4,
+          "correct_suggestions": 1
+        }
+      ]
+    },
+    {
+      "id": "complex-filedone-scan",
+      "source_group": "605d7cbe6beff3f26dd0f11dbf23179873ee927244dbfcd0446e6052750ede5f",
+      "wall_seconds": 12.198,
+      "error": null,
+      "raw_result": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/complex-filedone-scan.json",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "window_failures": 0,
+      "baseline_correct": 0,
+      "baseline_returned": 0,
+      "expected": 6,
+      "returned": 6,
+      "top_correct": 1,
+      "any_correct": 3,
+      "suggestions": 12,
+      "correct_suggestions": 3,
+      "fields": [
+        {
+          "path": "/invoice_number",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 3,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/invoice_date",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 2,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/due_date",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 2,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/order_reference",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 1,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/subtotal",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 3,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/total_due",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 1,
+          "correct_suggestions": 0
+        }
+      ]
+    },
+    {
+      "id": "complex-parseur-stamped",
+      "source_group": "8c449961350122564e141a940ecfa3778afc7ca2ff2b9ce4a4788de8b87fa0d7",
+      "wall_seconds": 30.06,
+      "error": null,
+      "raw_result": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/complex-parseur-stamped.json",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "window_failures": 0,
+      "baseline_correct": 0,
+      "baseline_returned": 0,
+      "expected": 7,
+      "returned": 7,
+      "top_correct": 2,
+      "any_correct": 5,
+      "suggestions": 89,
+      "correct_suggestions": 8,
+      "fields": [
+        {
+          "path": "/invoice_number",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 14,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/invoice_date",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 17,
+          "correct_suggestions": 2
+        },
+        {
+          "path": "/customer_number",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 7,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/order_number",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 16,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/delivery_note",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 13,
+          "correct_suggestions": 1
+        },
+        {
+          "path": "/delivery_date",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 6,
+          "correct_suggestions": 3
+        },
+        {
+          "path": "/total_amount",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 16,
+          "correct_suggestions": 0
+        }
+      ]
+    },
+    {
+      "id": "complex-german-duplicate",
+      "source_group": "ece29be74ca982568fa611f52ad75a7056e4f18af5921493e929db5bcdf16650",
+      "wall_seconds": 25.86,
+      "error": null,
+      "raw_result": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/complex-german-duplicate.json",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "window_failures": 0,
+      "baseline_correct": 0,
+      "baseline_returned": 0,
+      "expected": 7,
+      "returned": 7,
+      "top_correct": 1,
+      "any_correct": 4,
+      "suggestions": 33,
+      "correct_suggestions": 8,
+      "fields": [
+        {
+          "path": "/invoice_number",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 9,
+          "correct_suggestions": 2
+        },
+        {
+          "path": "/invoice_date",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 3,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/due_date",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 3,
+          "correct_suggestions": 2
+        },
+        {
+          "path": "/seller",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 6,
+          "correct_suggestions": 2
+        },
+        {
+          "path": "/buyer",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 4,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/subtotal",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 2,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/invoice_total",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": true,
+          "suggestions": 6,
+          "correct_suggestions": 2
+        }
+      ]
+    },
+    {
+      "id": "complex-epa-redacted--page2",
+      "source_group": "70442b0fb7d4b3716a370e5f8034c3dbcbff9b2c5bf98800f98c3480a906530f",
+      "wall_seconds": 11.736,
+      "error": null,
+      "raw_result": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/complex-epa-redacted--page2.json",
+      "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+      "window_failures": 0,
+      "baseline_correct": 0,
+      "baseline_returned": 0,
+      "expected": 4,
+      "returned": 4,
+      "top_correct": 1,
+      "any_correct": 1,
+      "suggestions": 6,
+      "correct_suggestions": 2,
+      "fields": [
+        {
+          "path": "/service_date",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 2,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/city",
+          "returned": true,
+          "top_correct": true,
+          "any_correct": true,
+          "suggestions": 2,
+          "correct_suggestions": 2
+        },
+        {
+          "path": "/state",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 1,
+          "correct_suggestions": 0
+        },
+        {
+          "path": "/commercial",
+          "returned": true,
+          "top_correct": false,
+          "any_correct": false,
+          "suggestions": 1,
+          "correct_suggestions": 0
+        }
+      ]
+    }
+  ]
+}

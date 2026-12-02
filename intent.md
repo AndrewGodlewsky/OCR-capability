@@ -20,3 +20,8 @@ The owner authorized implementation choices, tests, documentation, and commits/p
 ## Outside this spike
 
 Production SLA, high availability, ERP integration, handwriting, arbitrary JSON Schema, automatic financial posting, calibrated confidence, and guaranteed accuracy on unseen supplier documents. These require subsequent work and real customer documents.
+
+
+## External benchmark extension
+
+The owner requested diverse public PDFs and delegated research to expose where this approach fails. The extension delivers source-tracked, independently audited labels; frozen CPU measurements; controlled scan/rotation variants; a matched scalar model comparison; and a plain-language feasibility assessment. Public examples supplement, but do not replace, an authorized customer/supplier holdout. A low score is a useful result; do not tune annotations or weaken acceptance to make the spike look successful.

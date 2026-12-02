@@ -1,50 +1,39 @@
-# Turning documents into usable data, inside our own environment
+# Can we turn business PDFs into trustworthy data locally?
 
-## The business question
+**Local processing works. Reliable extraction across varied business documents needs more work.** The spike provides a working Docker service, upload page and structured JSON output on CPU hardware. The broader benchmark shows that the current extraction method is too limited for unattended invoice or shipping automation.
 
-Can we reduce manual entry from invoices, packing lists and shipping documents while keeping the documents on our own infrastructure and making mistakes visible?
+## What we tested
 
-This spike demonstrates the complete journey: give it a PDF, specify the fields we want, and inspect structured data alongside the source text. A local web page makes the experiment usable without writing code. A software interface allows another system to call the same capability later.
+Researchers collected 24 public PDFs from 22 publishers, covering invoices, packing lists, bills of lading and other shipping documents. They included regular digital tables, noisy scans, stamps, watermarks, wrapped descriptions, bilingual layouts and long packets. A second researcher checked the expected answers before the software ran.
 
-## What we built
+We also made ten controlled scan, blur, rotation and isolated-page tests. These reuse four source documents; they are not ten additional independent samples. Most public originals are publisher demonstrations, with one actual redacted public packet. Customer documents remain a necessary next test.
 
-- A self-hosted service packaged for Docker, running on ordinary CPU hardware.
-- A local upload page, example documents, downloadable JSON and source evidence.
-- Support for digital PDFs and local reading of scanned pages.
-- A deliberate distinction between data that passes the spike's checks and data needing human review.
-- An optional local GLiNER2 model experiment, with no hosted AI calls.
-- Repeatable automated checks, recorded results and a documented next phase.
+## What the evidence says
 
-The first demonstration is intentionally modest. It handles explicit labels and regular item tables. It does not yet understand every supplier's layout or automatically approve financial transactions.
+| Question | Answer from this experiment |
+|---|---|
+| Can it run inside our own environment without cloud document processing? | Yes. CPU processing and Docker operation are working. |
+| Does the current method handle varied PDFs accurately? | No. None of the 24 originals produced a complete correct result. |
+| How much did it recover? | 77 of 486 requested values; five of 58 complete item rows. |
+| Where did it work best? | A regular digital invoice returned all four item rows correctly, although some header fields were missing. |
+| Where did it fail? | Stacked labels, wrapped table rows, scans, watermarks and mixed-document packets. |
+| Did it publish wrong approved data? | No; it held every document for review. Declining everything does not prove safe automation. |
+| Did the local GLiNER2 model help? | It found more header fields, but its best suggestions were still wrong for 36 of 61 fields. |
 
-## What we learned
+The important distinction is between reading words and knowing which business field or item row they belong to. Many failures occurred even when the words were readable. Buying a faster GPU would not, by itself, repair those relationships.
 
-The nine fictional development documents cover three business document families, each as a digital, scanned and mixed PDF. Under the current policy, all three digital documents produced exact accepted results; all six scanned/mixed documents were held for review. The final Windows evaluation recorded no wrong accepted payloads in this small set.
-
-The most useful finding was a failure: an earlier policy accepted two scanned shipping documents containing OCR errors. The OCR scores looked strong. We changed the policy so scanned results require review and kept the failed results in the repository. **A confident score is not proof of a correct business fact.**
-
-GLiNER2 can identify relevant text locally. On the sample invoice, meaningful field names improved its suggestions. Earlier generic prompts also produced convincing wrong matches. The model remains an experiment, with no authority to publish approved data.
-
-These are findings from a small, known set of fictional templates. They do not establish a production accuracy percentage, a labor saving, or a financial return.
-
-## Why self-hosting remains feasible
-
-Documents stay in the local service. Runtime processing requires no cloud subscription or external AI service. CPU operation works; a GPU is an optional future performance experiment. The inspected GLiNER2 code and model declarations support commercial self-hosting under Apache-2.0; final redistribution still needs the full component/license review.
-
-The tradeoff is that we operate the infrastructure and own the quality controls. Self-hosting does not remove the need for security, updates, monitoring, review staff, or suitable hardware.
+GLiNER2 may help propose answers for a reviewer. On the same 61 header fields, it selected 25 correct values versus seven for the simple method. That improvement came with many more wrong answers, and this experiment did not use it to reconstruct tables. It remains an optional component, not a complete document-processing solution.
 
 ## Recommended next investment
 
-Run a controlled pilot on authorized real documents from several suppliers. Keep entire supplier layouts out of development and test them separately. Measure how often the system is correct, how often it declines to answer, the cost of wrong accepted values, processing time and human review time.
+Continue with a bounded second experiment focused on document layout and complete table rows. Compare a locally hosted layout/table tool, improve the association between labels and values, and add a practical source-page review/correction workflow. Keep the current benchmark as a regression check and record every failure.
 
-Only after that evidence should we decide which layout/model improvements are worthwhile and whether enough work can be automated safely. The next phase needs stronger table understanding, a practical review/correction workflow, and production operations before integration with business systems.
+Then obtain authorized customer documents from several suppliers. Reserve whole supplier layouts for testing, agree tolerances for critical fields before the test, and measure human review time as well as correctness. That evidence should determine whether the remaining automation benefit justifies investment.
 
-## Five-minute demonstration
+The project has demonstrated self-hosting feasibility, not production accuracy, labor savings or return on investment. Security, durable job handling, integration, operational ownership and full distribution/license review also remain before enterprise deployment. The inspected GLiNER2 code/model declarations support the proposed commercial self-hosting direction; the [license assessment](research/gliner2-assessment.md) records the scope and remaining work.
 
-1. Start the Docker service and open `http://localhost:8000`.
-2. Load the digital invoice example, extract it, and show the structured result.
-3. Expand source evidence to show where each value came from.
-4. Load its scanned counterpart and show why the result is marked for review.
-5. Explain that the next decision is a measured real-document pilot, not a production rollout.
+## What is available to demonstrate
 
-Technical detail: [architecture](../architecture.md), [evaluation](evaluation.md), [decisions](../decisions.md), [roadmap](roadmap.md).
+Start the service with `docker compose up --build -d`, then open `http://localhost:8000`. Load a digital invoice example to show JSON and source evidence; load a scan to show the review outcome. These built-in examples demonstrate the workflow. Present the public benchmark alongside them so the easy demonstration is not mistaken for real-world accuracy.
+
+Supporting material: [full benchmark and per-document results](public-benchmark.md), [architecture](../architecture.md), [recorded decisions](../decisions.md), [remaining work](roadmap.md), and [verification](verification.md).

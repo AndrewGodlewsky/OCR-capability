@@ -51,3 +51,21 @@ Docker 29 in this environment left the host port unpublished on the internal-onl
 The reviewer reproduced wrong accepted results beyond the development templates. Added regression tests before fixes: preserve colon-containing item descriptions; send uncertain summary/footer boundaries to review; reject unrequested/unmapped physical table headers; reject the same evidence span assigned to different fields or arrays; flag side-by-side scalar labels; require decimal-to-JSON-number round trips without value loss. These checks deliberately prefer review to incomplete or misassigned native data. Proper physical-column/role modeling remains future work.
 
 The review also found an old accepted download could remain available after loading new inputs. Classified that as a data-association risk, cleared results on input changes, and discard in-flight responses when inputs changed. Two dependency-free Node tests exercise actual page handlers without controlling a browser. Tiny-number underflow was likewise treated as a correctness issue despite its unusual input.
+
+## D013 - Freeze public labels before measuring the extractor
+
+The owner requested varied internet PDFs and research subagents. Three researchers gathered 24 originals from 22 publishers, with second-reader audits across all requested facts. Excluded one watermark-obscured field before scoring; preserved a conflicting invoice identifier as a documented source ambiguity. Frozen source/schema/truth hashes and exact extractor file hashes prevent silently changing the question after observing answers. The baseline implementation remains `a9b5ee1`; future improvements require a new experiment, and this observed corpus becomes development/regression data.
+
+## D014 - Separate independent sources from stress variants and packets
+
+Public samples are a convenience sample, mostly publisher demonstrations. Report 16 standalone documents, five annotated/duplicate-panel examples and three packets separately. Ten controlled derivatives come from four existing originals; never count them as ten independent suppliers. Original PDFs/raw recognition remain ignored because download access does not imply redistribution permission. The public EPA packet is a real record, but only four visible page-two facts are labeled; no redacted identity is inferred.
+
+## D015 - Preserve benchmark runs and score semantic suggestions honestly
+
+Reports refuse existing output paths; raw results use a unique run directory. Original downloads require exact checksums. Derived assets use a new directory per manifest version. `variants-v2-frozen.json` supersedes the unscored first variant catalogue solely to correct inherited `native_text` feature tags and preserve asset versions; truth is unchanged. PDFium page import can generate different document IDs on regeneration, so an equivalent new derivative must have a newly recorded hash, not pretend to be byte-identical. Raster recipes are deterministic under the tested dependencies.
+
+GLiNER2 is compared on a ten-case subset declared before baseline outputs, using the same scalar schemas and recognized text. Measure the highest-scoring suggestion separately from whether the correct answer appears anywhere in a list. Arrays are excluded from both sides of this scalar comparison. A source span is not semantic proof, and no model suggestion becomes an approved payload.
+
+## D016 - Prioritize layout and row reconstruction after external measurements
+
+The public baseline matched 77/486 values, five of 58 ordered rows, and no complete candidate across 24 originals. One regular native invoice recovered its full four-row table; wrapped and stacked layouts failed even with readable native text. GLiNER2 top scalar suggestions improved recall (25/61 versus 7/61) but supplied 36 wrong answers. This evidence triggers the D003 revisit: compare a local layout/table parser and spatial role association next, retain strict publication/review controls, and test improvements on new supplier/layout holdouts. Do not invest in GPU acceleration as the presumed fix for structural errors. This extension intentionally leaves the production extractor frozen so these failure measurements stay reviewable.

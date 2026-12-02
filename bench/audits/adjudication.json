@@ -13,7 +13,7 @@
       "reason": "Schema explicitly requests labeled Invoice no. 3012; conflicting prominent 3042 retained as source-quality concern. A correct narrow answer is not resolution of document conflict."
     },
     {
-      "case": "complex-filedone-scan",
+      "case": "complex-parseur-stamped",
       "reason": "Micro sign and Greek mu visually indistinguishable; strict Unicode metric preserved and limitation disclosed."
     }
   ],
@@ -22,5 +22,6 @@
     "bench/audits/logistics.json",
     "bench/audits/complex.json"
   ],
-  "unicode_review": "Invoice/logistics false Unicode findings retracted after explicit UTF-8 reading. Initial complex rupee transcription fixed from source before freeze."
+  "unicode_review": "Invoice/logistics false Unicode findings retracted after explicit UTF-8 reading. Initial complex rupee transcription fixed from source before freeze.",
+  "editorial_correction_after_run": "Final report audit corrected the case ID for the micro-sign/Greek-mu note from Filedone to Parseur. No schema, truth, evidence, source bytes or score changed."
 }

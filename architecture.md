@@ -47,3 +47,10 @@ Any raster image, even a logo, triggers full-page OCR. This conservative choice 
 The baseline uses ISO dates, explicit booleans and bounded numeric parsing. It does not calculate totals, infer currencies, or interpret arbitrary semantic descriptions. GLiNER2 explores the semantic gap separately without weakening publication rules.
 
 No durable queue, tenants, SSO, immutable review edits, audit database, packet segmentation, ERP posting, handwriting support or calibrated accuracy. See the [roadmap](docs/roadmap.md) and longer-term [enterprise design](docs/self-hosted-document-extraction-design.md).
+
+
+## Evaluation architecture
+
+`bench/cases/` records external source metadata, requested schemas, factual truth and page-level annotations; `bench/audits/` records independent review and adjudication. `bench/frozen.json` seals the 24 originals and baseline extractor hash. `bench/fetch.py` is explicit setup-only downloading with checksum enforcement. Public PDFs and full text remain in ignored `artifacts/`.
+
+`bench/run.py` runs each case in an isolated worker, preserving failures and unique raw results. `bench/metrics.py` scores typed fields, complete ordered rows, acceptance and recognized-text span integrity. `bench/variants.py` creates separately grouped scan/blur/rotation/page variants. `bench/model.py` compares scalar GLiNER2 suggestions on a preregistered subset. None of these tools changes runtime acceptance policy. See [benchmark protocol](docs/benchmark-protocol.md) and [public benchmark](docs/public-benchmark.md).

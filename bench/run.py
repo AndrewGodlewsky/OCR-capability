@@ -16,6 +16,8 @@ from .metrics import evidence_integrity, score, summarize
 
 
 def run(manifest_path, out, timeout=300):
+    if out.exists():
+        raise ValueError("Report already exists; choose a new output path to retain prior evidence")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if digest(manifest["cases"]) != manifest["case_set_sha256"]:
         raise ValueError("Frozen catalogue has changed")

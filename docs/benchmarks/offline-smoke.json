@@ -1,0 +1,183 @@
+{
+  "network": "none",
+  "memory_limit": "4g",
+  "cpus": 4,
+  "runtime": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "cases": [
+    {
+      "id": "complex-filedone-scan",
+      "status": "needs_review",
+      "wall_seconds": 3.377,
+      "expected_fields": 36,
+      "returned_fields": 1,
+      "correct_fields": 0,
+      "missing_fields": 36,
+      "wrong_fields": 0,
+      "extra_fields": 1,
+      "correct_paths": [],
+      "missing_paths": [
+        "/due_date",
+        "/invoice_date",
+        "/invoice_number",
+        "/items/0/amount",
+        "/items/0/description",
+        "/items/0/number",
+        "/items/0/quantity",
+        "/items/0/unit_price",
+        "/items/1/amount",
+        "/items/1/description",
+        "/items/1/number",
+        "/items/1/quantity",
+        "/items/1/unit_price",
+        "/items/2/amount",
+        "/items/2/description",
+        "/items/2/number",
+        "/items/2/quantity",
+        "/items/2/unit_price",
+        "/items/3/amount",
+        "/items/3/description",
+        "/items/3/number",
+        "/items/3/quantity",
+        "/items/3/unit_price",
+        "/items/4/amount",
+        "/items/4/description",
+        "/items/4/number",
+        "/items/4/quantity",
+        "/items/4/unit_price",
+        "/items/5/amount",
+        "/items/5/description",
+        "/items/5/number",
+        "/items/5/quantity",
+        "/items/5/unit_price",
+        "/order_reference",
+        "/subtotal",
+        "/total_due"
+      ],
+      "wrong_paths": [],
+      "extra_paths": [
+        "/items"
+      ],
+      "scalar_expected": 6,
+      "scalar_correct": 0,
+      "scalar_returned": 0,
+      "candidate_exact": false,
+      "false_acceptance": false,
+      "tables": {
+        "/items": {
+          "expected_rows": 6,
+          "returned_rows": 0,
+          "correct_ordered_rows": 0,
+          "exact": false
+        }
+      }
+    },
+    {
+      "id": "invoice-examplepdf",
+      "status": "needs_review",
+      "wall_seconds": 0.418,
+      "expected_fields": 23,
+      "returned_fields": 19,
+      "correct_fields": 19,
+      "missing_fields": 4,
+      "wrong_fields": 0,
+      "extra_fields": 0,
+      "correct_paths": [
+        "/items/0/amount",
+        "/items/0/description",
+        "/items/0/quantity",
+        "/items/0/unit_price",
+        "/items/1/amount",
+        "/items/1/description",
+        "/items/1/quantity",
+        "/items/1/unit_price",
+        "/items/2/amount",
+        "/items/2/description",
+        "/items/2/quantity",
+        "/items/2/unit_price",
+        "/items/3/amount",
+        "/items/3/description",
+        "/items/3/quantity",
+        "/items/3/unit_price",
+        "/subtotal",
+        "/tax",
+        "/total_due"
+      ],
+      "missing_paths": [
+        "/due_date",
+        "/invoice_date",
+        "/invoice_number",
+        "/terms"
+      ],
+      "wrong_paths": [],
+      "extra_paths": [],
+      "scalar_expected": 7,
+      "scalar_correct": 3,
+      "scalar_returned": 3,
+      "candidate_exact": false,
+      "false_acceptance": false,
+      "tables": {
+        "/items": {
+          "expected_rows": 4,
+          "returned_rows": 4,
+          "correct_ordered_rows": 4,
+          "exact": true
+        }
+      }
+    },
+    {
+      "id": "logistics-ovrseas-bill",
+      "status": "needs_review",
+      "wall_seconds": 0.468,
+      "expected_fields": 24,
+      "returned_fields": 1,
+      "correct_fields": 0,
+      "missing_fields": 24,
+      "wrong_fields": 0,
+      "extra_fields": 1,
+      "correct_paths": [],
+      "missing_paths": [
+        "/bill_number",
+        "/consignee",
+        "/freight_charges",
+        "/items/0/description",
+        "/items/0/gross_weight",
+        "/items/0/marks",
+        "/items/0/measurement",
+        "/items/0/net_weight",
+        "/items/0/packages",
+        "/items/1/description",
+        "/items/1/gross_weight",
+        "/items/1/marks",
+        "/items/1/measurement",
+        "/items/1/net_weight",
+        "/items/1/packages",
+        "/items/2/description",
+        "/items/2/gross_weight",
+        "/items/2/marks",
+        "/items/2/measurement",
+        "/items/2/net_weight",
+        "/items/2/packages",
+        "/port_of_loading",
+        "/shipper",
+        "/vessel"
+      ],
+      "wrong_paths": [],
+      "extra_paths": [
+        "/items"
+      ],
+      "scalar_expected": 6,
+      "scalar_correct": 0,
+      "scalar_returned": 0,
+      "candidate_exact": false,
+      "false_acceptance": false,
+      "tables": {
+        "/items": {
+          "expected_rows": 3,
+          "returned_rows": 0,
+          "correct_ordered_rows": 0,
+          "exact": false
+        }
+      }
+    }
+  ]
+}

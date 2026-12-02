@@ -4,6 +4,8 @@ Upload a PDF and a JSON Schema; get a JSON result with source evidence. Runs loc
 
 **This is a working spike, not an enterprise-ready product.** Native PDFs with explicit labels and regular tables can produce accepted payloads. Scanned/mixed documents produce review candidates because the experiment found high-scoring OCR mistakes. GLiNER2 is a separate local experiment; it does not silently override the baseline.
 
+**Public benchmark:** 24 originals plus 10 controlled variants exposed major layout/table gaps. No original produced a complete correct candidate. See the [feasibility findings](docs/public-benchmark.md) and [management brief](docs/management-brief.md).
+
 ## Try it
 
 Install/start Docker, then from this repository:

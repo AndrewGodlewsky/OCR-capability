@@ -45,8 +45,8 @@ def create(source_manifest, destination):
     for case in original["cases"]:
         validate_case(case)
     cases = []
-    folder = Path("artifacts/public-pdfs/variants")
-    folder.mkdir(parents=True, exist_ok=True)
+    folder = Path("artifacts/public-pdfs/variants") / destination.stem
+    folder.mkdir(parents=True, exist_ok=False)
     for case in original["cases"]:
         if case["id"] not in SOURCES:
             continue
@@ -59,7 +59,9 @@ def create(source_manifest, destination):
             variant["file"] = target.as_posix()
             variant["sha256"] = file_digest(target)
             variant["variant"] = mode
-            variant["features"] += ["controlled_" + mode]
+            variant["source_features"] = list(variant["features"])
+            variant["features"] = [f for f in variant["features"] if f != "native_text"]
+            variant["features"] += ["raster_only", "controlled_" + mode]
             variant["annotation_status"] = "inherited_from_verified_original_same_values"
             cases.append(variant)
     # Isolate a real invoice from a long public packet without counting it as another source.

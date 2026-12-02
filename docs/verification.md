@@ -33,3 +33,19 @@ Reviewer scope exclusions were adjudicated as follows: financial posting, arbitr
 ## Limits
 
 Conservative rejection is not general document understanding. Cover pages, headerless tables, subset-column schemas, inline labels, ambiguous roles and unusual numbers may require review. Known synthetic templates do not calibrate unseen documents. Scanned candidates still contain OCR errors. No GPU, real supplier holdout, sustained load, full appliance license/SBOM review, visual browser check or production security certification was performed.
+
+
+## Public benchmark extension verification (2026-12-02)
+
+- Windows Python suite: **55 passed**, including the real local model test; one existing upstream PyTorch deprecation warning.
+- Docker rebuilt with benchmark modules/metadata. Linux suite under `--network none --memory 4g --cpus 4 --pids-limit 128`: **54 passed, one optional-model skip**. Source-download assets are not needed for unit/manifest tests.
+- Two Node UI handler tests passed. Ruff lint/format and Git whitespace passed.
+- All 24 original inputs and ten controlled variants completed in isolated CPU workers; no worker timeout/failure. All required review. Source, schema, truth and frozen extractor hashes checked.
+- Ten-case model comparison completed, with no model worker or token-window failures. Raw source/schema provenance was checked against the frozen catalogue. Model timings exclude prior OCR.
+- Three public documents also completed in the restricted offline Docker profile: ExamplePDF native 19/23 values, FileDone scan 0/36, ovrseas B/L 0/24. All require review. This is a limited cross-platform smoke check, not a rerun of all 34 inputs. [Recorded results](benchmarks/offline-smoke.json).
+- Independent harness review led to unique run directories, refusal to overwrite reports, verified source hashes before variants, separate variant asset versions, correct raster feature tags, and model input/report provenance checks. Focused regression tests cover these failure boundaries and scalar top-vs-any scoring.
+- Production extractor code remains unchanged from `a9b5ee1`; benchmark findings are retained rather than tuned away.
+
+Published evidence: [public report](public-benchmark.md), [baseline](benchmarks/public-baseline.json), [variants](benchmarks/variants-baseline.json), [model comparison](benchmarks/model-comparison.json). Raw recognized text/PDFs are intentionally ignored local files. No browser automation or visual UI check was performed.
+
+A final independent report audit recomputed the published cohort, field, row, model and timing denominators. It found no material report errors; a supporting adjudication note had the wrong case ID for the micro-sign ambiguity, corrected with an explicit editorial record and no label/score changes. Local Markdown links were checked successfully.

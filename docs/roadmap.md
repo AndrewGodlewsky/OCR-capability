@@ -12,6 +12,12 @@ The spike is a way to make the next investment decision with evidence. Work in t
 | P1 | Release/license readiness | Container SBOM, notices, model provenance, vulnerability review and reproducible system package inputs |
 | P2 | Optional GPU and integrations | Benchmark only after CPU measurements justify it; then ERP/EDI integration with explicit business rules |
 
+## Evidence from the public benchmark
+
+The [24-original benchmark](public-benchmark.md) is complete, plus ten correlated derivatives and a ten-case scalar model comparison. It does not complete the authorized-supplier pilot. No original candidate was fully correct; only one of 14 tables was exact. This makes spatial field/party association and complete table reconstruction the next technical experiment. Preserve the baseline, compare a local layout/table parser, and evaluate separately on new supplier/layout holdouts.
+
+GLiNER2 top suggestions improved scalar recall from 7/61 to 25/61 while introducing 36 wrong answers. Keep semantic extraction in the comparison backlog and calibrate matched precision/coverage before any publication use. Packet segmentation and review/correction remain required. GPU work stays lower priority because measured failures are chiefly association/structure, not an established compute bottleneck.
+
 ## Pilot gate
 
 Agree business tolerances before running the held-out set: which fields are critical, which documents must be reviewed, and what the cost of a wrong acceptance is. Do not choose an accuracy target after seeing the results. Report denominators, uncertainty, rejected documents and human effort, not just field match rates.
