@@ -2,6 +2,8 @@
 
 The supported second-spike runtime keeps document processing inside two sequential Docker containers with `--network none`. The native-call audit observed zero forbidden connection attempts in a mixed-page parser workload and a full-schema NuExtract workload. Both deliberate connections to `192.0.2.1:443` failed with `ENETUNREACH`; the only interface was loopback. [Exact image/source inventories and receipts](spike2-full-runtime-audit.json).
 
+The current receipts use the corrected v2 source-provenance adapter, with exact source inventories verified inside both audit images. The full-schema fictional native invoice is the semantic audit input.
+
 This audit extends the [first-build evidence](../spike2-first-build.md). It covers the invoked pipeline and its descendants, not every unused function in every installed package, every future input, or every application on the host computer.
 
 ## Invoked path review

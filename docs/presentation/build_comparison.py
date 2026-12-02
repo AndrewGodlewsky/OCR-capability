@@ -214,7 +214,7 @@ def make_slides(report, art):
                     f"{old['exact_candidates']} / 24",
                     f"{new['exact_candidates']} / 24",
                 ),
-                ("Failed or timed-out documents", "0 / 24", f"{failures} / 24"),
+                ("Runtime failures / timeouts", "0 / 24", f"{failures} / 24"),
             ]
         ),
         "Primary results use grounded data, including all failures in the denominator. The common scorer counts non-null scalar predictions and checks exact ordered rows. Historical reports remain unchanged.",
@@ -373,7 +373,7 @@ def main():
     (ROOT / "docs/diagrams/07-layout-semantic.html").write_text(
         html_page("Layout and semantic extraction", body, css), encoding="utf-8"
     )
-    report_path = ROOT / "docs/benchmarks/layout-semantic-v1.json"
+    report_path = ROOT / "docs/benchmarks/layout-semantic-v2.json"
     if not report_path.exists():
         print("Built architecture; comparison slides await completed report.")
         return

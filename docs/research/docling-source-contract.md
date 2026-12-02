@@ -92,3 +92,8 @@ for ti, table in enumerate(page.find_tables({
 This is a proposal source, not proof every grid is a business table. Native vector rules do not exist in a raster table, and text-based table strategies depend on alignment. pdfplumber's own documentation says it works best on machine-generated PDFs. [Pinned documentation](https://github.com/jsvine/pdfplumber/blob/v0.11.11/README.md#extracting-tables), [row grouping source](https://github.com/jsvine/pdfplumber/blob/v0.11.11/pdfplumber/table.py).
 
 For raster/headerless layouts, group retained OCR cells into geometric line bands and propose row continuations from repeated column alignment, retaining every contributing cell ID and bbox. This is an implementation inference, not an observed successful fallback. Bands are physical text lines, not automatically business rows: wrapped descriptions, stacked labels, merged cells, totals and side-by-side tables remain ambiguous. Preserve equal repeated rows separately; mark uncertain joins/splits and table coverage unresolved. A geometry fallback can restore candidate evidence while `payload` remains null; it cannot establish completeness merely because every proposed value has a source span.
+
+
+### Merged text provenance correction
+
+Installed `docling_core/transforms/serializer/doclang.py` slices multi-provenance text from `item.orig[start:end]`, explicitly not normalized `item.text`. The full-schema v2 adapter follows that contract for every text provenance. It validates integer bounds and source page membership, preserves original spans/provenance, and keeps invalid associations unresolved outside the evidence pool. This fixes the same-page label/value and cross-page duplication found during the interrupted v1 run.

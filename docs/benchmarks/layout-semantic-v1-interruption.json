@@ -1,0 +1,10 @@
+{
+  "experiment": "docling-nuextract-full-v1",
+  "interrupted_at": "2026-12-02T19:11:21.037397+00:00",
+  "completed_cases": 8,
+  "complete": false,
+  "reason": "Invalid source provenance: adapter copied full merged text into each charspan and sometimes across pages. Excluded from final comparison; restart v2 with orig charspan slicing.",
+  "report_sha256": "5621a80b8070e9b62755fb63695e7caa032f6313b4eda4035d705f3a7e212584",
+  "owned_container_removed": "609f72159c68",
+  "cleanup_confirmed": true
+}

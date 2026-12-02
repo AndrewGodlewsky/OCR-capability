@@ -15,7 +15,7 @@ def extract(schema, document, generate, token_count):
     plan = prepare(schema)
     rows, row_issues = physical_rows(document)
     result = {
-        "version": "docling-nuextract-full-v1",
+        "version": "docling-nuextract-full-v2",
         "data": copy.deepcopy(plan["empty"]),
         "proposal_data": copy.deepcopy(plan["empty"]),
         "payload": None,

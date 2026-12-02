@@ -1,15 +1,15 @@
 {
   "parser": {
     "run": {
-      "container": "docjson-spike2-27d6e8a468984a028a8ee24e6518bbb6",
-      "image": "sha256:01b712067689458d1b7df415dd5d4bfc5057566fcceb642d0e741d4cda26f2b5",
+      "container": "docjson-spike2-57efa04272244c79ab6421c0395b9210",
+      "image": "sha256:30c3986f2b0f9bf970409b29a82cd9ac80a471dff1e0b8ad5a34b73dcfbf7608",
       "status": "completed",
       "memory": "6g",
       "cpus": 4,
       "timeout_seconds": 600,
       "cleanup_confirmed": true,
       "exit_code": 0,
-      "seconds": 33.35999999998603
+      "seconds": 32.203000000008615
     },
     "observation": {
       "workload_exit_code": 0,
@@ -38,18 +38,18 @@
       "spike2/schema.py": "67a3908d82d924b18a83a1ef0cb0d15b09c27edd51309cad2a17eb543d62c312",
       "spike2/legacy_metrics.py": "b069bbe8c7ee00c146d56e40c73b77cf37ef152657314479c298868322c83d2c",
       "spike2/full_worker.py": "692c3308fa42b036bde41bd34006dd433d3250e11450a2e11805806ca4123bbc",
-      "spike2/extraction.py": "3151dffbd40ddd81c5cffc50c48c32559f3ff4048cd13fab92ad108706cc769e",
+      "spike2/extraction.py": "3ed602249f9cda75841ac41379b0fb1b0022a54eee9fa2e202185826747a8c93",
       "spike2/audit.py": "ea3d6414bbfa1e5b4d75c31e05a191de0851ee1dcb34e528d4a3d91b2ad959d7",
       "spike2/cli.py": "0b845d920ff8b639087853ec5bd93fe04497e6284cfc5d16240fb8d614f3d378",
       "spike2/tables.py": "cc6f0055ce68d1497ba21488624ccb9234826f6ea2726fd59510097c5ae7455d",
       "spike2/vision_smoke.py": "bd9de3f1186e82a075037b7a1f8f449f0f2b7c26b431141ed242d86d499bff05",
       "spike2/container_runtime.py": "91e4d59540d2b824f339dd3b2e8e6cfc4a9a5f36a3cc0f2813b23ee72e98f481",
       "spike2/assets.py": "188992fbc2f13e81a369787a172e7d5447cdeff577f90e02866356920f6b4778",
-      "spike2/benchmark.py": "b7a8c69124afc26a81b3fd5a9fab14df356d4e3feec4b74790ff6231eecd9aa0",
+      "spike2/benchmark.py": "504bbcce6e2a933a3d590a691350d1cbe837f026382cde86ff215a577361e7b2",
       "spike2/comparison.py": "37c7d69428dfb694f916bfbb8c2e41468483fa45250cf38ce2ba54d159a3f79e",
       "spike2/projection.py": "171c13f94c5b60d3ebb79ce8830a19ba7d442273e1b9c9f5f8f36554b32a0153",
       "spike2/provision.py": "0f9e682a46131582473efbaffe545f833838979232091032c936ef2befa9a28f",
-      "spike2/parsers/docling.py": "dc277d0d3c4421e5f7d1e214069c4369fa91e5e42d3d8fc168d7755223b2b40c",
+      "spike2/parsers/docling.py": "cac477eb55901bff5cd9883d8f14b72325d60886b83440f895c3eef6ec3143b6",
       "spike2/parsers/__init__.py": "c30fcd211fd16aa48f2a575608222c50ff6bd92be3b0648dc2462f729f34e847",
       "spike2/parsers/native.py": "5ee583b177193792d2bde33dfb7baedd375b0b5a3e5049fa3541ac6052ae3fab",
       "uv.lock": "68534f4fc61aa6e2a419e98ac1c3eba7ba332949fc719dfc007e4989cc425e19",
@@ -58,21 +58,21 @@
   },
   "semantic": {
     "run": {
-      "container": "docjson-spike2-56be1175aa3541c9a377f4a154067576",
-      "image": "sha256:e9ca445429f4449c608bfd0d5288c3d23d1b6bdf315b95dedbef048b097ddfa5",
+      "container": "docjson-spike2-2a6cce103dd04ea8a60a936594447182",
+      "image": "sha256:39896d0b294de87273950bb61004e2c95c3748559b03f3fdbb67812e6af6e135",
       "status": "completed",
       "memory": "6g",
       "cpus": 4,
       "timeout_seconds": 600,
       "cleanup_confirmed": true,
       "exit_code": 0,
-      "seconds": 103.56200000000536
+      "seconds": 89.68700000000536
     },
     "observation": {
       "workload_exit_code": 0,
       "forbidden_initiation_calls": 0,
       "forbidden_call_details": [],
-      "loopback_model_connects": 77,
+      "loopback_model_connects": 61,
       "interfaces": [
         [
           1,
@@ -95,18 +95,18 @@
       "spike2/schema.py": "67a3908d82d924b18a83a1ef0cb0d15b09c27edd51309cad2a17eb543d62c312",
       "spike2/legacy_metrics.py": "b069bbe8c7ee00c146d56e40c73b77cf37ef152657314479c298868322c83d2c",
       "spike2/full_worker.py": "692c3308fa42b036bde41bd34006dd433d3250e11450a2e11805806ca4123bbc",
-      "spike2/extraction.py": "3151dffbd40ddd81c5cffc50c48c32559f3ff4048cd13fab92ad108706cc769e",
+      "spike2/extraction.py": "3ed602249f9cda75841ac41379b0fb1b0022a54eee9fa2e202185826747a8c93",
       "spike2/audit.py": "ea3d6414bbfa1e5b4d75c31e05a191de0851ee1dcb34e528d4a3d91b2ad959d7",
       "spike2/cli.py": "0b845d920ff8b639087853ec5bd93fe04497e6284cfc5d16240fb8d614f3d378",
       "spike2/tables.py": "cc6f0055ce68d1497ba21488624ccb9234826f6ea2726fd59510097c5ae7455d",
       "spike2/vision_smoke.py": "bd9de3f1186e82a075037b7a1f8f449f0f2b7c26b431141ed242d86d499bff05",
       "spike2/container_runtime.py": "91e4d59540d2b824f339dd3b2e8e6cfc4a9a5f36a3cc0f2813b23ee72e98f481",
       "spike2/assets.py": "188992fbc2f13e81a369787a172e7d5447cdeff577f90e02866356920f6b4778",
-      "spike2/benchmark.py": "b7a8c69124afc26a81b3fd5a9fab14df356d4e3feec4b74790ff6231eecd9aa0",
+      "spike2/benchmark.py": "504bbcce6e2a933a3d590a691350d1cbe837f026382cde86ff215a577361e7b2",
       "spike2/comparison.py": "37c7d69428dfb694f916bfbb8c2e41468483fa45250cf38ce2ba54d159a3f79e",
       "spike2/projection.py": "171c13f94c5b60d3ebb79ce8830a19ba7d442273e1b9c9f5f8f36554b32a0153",
       "spike2/provision.py": "0f9e682a46131582473efbaffe545f833838979232091032c936ef2befa9a28f",
-      "spike2/parsers/docling.py": "dc277d0d3c4421e5f7d1e214069c4369fa91e5e42d3d8fc168d7755223b2b40c",
+      "spike2/parsers/docling.py": "cac477eb55901bff5cd9883d8f14b72325d60886b83440f895c3eef6ec3143b6",
       "spike2/parsers/__init__.py": "c30fcd211fd16aa48f2a575608222c50ff6bd92be3b0648dc2462f729f34e847",
       "spike2/parsers/native.py": "5ee583b177193792d2bde33dfb7baedd375b0b5a3e5049fa3541ac6052ae3fab",
       "uv.lock": "68534f4fc61aa6e2a419e98ac1c3eba7ba332949fc719dfc007e4989cc425e19",

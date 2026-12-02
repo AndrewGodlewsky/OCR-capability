@@ -270,7 +270,7 @@ def main():
         for key, image in images.items()
     }
     report = {
-        "experiment": "docling-nuextract-full-v1",
+        "experiment": "docling-nuextract-full-v2",
         "scorer": comparison.VERSION,
         "complete": False,
         "started_at": datetime.now(timezone.utc).isoformat(),

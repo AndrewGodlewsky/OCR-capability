@@ -10,10 +10,12 @@ def exported():
             {
                 "self_ref": "#/texts/0",
                 "text": "Invoice TEST-1",
+                "orig": "Invoice TEST-1",
                 "label": "text",
                 "prov": [
                     {
                         "page_no": 1,
+                        "charspan": [0, 14],
                         "bbox": {
                             "l": 10,
                             "t": 180,
@@ -83,3 +85,47 @@ def test_missing_converted_pages_stay_in_ledger():
     assert [p["id"] for p in record["pages"]] == [1, 2]
     assert record["pages"][1]["coverage"] == "failed"
     assert "missing_source_page" in record["issues"]
+
+
+@pytest.mark.parametrize("second_page", [1, 2])
+def test_merged_text_uses_original_fragment_for_each_provenance(second_page):
+    data = exported()
+    data["tables"] = []
+    data["pages"]["2"] = {"size": {"width": 100, "height": 200}}
+    item = data["texts"][0]
+    item["orig"] = "Invoice\nTEST-1"
+    item["text"] = "Invoice TEST-1 normalized"
+    first = dict(item["prov"][0], charspan=[0, 7])
+    second = dict(first, page_no=second_page, charspan=[8, 14])
+    item["prov"] = [first, second]
+    record = adapt(data, "success", "a" * 64)
+    assert [e["text"] for e in record["elements"]] == ["Invoice", "TEST-1"]
+    assert [e["source_charspan"] for e in record["elements"]] == [[0, 7], [8, 14]]
+    assert record["elements"][1]["source_provenance"] == second
+    if second_page == 2:
+        assert record["pages"][0]["text"] == "Invoice\n"
+        assert record["pages"][1]["text"] == "TEST-1\n"
+
+
+@pytest.mark.parametrize(
+    "span", [None, [], [0], [0, 99], [-1, 4], [5, 2], [0, 0], [0, 2.5], [False, 3]]
+)
+def test_invalid_text_provenance_is_retained_but_not_used_as_evidence(span):
+    data = exported()
+    data["tables"] = []
+    data["texts"][0]["prov"][0]["charspan"] = span
+    record = adapt(data, "success", "a" * 64)
+    assert record["elements"] == []
+    assert record["pages"][0]["text"] == ""
+    assert "text_provenance_unresolved" in record["issues"]
+    assert record["unresolved_texts"][0]["item"] == data["texts"][0]
+
+
+@pytest.mark.parametrize("missing", ["orig", "prov"])
+def test_missing_original_or_provenance_cannot_create_source_evidence(missing):
+    data = exported()
+    data["tables"] = []
+    del data["texts"][0][missing]
+    record = adapt(data, "success", "a" * 64)
+    assert record["elements"] == []
+    assert "text_provenance_unresolved" in record["issues"]

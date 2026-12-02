@@ -20,7 +20,7 @@ def adapt(data: dict, status: str, source_hash: str) -> dict:
             }
         )
     by_page = {page["id"]: page for page in pages}
-    elements, tables = [], []
+    elements, tables, unresolved_texts = [], [], []
 
     def box(value, page):
         if value is None:
@@ -56,14 +56,32 @@ def adapt(data: dict, status: str, source_hash: str) -> dict:
         return item
 
     for item in data.get("texts", []):
+        invalid = []
+        original = item.get("orig")
         for index, prov in enumerate(item.get("prov", [])):
-            append(
+            span = prov.get("charspan")
+            if (
+                not isinstance(original, str)
+                or not isinstance(span, (list, tuple))
+                or len(span) != 2
+                or any(type(offset) is not int for offset in span)
+                or not 0 <= span[0] < span[1] <= len(original)
+                or prov.get("page_no") not in by_page
+            ):
+                invalid.append(index)
+                continue
+            # Docling offsets refer to orig, not its normalized text representation.
+            element = append(
                 f"{item['self_ref']}@{index}",
-                item["text"],
+                original[span[0] : span[1]],
                 prov["page_no"],
                 prov.get("bbox"),
                 item["label"],
             )
+            element["source_charspan"] = list(span)
+            element["source_provenance"] = prov
+        if invalid or not item.get("prov"):
+            unresolved_texts.append({"item": item, "invalid_provenance_indices": invalid})
     for table in data.get("tables", []):
         # Multi-page source association is not guessed. Preserve raw provenance for later resolution.
         prov = table.get("prov", [])
@@ -104,12 +122,15 @@ def adapt(data: dict, status: str, source_hash: str) -> dict:
     ]
     if status != "success":
         issues.append(status)
+    if unresolved_texts:
+        issues.append("text_provenance_unresolved")
     return {
         "version": 1,
         "provider": "docling",
         "source_sha256": source_hash,
         "pages": pages,
         "elements": elements,
+        "unresolved_texts": unresolved_texts,
         "tables": tables,
         "payload": None,
         "complete": False,

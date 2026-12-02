@@ -6,7 +6,7 @@ Read the [recommendation](../../docs/next-spike.md), [design](../../docs/superpo
 
 The runnable path is PDF → Docling layout/OCR → NuExtract 2B → grounded candidates. It accepts the bounded [schema contract](VENDORED.md): caller-defined names/descriptions, nested objects, strings/numbers/integers/booleans and arrays of flat objects. A PDF can contain 1–50 pages. Each generation has at most 6,144 input tokens and 2,048 output tokens, with at most 16 calls and a shared 600-second document deadline. Context is split at whole elements/rows and field groups; oversized indivisible inputs and truncated outputs stay unresolved. Example JSON templates, image input and packet selection are not implemented in this batch interface. Every output has `payload: null`, unknown confidence and review-required status.
 
-Docling retains page text, element/cell IDs, table geometry and original PDF crop/rotation metadata. Its lower-level source cells identify native/OCR origin, but links from exported table/text items back to those cells remain unresolved. Evidence offsets refer to each canonical page in `parser/stdout.json`, not PDF bytes. Physical row IDs preserve duplicate items and source order. Exact caller-label/column-header matches narrow row evidence; ambiguous quotes and overlapping evidence assigned to different fields are withheld. Missing tables, split rows, cross-page continuation and business-role accuracy remain explicit limitations. Evidence does not certify OCR correctness or document completeness.
+Docling retains page text, element/cell IDs, table geometry and original PDF crop/rotation metadata. Its lower-level source cells identify native/OCR origin, but links from exported table/text items back to those cells remain unresolved. Evidence offsets refer to each canonical page in `parser/stdout.json`, not PDF bytes. Text fragments use validated original Docling character spans; invalid or missing provenance stays unresolved and cannot become evidence. Physical row IDs preserve duplicate items and source order. Exact caller-label/column-header matches narrow row evidence; ambiguous quotes and overlapping evidence assigned to different fields are withheld. Missing tables, split rows, cross-page continuation and business-role accuracy remain explicit limitations. Evidence does not certify OCR correctness or document completeness.
 
 ## Run from the repository root
 
@@ -71,7 +71,7 @@ run_container(
     [
         (models, "/models"),
         (Path("artifacts/spike2/my-first-run/parser/stdout.json"), "/document.json"),
-        (Path("spikes/layout-semantic/examples/invoice-scalars.schema.json"), "/schema.json"),
+        (Path("examples/schemas/invoice.json"), "/schema.json"),
     ],
     "",
     Path("artifacts/spike2/audit-semantic"),
