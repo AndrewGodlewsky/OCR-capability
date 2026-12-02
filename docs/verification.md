@@ -111,3 +111,19 @@ The existing project moved to `spikes/baseline`; `spikes/layout-semantic` is pla
 CI now discovers implemented spikes and gives each its own build/test/evaluation/privacy job. The original public measurements and historical privacy records remain unchanged. The proposed layout/semantic and classifier models have not been implemented by this migration.
 
 The first monorepo CI run passed repository checks but failed in setup-uv's post-job cache save: the discovery-only job installs no dependencies and had no cache directory. Disable caching for that job; implemented-spike jobs retain dependency caching. This was CI orchestration, not a runtime or extraction failure.
+
+
+## Full-schema second-spike verification (2026-12-02)
+
+The full batch path supports typed/nested fields and ordered physical item rows. This verification replaces neither the historical baseline measurements nor the earlier scalar-only first-build record. The full public comparison is tracked separately in the [comparison report](spike2-comparison.md).
+
+- Corrected v2 adapter: **120 local tests passed**, including four real-container lifecycle/boundary tests; **116 offline Linux unit tests passed**, four integration tests deselected there. The new text-provenance regressions failed before the fix and pass after it.
+- Rebuilt parser/model and audit images; exact inventories match the runtime checkout. A fictional native invoice returned **20/20 requested values and 3/3 ordered rows in 89.3 seconds**. This is a development check, not public accuracy evidence.
+- Both fresh native-call audits passed: zero forbidden initiations, loopback-only interfaces, deliberate external probes blocked with `ENETUNREACH`, successful unprivileged workloads and confirmed container teardown. [Exact audit receipts](security/spike2-full-runtime-audit.json); [reviewed scope and boundaries](security/spike2-full-privacy.md).
+- Five repository-runner tests and ten Node checks passed before reporting additions. Two new reporting regressions subsequently passed: absent precision stays undefined and does not become a misleading zero-percent claim. The seven shared Python checks now run together in CI.
+- The interrupted v1 comparison is not valid accuracy evidence: it stopped after eight completed cases because merged text was assigned to incorrect provenance regions/pages. [Interruption receipt](benchmarks/layout-semantic-v1-interruption.json). V2 restarts all 34 unchanged frozen cases.
+- The runtime correction is committed as `f7fa5b48978d408ed4f19f2ff7deda37fd48869d`; all three [CI jobs passed](https://github.com/AndrewGodlewsky/OCR-capability/actions/runs/46950182823). Final comparison/reporting changes need their own final revision checks.
+
+No browser UI automation was performed. The second spike is a CLI/batch path, not a deployed interactive service or calibrated classifier. Complete source traces cannot establish every business role, OCR character or row-continuation relationship.
+
+Actual v2 corpus inspection also verifies the provenance repair: Parseur's merged label/invoice-number and total-label/amount items now split into their respective original character spans. In the 46-page EPA parser record, merged items `#/texts/233`, `#/texts/1568` and `#/texts/1577` now retain distinct fragments on pages 2/7, 23/24 and 24/26 respectively. The record retains all 46 pages and reports zero unresolved text-span associations. This checks source assignment, not the correctness of OCR or extracted business facts.

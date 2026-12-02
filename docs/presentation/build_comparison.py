@@ -229,17 +229,31 @@ def make_slides(report, art):
         inset,
         "The host coordinator passes local read-only files between separate parser and model containers. Docling retains physical cells and rows; NuExtract assigns meaning to caller fields; projection validates types and source quotes. No cloud inference is used. The row and role checks do not certify completeness.",
     )
-    precision = new["field_precision"] or 0
+    precision = new["field_precision"]
     add(
         "More output needs evidence, not blind trust.",
-        text(96, 446, f"{precision:.1%}", 150, fill=ACCENT, family="Instrument Serif")
-        + text(96, 520, "of returned values were correct on the originals", 40)
+        text(
+            96,
+            446,
+            "No answers" if precision is None else f"{precision:.1%}",
+            150,
+            fill=ACCENT,
+            family="Instrument Serif",
+        )
+        + text(
+            96,
+            520,
+            "No values returned; precision is undefined"
+            if precision is None
+            else "of returned values were correct on the originals",
+            40,
+        )
         + lines(
             96,
             666,
             [
                 f"{new['wrong_fields']} wrong values and {new['extra_fields']} extra values remained.",
-                "Evidence proves a source location, not the correct business role.",
+                "Evidence points to a source; the business role still needs checking.",
                 "Every document still requires review; confidence stays unknown.",
             ],
             38,

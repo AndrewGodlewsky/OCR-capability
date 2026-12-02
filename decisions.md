@@ -156,7 +156,7 @@ The new experiment preserves every frozen PDF/schema/truth and historical report
 Four CPU cores, 6 GiB, 16 generation calls, 6,144 input tokens, 2,048 output tokens and a shared 600-second document deadline are fixed for this run. Whole packets receive no annotated-page oracle. Timeouts/failures count against the same requested-value denominator; no response-prefix repair or automatic retry improves their score. Immutable image IDs alone are insufficient provenance: the benchmark also verifies source inventories inside both images against recorded files. Historical native-Windows latency is reported separately from fresh Linux-container cost, with no controlled speed-comparison claim. All 34 cases are seen development data, not a holdout.
 
 
-## D032 ? Restart the full comparison after correcting source attribution
+## D032 — Restart the full comparison after correcting source attribution
 
 The first full-schema experiment was stopped after eight completed cases because merged Docling text was copied into every provenance region, sometimes across pages. This could make an apparently grounded answer cite the wrong source. Docling's installed serializer uses `orig[start:end]`; v2 now validates and retains those original spans, withholding invalid/missing associations. Same-page and cross-page regressions failed before the fix and pass after it. A fresh reviewer confirmed the contract.
 

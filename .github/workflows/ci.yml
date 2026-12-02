@@ -18,7 +18,7 @@ jobs:
           version: "0.13.6"
           python-version: "3.12"
           enable-cache: false
-      - run: python -m unittest discover -s scripts -p test_spikes.py
+      - run: python -m unittest discover -s scripts -p 'test_*.py'
       - run: python scripts/spikes.py check
       - id: spikes
         name: Discover implemented spikes

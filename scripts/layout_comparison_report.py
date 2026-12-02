@@ -8,6 +8,8 @@ from statistics import mean
 
 
 def percent(value):
+    if value is None:
+        return "not defined"
     return f"{100 * value:.1f}%"
 
 
@@ -34,6 +36,15 @@ def render(report):
     ]
     for group in ("originals", "variants"):
         summary = report["summary"][group]
+        paired = [c for c in cases if c["set"] == group]
+        wins = sum(
+            c["grounded"]["correct_fields"] > c["baseline"]["correct_fields"]
+            for c in paired
+        )
+        losses = sum(
+            c["grounded"]["correct_fields"] < c["baseline"]["correct_fields"]
+            for c in paired
+        )
         rows = []
         for view, label in (
             ("baseline", "Historical baseline"),
@@ -79,6 +90,9 @@ def render(report):
         ]
         parts += [
             "Typed proposals are normalized valid values with recognized physical row IDs, not raw model accuracy. Unknown/duplicate/malformed row proposals are counted below. Empty containers and nulls are not scalar predictions."
+        ]
+        parts += [
+            f"By correct-value count per document, the new grounded path improves {wins}, regresses {losses}, and ties {len(paired) - wins - losses}. Aggregate field recall weights documents with more requested fields more heavily; mean per-document recall below gives each document equal weight."
         ]
         parts += [
             table(
