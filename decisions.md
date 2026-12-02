@@ -45,3 +45,9 @@ A regression test demonstrated that a native continuation page without repeated 
 ## D011 — Separate offline proof from the interactive networking profile
 
 Docker 29 in this environment left the host port unpublished on the internal-only bridge; HTTP connection tests failed while container health passed. Use a normal bridge with a loopback-only published port for the interactive single-container demo. Prove offline behavior separately with `docker run --network none`. Runtime code has no hosted inference calls, but the interactive Compose profile does not enforce an egress firewall. Production deployment must add network policy; do not claim application offline flags prevent every possible socket connection.
+
+## D012 — Close native false-acceptance paths found in independent review
+
+The reviewer reproduced wrong accepted results beyond the development templates. Added regression tests before fixes: preserve colon-containing item descriptions; send uncertain summary/footer boundaries to review; reject unrequested/unmapped physical table headers; reject the same evidence span assigned to different fields or arrays; flag side-by-side scalar labels; require decimal-to-JSON-number round trips without value loss. These checks deliberately prefer review to incomplete or misassigned native data. Proper physical-column/role modeling remains future work.
+
+The review also found an old accepted download could remain available after loading new inputs. Classified that as a data-association risk, cleared results on input changes, and discard in-flight responses when inputs changed. Two dependency-free Node tests exercise actual page handlers without controlling a browser. Tiny-number underflow was likewise treated as a correctness issue despite its unusual input.

@@ -52,12 +52,15 @@ The [enterprise design](docs/self-hosted-document-extraction-design.md) is the l
 uv run pytest -m "not model" -q
 uv run ruff check .
 uv run ruff format --check .
+node --test scripts/test_ui.mjs
 uv run python -m evals.run
 docker build --target test -t docjson-test .
 docker run --rm --network none --memory 4g --cpus 4 docjson-test
 ```
 
 Synthetic examples and truth are committed. Regenerate with `uv run python -m evals.generate`. Evaluation reports exact matches, candidate field accuracy, review outcomes and false acceptances. These templates are development fixtures, not a held-out production benchmark.
+
+The Node check uses Node 20+ to exercise page state without browser automation; it is not a visual UI test. See [final verification](docs/verification.md) for exact results and review fixes.
 
 ## Optional local GLiNER2 experiment
 

@@ -1,5 +1,7 @@
 # Self-hosted Document Extraction Implementation Plan
 
+> Enterprise backlog, retained as a future direction. The current delivery follows [the bounded spike plan](2026-12-02-working-spike.md). Unchecked tasks here are not claims about the working spike's completeness.
+
 > **For agentic workers:** Use `superpowers:executing-plans` to implement this plan task by task. Delegate only when the user or applicable instructions authorize it. Checkboxes track future implementation, not work completed during planning.
 
 **Goal:** Accept a PDF and supported JSON Schema and return an evidence-backed JSON payload entirely on customer infrastructure.

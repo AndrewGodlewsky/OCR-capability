@@ -43,6 +43,8 @@ The optional model remains a CLI experiment for scalar candidates. It does not a
 
 One upstream PyTorch JIT deprecation warning appears during model loading. It does not fail inference. The baseline tests do not need PyTorch.
 
+Final independent-review fixes added six native regression cases and two UI state tests. Windows passed 40 tests; offline Linux passed 39 with one optional-model skip. See [verification and review disposition](verification.md). These adversarial cases complement the nine-template demonstration and are retained in the narrative.
+
 ## Reproduce and extend
 
 Run the README's test/evaluation commands. `evals.run` exits nonzero if it observes a false acceptance. Review count, candidate correctness and exact matches are reported separately; a zero false-acceptance count alone is insufficient because a system can simply decline everything.

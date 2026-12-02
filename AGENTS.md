@@ -30,6 +30,7 @@ uv sync --frozen --python 3.12
 uv run pytest -m "not model" -q
 uv run ruff check .
 uv run ruff format --check .
+node --test scripts/test_ui.mjs
 uv run python -m evals.run
 docker build --target test -t docjson-test .
 docker run --rm --network none --memory 4g --cpus 4 docjson-test

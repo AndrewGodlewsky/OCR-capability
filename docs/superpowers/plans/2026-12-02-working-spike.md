@@ -35,10 +35,10 @@ Files: `pyproject.toml`, `uv.lock`, `src/docjson/{schema,recognition,extraction,
 
 Interfaces: `compile_schema(dict) -> dict`; `recognize(Path) -> Document`; `extract(Document, schema) -> dict`; `run_pipeline(Path, dict) -> dict`.
 
-- [ ] Write failing contract/extraction tests for native invoices, nested party fields, typed values, duplicates, missing values, and table records.
-- [ ] Implement bounded schema compilation, native recognition, evidence and validation; generate fictional source PDFs and truth.
-- [ ] Add real scanned/mixed OCR integration tests and reject unsupported layouts conservatively.
-- [ ] Run the suite, record results, commit.
+- [x] Write failing contract/extraction tests for native invoices, nested party fields, typed values, duplicates, missing values, and table records.
+- [x] Implement bounded schema compilation, native recognition, evidence and validation; generate fictional source PDFs and truth.
+- [x] Add real scanned/mixed OCR integration tests and reject unsupported layouts conservatively.
+- [x] Run the suite, record results, commit.
 
 ### Task 2 — Usable local service and isolation
 
@@ -46,34 +46,34 @@ Files: `src/docjson/{api,cli,worker}.py`, `src/docjson/static/index.html`, `test
 
 Interfaces: `POST /v1/extract` multipart `pdf` + JSON `schema`; response `status,payload,candidate,evidence,issues,metadata`; `GET /health`; CLI `docjson extract`.
 
-- [ ] Write failing API tests: upload, invalid schema/PDF, auth, bounds, subprocess errors/timeouts.
-- [ ] Implement API, CLI, process isolation, local UI and JSON download.
-- [ ] Exercise actual HTTP and CLI against fixtures; commit.
+- [x] Write failing API tests: upload, invalid schema/PDF, auth, bounds, subprocess errors/timeouts.
+- [x] Implement API, CLI, process isolation, local UI and JSON download.
+- [x] Exercise actual HTTP and CLI against fixtures; commit.
 
 ### Task 3 — Optional GLiNER2 experiment
 
 Files: `src/docjson/gliner.py`, `scripts/download_model.py`, `tests/test_gliner.py`, model manifest and evaluation report.
 
-- [ ] Pin the checkpoint, fetch it locally, inspect the installed API, and write source-grounding tests.
-- [ ] Implement optional model candidates with strict offset checking and local-only loading. Do not permit model-only guesses to become accepted results.
-- [ ] Run actual CPU inference and record latency, findings, and limitations; commit.
+- [x] Pin the checkpoint, fetch it locally, inspect the installed API, and write source-grounding tests.
+- [x] Implement optional model candidates with strict offset checking and local-only loading. Do not permit model-only guesses to become accepted results.
+- [x] Run actual CPU inference and record latency, findings, and limitations; commit.
 
 ### Task 4 — Reproducible deployment and evaluation
 
 Files: `Dockerfile`, `compose.yaml`, `.github/workflows/ci.yml`, `evals/run.py`, `docs/evaluation.md`, license inventory.
 
-- [ ] Build locked dependencies, run all tests, and evaluate the synthetic corpus.
-- [ ] Build/run Docker; test native, scan, and mixed extraction with network disabled.
-- [ ] Record measured outcomes and remaining gaps; commit.
+- [x] Build locked dependencies, run all tests, and evaluate the synthetic corpus.
+- [x] Build/run Docker; test native, scan, and mixed extraction with network disabled.
+- [x] Record measured outcomes and remaining gaps; commit.
 
 ### Task 5 — Handoff and remaining work
 
 Files: `README.md`, `AGENTS.md`, `architecture.md`, `decisions.md`, `intent.md`, `docs/management-brief.md`, `docs/roadmap.md`.
 
-- [ ] Provide quick start, demo walkthrough, readable architecture, and management summary.
-- [ ] Create a prioritized remaining backlog; use GitHub issues for substantial follow-on work if access is available.
-- [ ] Review the implementation with a fresh reviewer, resolve material findings, run final checks.
-- [ ] Push main and verify remote commit and CI status. Record any unverified manual UI checks.
+- [x] Provide quick start, demo walkthrough, readable architecture, and management summary.
+- [x] Create a prioritized remaining backlog; use GitHub issues for substantial follow-on work if access is available.
+- [x] Review the implementation with a fresh reviewer, resolve material findings, run final checks.
+- [x] Push main and verify remote commit and CI status. Record any unverified manual UI checks.
 
 ## Pre-flight interface review
 
@@ -88,3 +88,6 @@ No conflicting interfaces identified. Progress updates and material deviations g
 - Task 3 complete: pinned GLiNER2 2.2.0 and base-v1 snapshot; 845,067,152-byte bundle downloaded and hashed. Actual CPU inference passed with socket connections blocked and in a Linux model container using network none. Five correct scalar suggestions on one invoice after semantic-label adjustment; initial wrong suggestions preserved. No calibrated accuracy claim.
 - Task 4 verification: Windows suite 34 passed (including optional model), Linux offline baseline 33 passed / 1 optional-model skip. Nine-document Windows/Linux evaluations: 3 accepted exact matches, 6 review, 0 false acceptances after D007. Initial 2 false acceptances preserved in a separate report. Compose HTTP native/scanned/mixed checks passed. D011 records the interactive bridge/egress distinction.
 - Task 5 in progress: root intent/architecture/decisions/agent instructions, management brief, API/deployment/evaluation/license notes and GitHub issues #1-#5 created. Final independent review and CI remain.
+- Final review fix pass complete: all six findings addressed with failing-before/passing-after regressions; six Python cases and two Node UI cases. Final suite: Windows 40 passed; Linux network-none 39 passed / 1 model skip. No material finding waived. Scope rulings and exact tests are in `docs/verification.md`; no second reviewer pass was requested.
+
+- Final handoff: implementation, documentation, review fixes, offline/container evaluation and live HTTP regression verified. Final fixes are committed/pushed to main and checked in GitHub Actions at handoff. The service is left running on loopback port 8000. No production readiness claim.

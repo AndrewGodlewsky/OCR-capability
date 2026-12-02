@@ -18,6 +18,8 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      - name: Test UI state transitions without browser automation
+        run: node --test scripts/test_ui.mjs
       - run: docker build --target test -t docjson-test .
       - name: Test CPU extraction without networking
         run: docker run --rm --network none --memory 4g --cpus 4 --pids-limit 128 docjson-test

@@ -1,5 +1,6 @@
 """Conservative label and table extraction; all values retain page-local evidence."""
 
+import math
 import re
 from datetime import date, datetime
 from decimal import Decimal
@@ -35,7 +36,10 @@ def normalize(raw, spec):
             if value != value.to_integral_value():
                 raise ValueError("Expected an integer")
             return int(value)
-        return float(value)
+        number = float(value)
+        if not math.isfinite(number) or Decimal(str(number)) != value:
+            raise ValueError("Number cannot round-trip through JSON without loss; request a string")
+        return number
     if t == "boolean":
         if raw.lower() not in ("true", "false", "yes", "no"):
             raise ValueError("Expected explicit true/false or yes/no")
@@ -101,6 +105,15 @@ def extract(document, schema):
                         r"^" + label_pattern(label) + r"\s*(?::|#)\s*(.+)$", line.text, re.I
                     )
                     if match:
+                        if spec.get("format") != "date-time" and re.search(
+                            r"\b[A-Za-z][A-Za-z0-9 _/-]{0,60}\s*[:#]", match.group(1)
+                        ):
+                            issue(
+                                path,
+                                "inline_fields",
+                                "Multiple labels or unsupported punctuation on one line",
+                            )
+                            continue
                         start = line.start + match.start(1)
                         matches.append(
                             (
@@ -126,6 +139,7 @@ def extract(document, schema):
             anchors = None
             for line in page.lines:
                 header = []
+                header_spans = []
                 for col, col_spec in properties.items():
                     for label in labels(col, col_spec):
                         match = re.search(
@@ -134,17 +148,33 @@ def extract(document, schema):
                         if match:
                             word = next(w for w in line.words if w.end > line.start + match.start())
                             header.append((word.bbox[0], col))
+                            header_spans.append(
+                                (line.start + match.start(), line.start + match.end())
+                            )
                             break
                 if len(header) == len(properties) and len({x for x, _ in header}) == len(header):
+                    if any(
+                        not any(w.start < end and w.end > start for start, end in header_spans)
+                        for w in line.words
+                    ):
+                        issue(
+                            path,
+                            "unmapped_columns",
+                            "Table has header content outside requested columns; cannot safely assign cells",
+                        )
+                        return records
                     anchors = sorted(header)
                     found_header = True
                     header_pages.add(page.number)
                     continue
                 if anchors is None:
                     continue
-                if ":" in line.text or re.match(
-                    r"^(?:sub\s*total|grand total|total|page\s+\d)\b", line.text, re.I
-                ):
+                if re.match(r"^(?:sub\s*total|grand total|total|page\s+\d)\b", line.text, re.I):
+                    issue(
+                        path,
+                        "table_boundary",
+                        "Summary/footer or ambiguous row boundary requires review",
+                    )
                     anchors = None
                     continue
                 buckets = {col: [] for _, col in anchors}
@@ -192,6 +222,17 @@ def extract(document, schema):
         return result
 
     candidate = build(schema)
+    evidence_owners = {}
+    for path, ev in sources.items():
+        key = (ev["page"], ev["start"], ev["end"])
+        if key in evidence_owners:
+            issue(
+                path,
+                "reused_evidence",
+                f"Source also assigned to {evidence_owners[key]}; field roles are ambiguous",
+            )
+        else:
+            evidence_owners[key] = path
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
     for err in validator.iter_errors(candidate):
         path = ""

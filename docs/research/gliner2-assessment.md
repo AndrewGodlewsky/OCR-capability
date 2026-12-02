@@ -1,5 +1,7 @@
 # GLiNER2 assessment for self-hosted document extraction
 
+> This source-research snapshot predates implementation. Actual local installation, pinned artifact hashes and CPU/offline inference results are now recorded in [the spike evaluation](../evaluation.md). Statements below about tests not yet run describe the research stage, not current repository status.
+
 Research date: 2026-12-02. Scope: invoices, shipping documents and packing lists; PDF plus caller-supplied JSON Schema; CPU baseline, optional GPU, no cloud inference. This is source research, not an installed or benchmarked implementation.
 
 **Decision: evaluate GLiNER2 as the text extraction stage, with a separate PDF/OCR/layout pipeline and schema adapter. It is not a complete PDF-to-arbitrary-JSON-Schema engine.** Its useful properties are local inference, configurable semantic fields, and character-level evidence. The main risks for this workload are line-item association, long field values, repeated rows, OCR quality and document-wide relationships. These are engineering inferences from the API and limits below, not measured accuracy claims.

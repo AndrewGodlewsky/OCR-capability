@@ -1,5 +1,7 @@
 # Self-hosted PDF to JSON service design
 
+> Historical enterprise proposal. A narrower working spike now exists: see [current architecture](../architecture.md), [decisions](../decisions.md), and [measured evaluation](evaluation.md). Features described here are not automatically implemented.
+
 Prepared December 2, 2026. Proposed design for invoices, shipping documents, and packing lists. Companion: [implementation backlog](superpowers/plans/2026-12-02-document-extraction.md).
 
 Build a Python service that accepts a PDF and a supported JSON Schema, extracts facts locally, and returns a schema-valid payload with separately retrievable evidence. Start with native PDF text, Docling for layout and tables, RapidOCR for scanned content, and GLiNER2 for schema-conditioned field candidates. Keep normalization, row association, acceptance decisions, and JSON construction in application code.
