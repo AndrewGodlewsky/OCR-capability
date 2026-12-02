@@ -1,0 +1,1960 @@
+[
+  {
+    "id": "logistics-lta-bill",
+    "family": "bill-of-lading",
+    "title": "LTA annotated sample vehicle bill of lading",
+    "publisher": "Singapore Land Transport Authority",
+    "source_url": "https://onemotoring.lta.gov.sg/content/dam/onemotoring/Selling%20%26%20Deregistering/pdf/SampleBL%28label%29.pdf",
+    "landing_url": "https://onemotoring.lta.gov.sg/content/dam/onemotoring/Selling%20%26%20Deregistering/pdf/SampleBL%28label%29.pdf",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "f3e43fd079ae67a04d2c60c3962aef809618a0cdc9e1ee2d354a30bdc12e046b",
+    "file": "artifacts/public-pdfs/logistics/lta-bill.pdf",
+    "pages": 1,
+    "complexity": "high",
+    "features": [
+      "raster_scan",
+      "watermark",
+      "instructional_callouts",
+      "multiple_parties",
+      "boxed_fields",
+      "units_attached"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://onemotoring.lta.gov.sg/content/dam/onemotoring/Selling%20%26%20Deregistering/pdf/SampleBL%28label%29.pdf",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shipper": {
+          "type": "string",
+          "title": "Shipper",
+          "description": "Shipper company name, excluding address and telephone."
+        },
+        "consignee": {
+          "type": "string",
+          "title": "Consignee",
+          "description": "Consignee company name, excluding address and telephone."
+        },
+        "place_of_receipt": {
+          "type": "string",
+          "title": "Place of Receipt",
+          "description": "Place where the shipment is received."
+        },
+        "port_of_discharge": {
+          "type": "string",
+          "title": "Port of Discharge",
+          "description": "Named discharge port."
+        },
+        "place_of_delivery": {
+          "type": "string",
+          "title": "Place of Delivery",
+          "description": "Final delivery place as printed."
+        },
+        "on_board_date": {
+          "type": "string",
+          "title": "On Board Date",
+          "description": "Printed date string without interpreting day/month order."
+        },
+        "gross_weight": {
+          "type": "string",
+          "title": "GROSS WEIGHT (KGS)",
+          "description": "Printed cargo gross weight including attached unit."
+        }
+      },
+      "required": [
+        "shipper",
+        "consignee",
+        "place_of_receipt",
+        "port_of_discharge",
+        "place_of_delivery",
+        "on_board_date",
+        "gross_weight"
+      ]
+    },
+    "truth": {
+      "shipper": "Example Pte Ltd",
+      "consignee": "Car Company UK Ltd",
+      "place_of_receipt": "SINGAPORE",
+      "port_of_discharge": "Hampton",
+      "place_of_delivery": "Yellowstone, UK",
+      "on_board_date": "03/08/2018",
+      "gross_weight": "1,258.0000KGS"
+    },
+    "evidence": [
+      {
+        "path": "/shipper",
+        "page": 1,
+        "quote": "Example Pte Ltd",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/consignee",
+        "page": 1,
+        "quote": "Car Company UK Ltd",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/place_of_receipt",
+        "page": 1,
+        "quote": "SINGAPORE",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/port_of_discharge",
+        "page": 1,
+        "quote": "Hampton",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/place_of_delivery",
+        "page": 1,
+        "quote": "Yellowstone, UK",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/on_board_date",
+        "page": 1,
+        "quote": "03/08/2018",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/gross_weight",
+        "page": 1,
+        "quote": "1,258.0000KGS",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "One-page government sample containing red/blue instructional callouts and scanned source. The callout example ABC123000 is not the shipment B/L identifier. Cargo table has merged/irregular cells and is not requested. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+    "annotation_audit": "bench/audits/logistics.json"
+  },
+  {
+    "id": "logistics-yjit-bill",
+    "family": "bill-of-lading",
+    "title": "YJIT test bill of lading",
+    "publisher": "YJIT",
+    "source_url": "https://www.yjit.co.kr/Files/BL_SAMPLE.pdf",
+    "landing_url": "https://www.yjit.co.kr/Files/BL_SAMPLE.pdf",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "fb2d039e7d6995e5a29887b04e0561dab449a9def945d3e54b2ff518322b19e0",
+    "file": "artifacts/public-pdfs/logistics/yjit-bill.pdf",
+    "pages": 1,
+    "complexity": "high",
+    "features": [
+      "raster_document",
+      "watermark",
+      "multiple_parties",
+      "boxed_fields",
+      "units_attached"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://www.yjit.co.kr/Files/BL_SAMPLE.pdf",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bill_number": {
+          "type": "string",
+          "title": "Bill of Lading No.",
+          "description": "The test shipment bill of lading identifier."
+        },
+        "shipper": {
+          "type": "string",
+          "title": "Shipper/Exporter",
+          "description": "Company name in the shipper box; duplicate printing denotes one company."
+        },
+        "consignee": {
+          "type": "string",
+          "title": "Consignee",
+          "description": "Company name in the consignee box, excluding address."
+        },
+        "port_of_loading": {
+          "type": "string",
+          "title": "Port of loading",
+          "description": "Shipment loading port and country."
+        },
+        "port_of_discharge": {
+          "type": "string",
+          "title": "Port of discharge",
+          "description": "Shipment discharge port and country."
+        },
+        "measurement": {
+          "type": "string",
+          "title": "Measurement",
+          "description": "Printed cargo volume including attached unit."
+        },
+        "original_bills": {
+          "type": "string",
+          "title": "Number of Original B/L's",
+          "description": "Number of originals exactly as printed."
+        },
+        "on_board_date": {
+          "type": "string",
+          "title": "LADEN ON BOARD",
+          "description": "Date printed below the laden-on-board legend."
+        }
+      },
+      "required": [
+        "bill_number",
+        "shipper",
+        "consignee",
+        "port_of_loading",
+        "port_of_discharge",
+        "measurement",
+        "original_bills",
+        "on_board_date"
+      ]
+    },
+    "truth": {
+      "bill_number": "TEST20230328001",
+      "shipper": "YANG JAY CO., LTD",
+      "consignee": "YJIT CO.LTD",
+      "port_of_loading": "BUSAN, KOREA",
+      "port_of_discharge": "SHANGHAI, CHINA",
+      "measurement": "11.000CBM",
+      "original_bills": "THREE(3)",
+      "on_board_date": "MAR.28.2023"
+    },
+    "evidence": [
+      {
+        "path": "/bill_number",
+        "page": 1,
+        "quote": "TEST20230328001",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/shipper",
+        "page": 1,
+        "quote": "YANG JAY CO., LTD",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/consignee",
+        "page": 1,
+        "quote": "YJIT CO.LTD",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/port_of_loading",
+        "page": 1,
+        "quote": "BUSAN, KOREA",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/port_of_discharge",
+        "page": 1,
+        "quote": "SHANGHAI, CHINA",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/measurement",
+        "page": 1,
+        "quote": "11.000CBM",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/original_bills",
+        "page": 1,
+        "quote": "THREE(3)",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/on_board_date",
+        "page": 1,
+        "quote": "MAR.28.2023",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "Full-page image with only tiny native text; watermark obscures the cargo description, so no complete cargo array is asserted. No reading of an obscured field was inferred. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+    "annotation_audit": "bench/audits/logistics.json"
+  },
+  {
+    "id": "logistics-ovrseas-bill",
+    "family": "bill-of-lading",
+    "title": "ovrseas populated ocean bill of lading",
+    "publisher": "ovrseas",
+    "source_url": "https://ovrseas.io/samples/bill-of-lading-sample.pdf",
+    "landing_url": "https://ovrseas.io/templates/bill-of-lading",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "90c25826f372d8ddc14d55dca2111268d18bb8f1386897d0136dc39e1b9b30ce",
+    "file": "artifacts/public-pdfs/logistics/ovrseas-bill.pdf",
+    "pages": 1,
+    "complexity": "medium",
+    "features": [
+      "native_text",
+      "multiple_parties",
+      "side_by_side_fields",
+      "complete_table",
+      "wrapped_cells",
+      "container_table"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://ovrseas.io/templates/bill-of-lading",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bill_number": {
+          "type": "string",
+          "title": "Bill of Lading Number",
+          "description": "Bill of lading identifier."
+        },
+        "shipper": {
+          "type": "string",
+          "title": "Shipper",
+          "description": "Shipper company name, excluding address."
+        },
+        "consignee": {
+          "type": "string",
+          "title": "Consignee",
+          "description": "Consignee company name, excluding address."
+        },
+        "vessel": {
+          "type": "string",
+          "title": "Vessel / Aircraft",
+          "description": "Named carrying vessel."
+        },
+        "port_of_loading": {
+          "type": "string",
+          "title": "Port of Loading",
+          "description": "Printed loading port."
+        },
+        "freight_charges": {
+          "type": "string",
+          "title": "Freight Charges",
+          "description": "Printed freight payment instruction."
+        },
+        "items": {
+          "type": "array",
+          "title": "Items",
+          "description": "All populated detail rows in printed order; exclude blank rows and summary totals.",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "marks": {
+                "type": "string",
+                "title": "MARKS & NUMBERS",
+                "description": "Marks and numbers for this cargo row."
+              },
+              "packages": {
+                "type": "string",
+                "title": "KIND & NO OF PKGS",
+                "description": "Package type and count as printed."
+              },
+              "description": {
+                "type": "string",
+                "title": "DESCRIPTION OF GOODS",
+                "description": "Full goods description."
+              },
+              "net_weight": {
+                "type": "number",
+                "title": "NET WT (KG)",
+                "description": "Net cargo weight in kilograms."
+              },
+              "gross_weight": {
+                "type": "number",
+                "title": "GROSS WT (KG)",
+                "description": "Gross cargo weight in kilograms."
+              },
+              "measurement": {
+                "type": "number",
+                "title": "MEAS. (m\u00b3)",
+                "description": "Cargo volume in cubic metres."
+              }
+            },
+            "required": [
+              "marks",
+              "packages",
+              "description",
+              "net_weight",
+              "gross_weight",
+              "measurement"
+            ]
+          }
+        }
+      },
+      "required": [
+        "bill_number",
+        "shipper",
+        "consignee",
+        "vessel",
+        "port_of_loading",
+        "freight_charges",
+        "items"
+      ]
+    },
+    "truth": {
+      "bill_number": "POLU2501150042",
+      "shipper": "Pacific Trading Co.",
+      "consignee": "Sydney Import Ltd.",
+      "vessel": "PACIFIC AURORA",
+      "port_of_loading": "Long Beach, USA",
+      "freight_charges": "FREIGHT COLLECT",
+      "items": [
+        {
+          "marks": "SYDIMP 1-20",
+          "packages": "PLT X 20",
+          "description": "Stainless Steel Cookware Sets",
+          "net_weight": 2400,
+          "gross_weight": 2800,
+          "measurement": 28.5
+        },
+        {
+          "marks": "SYDIMP 21-40",
+          "packages": "CTN X 500",
+          "description": "Non-stick Frying Pans 28cm",
+          "net_weight": 1800,
+          "gross_weight": 2100,
+          "measurement": 18.2
+        },
+        {
+          "marks": "SYDIMP 41-60",
+          "packages": "CTN X 400",
+          "description": "Kitchen Utensil Sets (5pc)",
+          "net_weight": 1200,
+          "gross_weight": 1400,
+          "measurement": 12.8
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "/bill_number",
+        "page": 1,
+        "quote": "POLU2501150042",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/shipper",
+        "page": 1,
+        "quote": "Pacific Trading Co.",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/consignee",
+        "page": 1,
+        "quote": "Sydney Import Ltd.",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/vessel",
+        "page": 1,
+        "quote": "PACIFIC AURORA",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/port_of_loading",
+        "page": 1,
+        "quote": "Long Beach, USA",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/freight_charges",
+        "page": 1,
+        "quote": "FREIGHT COLLECT",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/items/0/marks",
+        "page": 1,
+        "quote": "SYDIMP 1-20",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/packages",
+        "page": 1,
+        "quote": "PLT X 20",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/description",
+        "page": 1,
+        "quote": "Stainless Steel Cookware Sets",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/net_weight",
+        "page": 1,
+        "quote": "2,400.00",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/gross_weight",
+        "page": 1,
+        "quote": "2,800.00",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/measurement",
+        "page": 1,
+        "quote": "28.500",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/marks",
+        "page": 1,
+        "quote": "SYDIMP 21-40",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/packages",
+        "page": 1,
+        "quote": "CTN X 500",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/description",
+        "page": 1,
+        "quote": "Non-stick Frying Pans 28cm",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/net_weight",
+        "page": 1,
+        "quote": "1,800.00",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/gross_weight",
+        "page": 1,
+        "quote": "2,100.00",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/measurement",
+        "page": 1,
+        "quote": "18.200",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/marks",
+        "page": 1,
+        "quote": "SYDIMP 41-60",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/packages",
+        "page": 1,
+        "quote": "CTN X 400",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/description",
+        "page": 1,
+        "quote": "Kitchen Utensil Sets (5pc)",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/net_weight",
+        "page": 1,
+        "quote": "1,200.00",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/gross_weight",
+        "page": 1,
+        "quote": "1,400.00",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/measurement",
+        "page": 1,
+        "quote": "12.800",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "All three cargo rows and all six cargo columns annotated. The separate container-information table is outside the requested cargo array. Related publisher/layout to ovrseas-packing; do not treat as independent supplier evidence. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+    "annotation_audit": "bench/audits/logistics.json"
+  },
+  {
+    "id": "logistics-exportdoc-packing",
+    "family": "packing-list",
+    "title": "ExportDoc Pro populated demo packing list",
+    "publisher": "ExportDoc Pro",
+    "source_url": "https://exportdocpro.com/samples/exportdoc-packing-list-sample.pdf",
+    "landing_url": "https://exportdocpro.com/en/documents/packing-list",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "fc3cc01f3956b88f7cf7b855aeb11f27b16b50da45ebb9a4ed8afcd89ed8ba95",
+    "file": "artifacts/public-pdfs/logistics/exportdoc-packing.pdf",
+    "pages": 1,
+    "complexity": "medium",
+    "features": [
+      "raster_document",
+      "multiple_parties",
+      "side_by_side_fields",
+      "complete_table",
+      "wrapped_cells"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://exportdocpro.com/en/documents/packing-list",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document_number": {
+          "type": "string",
+          "title": "Document No.",
+          "description": "Packing list document identifier."
+        },
+        "date": {
+          "type": "string",
+          "title": "Date",
+          "description": "Packing list date as printed."
+        },
+        "seller": {
+          "type": "string",
+          "title": "SELLER / EXPORTER",
+          "description": "Seller company name, excluding address and contacts."
+        },
+        "buyer": {
+          "type": "string",
+          "title": "BUYER / IMPORTER",
+          "description": "Buyer company name, excluding address and contacts."
+        },
+        "incoterm": {
+          "type": "string",
+          "title": "INCOTERM",
+          "description": "Printed delivery term and named place."
+        },
+        "port_of_destination": {
+          "type": "string",
+          "title": "PORT OF DESTINATION",
+          "description": "Destination port and country."
+        },
+        "items": {
+          "type": "array",
+          "title": "Items",
+          "description": "All populated detail rows in printed order; exclude blank rows and summary totals.",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "number": {
+                "type": "integer",
+                "title": "NO.",
+                "description": "Printed detail row number."
+              },
+              "description": {
+                "type": "string",
+                "title": "DESCRIPTION OF GOODS",
+                "description": "Complete goods description."
+              },
+              "sku": {
+                "type": "string",
+                "title": "SKU",
+                "description": "Stock keeping identifier."
+              },
+              "quantity": {
+                "type": "string",
+                "title": "QTY",
+                "description": "Quantity and printed unit."
+              },
+              "packages": {
+                "type": "integer",
+                "title": "PKGS",
+                "description": "Package count."
+              },
+              "net_weight": {
+                "type": "number",
+                "title": "NET KG",
+                "description": "Net weight in kilograms."
+              },
+              "gross_weight": {
+                "type": "number",
+                "title": "GROSS KG",
+                "description": "Gross weight in kilograms."
+              },
+              "volume": {
+                "type": "number",
+                "title": "CBM",
+                "description": "Volume in cubic metres."
+              }
+            },
+            "required": [
+              "number",
+              "description",
+              "sku",
+              "quantity",
+              "packages",
+              "net_weight",
+              "gross_weight",
+              "volume"
+            ]
+          }
+        }
+      },
+      "required": [
+        "document_number",
+        "date",
+        "seller",
+        "buyer",
+        "incoterm",
+        "port_of_destination",
+        "items"
+      ]
+    },
+    "truth": {
+      "document_number": "PL-20260830-08300186",
+      "date": "2026-08-30",
+      "seller": "Ningbo Qihang Export Co., Ltd.",
+      "buyer": "Global Fashion Inc.",
+      "incoterm": "FOB Ningbo",
+      "port_of_destination": "New York, USA",
+      "items": [
+        {
+          "number": 1,
+          "description": "100% Cotton T-shirt, unisex, assorted colors",
+          "sku": "CT-2408",
+          "quantity": "500 PCS",
+          "packages": 20,
+          "net_weight": 150,
+          "gross_weight": 170,
+          "volume": 1.68
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "/document_number",
+        "page": 1,
+        "quote": "PL-20260830-08300186",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/date",
+        "page": 1,
+        "quote": "2026-08-30",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/seller",
+        "page": 1,
+        "quote": "Ningbo Qihang Export Co., Ltd.",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/buyer",
+        "page": 1,
+        "quote": "Global Fashion Inc.",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/incoterm",
+        "page": 1,
+        "quote": "FOB Ningbo",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/port_of_destination",
+        "page": 1,
+        "quote": "New York, USA",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/items/0/number",
+        "page": 1,
+        "quote": "1",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/description",
+        "page": 1,
+        "quote": "100% Cotton T-shirt, unisex, assorted colors",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/sku",
+        "page": 1,
+        "quote": "CT-2408",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/quantity",
+        "page": 1,
+        "quote": "500 PCS",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/packages",
+        "page": 1,
+        "quote": "20",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/net_weight",
+        "page": 1,
+        "quote": "150.00",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/gross_weight",
+        "page": 1,
+        "quote": "170.00",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/volume",
+        "page": 1,
+        "quote": "1.680",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "All one detail row and all eight table columns annotated. PDF native text contains only pagination; truth was transcribed from pixels, not inferred from the landing-page illustrative example, which contains different data. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+    "annotation_audit": "bench/audits/logistics.json"
+  },
+  {
+    "id": "logistics-packlistly-packing",
+    "family": "packing-list",
+    "title": "Packlistly outdoor goods packing list",
+    "publisher": "Packlistly",
+    "source_url": "https://packlistly.com/samples/packing-list.pdf?lang=en",
+    "landing_url": "https://packlistly.com/samples?lang=en",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "d405a620dd3781e1cb98f090590b489cd72f4005a41ec7c6f6042eb08054f49d",
+    "file": "artifacts/public-pdfs/logistics/packlistly-packing.pdf",
+    "pages": 1,
+    "complexity": "high",
+    "features": [
+      "native_text",
+      "watermark",
+      "multiple_parties",
+      "side_by_side_fields",
+      "complete_table",
+      "wrapped_cells",
+      "mixed_units",
+      "unicode"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://packlistly.com/samples?lang=en",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice_number": {
+          "type": "string",
+          "title": "Invoice no.",
+          "description": "Invoice identifier associated with this packing list."
+        },
+        "date": {
+          "type": "string",
+          "title": "Date",
+          "description": "Packing list date as printed."
+        },
+        "seller": {
+          "type": "string",
+          "title": "SELLER / EXPORTER",
+          "description": "Seller company name, excluding address and tax details."
+        },
+        "sold_to": {
+          "type": "string",
+          "title": "SOLD TO",
+          "description": "Buyer company name, excluding address and tax details."
+        },
+        "purchase_order": {
+          "type": "string",
+          "title": "PO number",
+          "description": "Buyer purchase order identifier."
+        },
+        "cartons": {
+          "type": "integer",
+          "title": "Cartons",
+          "description": "Total carton count."
+        },
+        "items": {
+          "type": "array",
+          "title": "Items",
+          "description": "All populated detail rows in printed order; exclude blank rows and summary totals.",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "carton_range": {
+                "type": "string",
+                "title": "Carton no.",
+                "description": "Printed carton number or range."
+              },
+              "description": {
+                "type": "string",
+                "title": "Description",
+                "description": "Complete cell including SKU and product description."
+              },
+              "cartons": {
+                "type": "integer",
+                "title": "Ctns",
+                "description": "Cartons in this detail row."
+              },
+              "per_carton": {
+                "type": "integer",
+                "title": "Per ctn",
+                "description": "Number of units per carton."
+              },
+              "quantity": {
+                "type": "string",
+                "title": "Total qty",
+                "description": "Total quantity with printed unit."
+              },
+              "net_weight": {
+                "type": "number",
+                "title": "Net kg",
+                "description": "Row net weight in kilograms."
+              },
+              "gross_weight": {
+                "type": "number",
+                "title": "Gross kg",
+                "description": "Row gross weight in kilograms."
+              },
+              "size": {
+                "type": "string",
+                "title": "Size cm",
+                "description": "Printed carton dimensions in centimetres."
+              }
+            },
+            "required": [
+              "carton_range",
+              "description",
+              "cartons",
+              "per_carton",
+              "quantity",
+              "net_weight",
+              "gross_weight",
+              "size"
+            ]
+          }
+        }
+      },
+      "required": [
+        "invoice_number",
+        "date",
+        "seller",
+        "sold_to",
+        "purchase_order",
+        "cartons",
+        "items"
+      ]
+    },
+    "truth": {
+      "invoice_number": "INV-2026-0412",
+      "date": "2026-10-09",
+      "seller": "Cascade Ridge Outfitters",
+      "sold_to": "Bergwerk Outdoor GmbH",
+      "purchase_order": "BW-4471",
+      "cartons": 36,
+      "items": [
+        {
+          "carton_range": "1\u201310",
+          "description": "TP-45 Trail backpack 45L, polyester",
+          "cartons": 10,
+          "per_carton": 12,
+          "quantity": "120 pcs",
+          "net_weight": 180,
+          "gross_weight": 205,
+          "size": "60\u00d740\u00d750"
+        },
+        {
+          "carton_range": "11\u201329",
+          "description": "IJ-200 Men's down jacket, nylon shell",
+          "cartons": 19,
+          "per_carton": 10,
+          "quantity": "190 pcs",
+          "net_weight": 171,
+          "gross_weight": 209,
+          "size": "60\u00d740\u00d740"
+        },
+        {
+          "carton_range": "30\u201335",
+          "description": "TK-PR Trekking poles, aluminum (pair)",
+          "cartons": 6,
+          "per_carton": 25,
+          "quantity": "150 pairs",
+          "net_weight": 82.5,
+          "gross_weight": 91.5,
+          "size": "130\u00d725\u00d725"
+        },
+        {
+          "carton_range": "36",
+          "description": "SMP Product samples (catalogs)",
+          "cartons": 1,
+          "per_carton": 5,
+          "quantity": "5 pcs",
+          "net_weight": 3,
+          "gross_weight": 3.8,
+          "size": "40\u00d730\u00d720"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "/invoice_number",
+        "page": 1,
+        "quote": "INV-2026-0412",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/date",
+        "page": 1,
+        "quote": "2026-10-09",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/seller",
+        "page": 1,
+        "quote": "Cascade Ridge Outfitters",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/sold_to",
+        "page": 1,
+        "quote": "Bergwerk Outdoor GmbH",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/purchase_order",
+        "page": 1,
+        "quote": "BW-4471",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/cartons",
+        "page": 1,
+        "quote": "36",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/items/0/carton_range",
+        "page": 1,
+        "quote": "1\u201310",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/description",
+        "page": 1,
+        "quote": "TP-45 Trail backpack 45L, polyester",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/cartons",
+        "page": 1,
+        "quote": "10",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/per_carton",
+        "page": 1,
+        "quote": "12",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/quantity",
+        "page": 1,
+        "quote": "120 pcs",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/net_weight",
+        "page": 1,
+        "quote": "180.0",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/gross_weight",
+        "page": 1,
+        "quote": "205.0",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/size",
+        "page": 1,
+        "quote": "60\u00d740\u00d750",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/carton_range",
+        "page": 1,
+        "quote": "11\u201329",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/description",
+        "page": 1,
+        "quote": "IJ-200 Men's down jacket, nylon shell",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/cartons",
+        "page": 1,
+        "quote": "19",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/per_carton",
+        "page": 1,
+        "quote": "10",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/quantity",
+        "page": 1,
+        "quote": "190 pcs",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/net_weight",
+        "page": 1,
+        "quote": "171.0",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/gross_weight",
+        "page": 1,
+        "quote": "209.0",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/size",
+        "page": 1,
+        "quote": "60\u00d740\u00d740",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/carton_range",
+        "page": 1,
+        "quote": "30\u201335",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/description",
+        "page": 1,
+        "quote": "TK-PR Trekking poles, aluminum (pair)",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/cartons",
+        "page": 1,
+        "quote": "6",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/per_carton",
+        "page": 1,
+        "quote": "25",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/quantity",
+        "page": 1,
+        "quote": "150 pairs",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/net_weight",
+        "page": 1,
+        "quote": "82.5",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/gross_weight",
+        "page": 1,
+        "quote": "91.5",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/size",
+        "page": 1,
+        "quote": "130\u00d725\u00d725",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/3/carton_range",
+        "page": 1,
+        "quote": "36",
+        "note": "Printed detail row 4; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/3/description",
+        "page": 1,
+        "quote": "SMP Product samples (catalogs)",
+        "note": "Printed detail row 4; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/3/cartons",
+        "page": 1,
+        "quote": "1",
+        "note": "Printed detail row 4; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/3/per_carton",
+        "page": 1,
+        "quote": "5",
+        "note": "Printed detail row 4; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/3/quantity",
+        "page": 1,
+        "quote": "5 pcs",
+        "note": "Printed detail row 4; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/3/net_weight",
+        "page": 1,
+        "quote": "3.0",
+        "note": "Printed detail row 4; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/3/gross_weight",
+        "page": 1,
+        "quote": "3.8",
+        "note": "Printed detail row 4; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/3/size",
+        "page": 1,
+        "quote": "40\u00d730\u00d720",
+        "note": "Printed detail row 4; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "All four rows and eight physical columns annotated. SKU and description share one cell. Printed units remain strings; no conversion or quantity aggregation. Shares fictional shipment references with packlistly-vgm. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+    "annotation_audit": "bench/audits/logistics.json"
+  },
+  {
+    "id": "logistics-packlistly-vgm",
+    "family": "shipping-document",
+    "title": "Packlistly verified gross mass declaration",
+    "publisher": "Packlistly",
+    "source_url": "https://packlistly.com/samples/vgm.pdf?lang=en",
+    "landing_url": "https://packlistly.com/samples?lang=en",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "5a5cdde67211a219abee85f4e08041167d78ce5efe6aa015ac5ca521cf484635",
+    "file": "artifacts/public-pdfs/logistics/packlistly-vgm.pdf",
+    "pages": 1,
+    "complexity": "medium",
+    "features": [
+      "native_text",
+      "watermark",
+      "side_by_side_fields",
+      "units_attached",
+      "repeated_date"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://packlistly.com/samples?lang=en",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shipper": {
+          "type": "string",
+          "title": "Shipper",
+          "description": "Shipper company name, excluding address."
+        },
+        "container_number": {
+          "type": "string",
+          "title": "Container number",
+          "description": "Container identifier."
+        },
+        "booking_number": {
+          "type": "string",
+          "title": "Booking number",
+          "description": "Shipping booking identifier."
+        },
+        "method": {
+          "type": "string",
+          "title": "Method",
+          "description": "Printed VGM determination method."
+        },
+        "authorized_person": {
+          "type": "string",
+          "title": "Authorized person",
+          "description": "Name of the authorized declarant."
+        },
+        "declaration_date": {
+          "type": "string",
+          "title": "Declaration date",
+          "description": "Date associated with declaration, not the invoice date in the header."
+        },
+        "verified_gross_mass": {
+          "type": "string",
+          "title": "Verified gross mass",
+          "description": "Printed mass including unit."
+        },
+        "container_tare": {
+          "type": "string",
+          "title": "Container tare",
+          "description": "Printed tare including unit."
+        }
+      },
+      "required": [
+        "shipper",
+        "container_number",
+        "booking_number",
+        "method",
+        "authorized_person",
+        "declaration_date",
+        "verified_gross_mass",
+        "container_tare"
+      ]
+    },
+    "truth": {
+      "shipper": "Cascade Ridge Outfitters",
+      "container_number": "EXMU1234569",
+      "booking_number": "FICTIONAL-BOOKING-024",
+      "method": "Method 2",
+      "authorized_person": "Alex Example",
+      "declaration_date": "2026-10-15",
+      "verified_gross_mass": "2,709.3 kg",
+      "container_tare": "2,200.0 kg"
+    },
+    "evidence": [
+      {
+        "path": "/shipper",
+        "page": 1,
+        "quote": "Cascade Ridge Outfitters",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/container_number",
+        "page": 1,
+        "quote": "EXMU1234569",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/booking_number",
+        "page": 1,
+        "quote": "FICTIONAL-BOOKING-024",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/method",
+        "page": 1,
+        "quote": "Method 2",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/authorized_person",
+        "page": 1,
+        "quote": "Alex Example",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/declaration_date",
+        "page": 1,
+        "quote": "2026-10-15",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/verified_gross_mass",
+        "page": 1,
+        "quote": "2,709.3 kg",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/container_tare",
+        "page": 1,
+        "quote": "2,200.0 kg",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "Fictional sample, not an actual verified weighing. Same publisher and related fictional shipment as packlistly-packing. Header invoice date differs from declaration date. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+    "annotation_audit": "bench/audits/logistics.json"
+  },
+  {
+    "id": "logistics-onsemi-packing",
+    "family": "packing-list",
+    "title": "ON Semiconductor packaging guide with sample packing list",
+    "publisher": "ON Semiconductor",
+    "source_url": "https://www.onsemi.com/site/pdf/Packaging-Labeling-Guidelines-Truesense.pdf",
+    "landing_url": "https://www.onsemi.com/site/pdf/Packaging-Labeling-Guidelines-Truesense.pdf",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "4787a6aeb41822e0f09a52db41fad5751b8a1c4a7a4d946cbcc2ef390577749b",
+    "file": "artifacts/public-pdfs/logistics/onsemi-packing.pdf",
+    "pages": 14,
+    "complexity": "high",
+    "features": [
+      "embedded_sample",
+      "instructional_packet",
+      "mixed_native_raster",
+      "barcodes",
+      "redactions",
+      "multiple_parties"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://www.onsemi.com/site/pdf/Packaging-Labeling-Guidelines-Truesense.pdf",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "vendor_id": {
+          "type": "string",
+          "title": "(2V) VENDOR ID",
+          "description": "Vendor identifier in the sample packing list on page 7."
+        },
+        "packing_list": {
+          "type": "string",
+          "title": "(11K) PACKING LIST",
+          "description": "Packing-list identifier in the sample on page 7."
+        },
+        "date": {
+          "type": "string",
+          "title": "DATE",
+          "description": "Printed date in the sample packing list on page 7."
+        },
+        "customer_code": {
+          "type": "string",
+          "title": "CUSTOMER CODE",
+          "description": "Customer code in the sample packing list on page 7."
+        },
+        "parcels": {
+          "type": "integer",
+          "title": "(Z) PARCELS",
+          "description": "Total parcel count in the sample packing list on page 7."
+        },
+        "weight_kg": {
+          "type": "number",
+          "title": "(2Q) TOTAL WEIGHT IN KG",
+          "description": "Printed total shipment weight in kilograms on page 7."
+        },
+        "quantity": {
+          "type": "integer",
+          "title": "(Q) QTY THIS SHIPMENT",
+          "description": "Printed total quantity in the sample packing list on page 7."
+        },
+        "manufacturer_part": {
+          "type": "string",
+          "title": "(1P) MANUFACTURER PART NUMBER",
+          "description": "Manufacturer part identifier in the sample packing list on page 7."
+        }
+      },
+      "required": [
+        "vendor_id",
+        "packing_list",
+        "date",
+        "customer_code",
+        "parcels",
+        "weight_kg",
+        "quantity",
+        "manufacturer_part"
+      ]
+    },
+    "truth": {
+      "vendor_id": "689606",
+      "packing_list": "BBET2M",
+      "date": "13 AUG 14",
+      "customer_code": "GDUQX",
+      "parcels": 2,
+      "weight_kg": 5.2,
+      "quantity": 120000,
+      "manufacturer_part": "KAF-4301-AAA-JP-B1"
+    },
+    "evidence": [
+      {
+        "path": "/vendor_id",
+        "page": 7,
+        "quote": "689606",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/packing_list",
+        "page": 7,
+        "quote": "BBET2M",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/date",
+        "page": 7,
+        "quote": "13 AUG 14",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/customer_code",
+        "page": 7,
+        "quote": "GDUQX",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/parcels",
+        "page": 7,
+        "quote": "2",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/weight_kg",
+        "page": 7,
+        "quote": "5.2",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/quantity",
+        "page": 7,
+        "quote": "120,000",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/manufacturer_part",
+        "page": 7,
+        "quote": "KAF-4301-AAA-JP-B1",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "14-page instructional guide, not 14 transaction pages. Requested facts refer only to the complete illustrated packing list on PDF page 7; page 14 has a separate Asia Hub example and other pages have labels. Customer identities are redacted by publisher. Keep in a separate packet/stress cohort; no array is claimed for its very small lot table. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+    "annotation_audit": "bench/audits/logistics.json"
+  },
+  {
+    "id": "logistics-fedex-commercial",
+    "family": "shipping-document",
+    "title": "FedEx international shipping presentation with commercial invoice sample",
+    "publisher": "FedEx",
+    "source_url": "https://www.fedex.com/content/dam/fedex/us-united-states/shipping/upload/FedEx_International_Pres_General.pdf",
+    "landing_url": "https://www.fedex.com/content/dam/fedex/us-united-states/shipping/upload/FedEx_International_Pres_General.pdf",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "20e5390de7658c10bddf881810ec1578969c88cd02bec1010f25f936bd76ed5b",
+    "file": "artifacts/public-pdfs/logistics/fedex-commercial.pdf",
+    "pages": 18,
+    "complexity": "high",
+    "features": [
+      "embedded_sample",
+      "instructional_packet",
+      "mixed_native_raster",
+      "watermark",
+      "multiple_parties",
+      "side_by_side_fields"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://www.fedex.com/content/dam/fedex/us-united-states/shipping/upload/FedEx_International_Pres_General.pdf",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "air_waybill": {
+          "type": "string",
+          "title": "INTERNATIONAL AIR WAYBILL NO.",
+          "description": "Air waybill identifier on the commercial invoice sample on PDF page 7."
+        },
+        "export_date": {
+          "type": "string",
+          "title": "DATE OF EXPORTATION",
+          "description": "Export date string on page 7, without interpreting day/month order."
+        },
+        "export_reference": {
+          "type": "string",
+          "title": "EXPORT REFERENCES",
+          "description": "Export reference on the sample invoice on page 7."
+        },
+        "shipper": {
+          "type": "string",
+          "title": "SHIPPER/EXPORTER",
+          "description": "Shipper company name in the page 7 invoice, excluding contact person and address."
+        },
+        "consignee": {
+          "type": "string",
+          "title": "CONSIGNEE",
+          "description": "Consignee name on the sample invoice on page 7."
+        },
+        "country_of_export": {
+          "type": "string",
+          "title": "COUNTRY OF EXPORT",
+          "description": "Export country on the sample invoice on page 7."
+        },
+        "country_of_destination": {
+          "type": "string",
+          "title": "COUNTRY OF ULTIMATE DESTINATION",
+          "description": "Ultimate destination country on the sample invoice on page 7."
+        },
+        "total_invoice_value": {
+          "type": "integer",
+          "title": "TOTAL INVOICE VALUE",
+          "description": "Printed total invoice value on page 7; do not infer a currency."
+        }
+      },
+      "required": [
+        "air_waybill",
+        "export_date",
+        "export_reference",
+        "shipper",
+        "consignee",
+        "country_of_export",
+        "country_of_destination",
+        "total_invoice_value"
+      ]
+    },
+    "truth": {
+      "air_waybill": "789123456789",
+      "export_date": "06/11/2019",
+      "export_reference": "2786",
+      "shipper": "ABC Company",
+      "consignee": "Anthony Sparks",
+      "country_of_export": "United States",
+      "country_of_destination": "Australia",
+      "total_invoice_value": 150
+    },
+    "evidence": [
+      {
+        "path": "/air_waybill",
+        "page": 7,
+        "quote": "789123456789",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/export_date",
+        "page": 7,
+        "quote": "06/11/2019",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/export_reference",
+        "page": 7,
+        "quote": "2786",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/shipper",
+        "page": 7,
+        "quote": "ABC Company",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/consignee",
+        "page": 7,
+        "quote": "Anthony Sparks",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/country_of_export",
+        "page": 7,
+        "quote": "United States",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/country_of_destination",
+        "page": 7,
+        "quote": "Australia",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/total_invoice_value",
+        "page": 7,
+        "quote": "150",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "18-page educational presentation. Facts scoped to invoice pictured on PDF page 7; other pages include distinct examples and instructional text. Separate packet/stress cohort, not a standalone commercial invoice. Printed date retained literally. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+    "annotation_audit": "bench/audits/logistics.json"
+  },
+  {
+    "id": "logistics-ovrseas-packing",
+    "family": "packing-list",
+    "title": "ovrseas populated cookware packing list",
+    "publisher": "ovrseas",
+    "source_url": "https://ovrseas.io/samples/packing-list-sample.pdf",
+    "landing_url": "https://ovrseas.io/templates/packing-list",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "78765bd605c128b57ef79f20e2b1f22a317d1473b99fca26f09ed9cb8983d940",
+    "file": "artifacts/public-pdfs/logistics/ovrseas-packing.pdf",
+    "pages": 1,
+    "complexity": "medium",
+    "features": [
+      "native_text",
+      "multiple_parties",
+      "side_by_side_fields",
+      "complete_table",
+      "blank_table_rows"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://ovrseas.io/templates/packing-list",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice_number": {
+          "type": "string",
+          "title": "Invoice Number",
+          "description": "Associated commercial invoice identifier."
+        },
+        "invoice_date": {
+          "type": "string",
+          "title": "Invoice Date",
+          "description": "Associated invoice date exactly as printed."
+        },
+        "reference": {
+          "type": "string",
+          "title": "Reference",
+          "description": "Shipper reference."
+        },
+        "buyer_reference": {
+          "type": "string",
+          "title": "Buyer Reference",
+          "description": "Buyer purchase reference."
+        },
+        "exporter": {
+          "type": "string",
+          "title": "Exporter",
+          "description": "Exporter company name, excluding address."
+        },
+        "consignee": {
+          "type": "string",
+          "title": "Consignee",
+          "description": "Consignee company name, excluding address."
+        },
+        "items": {
+          "type": "array",
+          "title": "Items",
+          "description": "All populated detail rows in printed order; exclude blank rows and summary totals.",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "type": "string",
+                "title": "DESCRIPTION",
+                "description": "Complete product description."
+              },
+              "quantity": {
+                "type": "integer",
+                "title": "QTY",
+                "description": "Printed quantity."
+              },
+              "packages": {
+                "type": "string",
+                "title": "KIND & NO OF PKGS",
+                "description": "Printed type and number of packages."
+              },
+              "net_weight": {
+                "type": "number",
+                "title": "NET WT (KG)",
+                "description": "Net row weight in kilograms."
+              },
+              "gross_weight": {
+                "type": "number",
+                "title": "GROSS WT (KG)",
+                "description": "Gross row weight in kilograms."
+              },
+              "measurement": {
+                "type": "number",
+                "title": "MEAS. (M\u00b3)",
+                "description": "Row volume in cubic metres."
+              }
+            },
+            "required": [
+              "description",
+              "quantity",
+              "packages",
+              "net_weight",
+              "gross_weight",
+              "measurement"
+            ]
+          }
+        }
+      },
+      "required": [
+        "invoice_number",
+        "invoice_date",
+        "reference",
+        "buyer_reference",
+        "exporter",
+        "consignee",
+        "items"
+      ]
+    },
+    "truth": {
+      "invoice_number": "INV-2025-001234",
+      "invoice_date": "11 Jan 2025",
+      "reference": "SHP-2025-0042",
+      "buyer_reference": "PO-78542",
+      "exporter": "ABC Exports Inc.",
+      "consignee": "Global Trading Co.",
+      "items": [
+        {
+          "description": "Stainless Steel Cookware Set",
+          "quantity": 500,
+          "packages": "CTN X 50",
+          "net_weight": 450,
+          "gross_weight": 520,
+          "measurement": 12.5
+        },
+        {
+          "description": "Non-stick Frying Pan 28cm",
+          "quantity": 1000,
+          "packages": "CTN X 100",
+          "net_weight": 600,
+          "gross_weight": 680,
+          "measurement": 18.2
+        },
+        {
+          "description": "Kitchen Utensil Set (5pc)",
+          "quantity": 800,
+          "packages": "CTN X 40",
+          "net_weight": 320,
+          "gross_weight": 360,
+          "measurement": 8.6
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "/invoice_number",
+        "page": 1,
+        "quote": "INV-2025-001234",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/invoice_date",
+        "page": 1,
+        "quote": "11 Jan 2025",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/reference",
+        "page": 1,
+        "quote": "SHP-2025-0042",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/buyer_reference",
+        "page": 1,
+        "quote": "PO-78542",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/exporter",
+        "page": 1,
+        "quote": "ABC Exports Inc.",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/consignee",
+        "page": 1,
+        "quote": "Global Trading Co.",
+        "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+      },
+      {
+        "path": "/items/0/description",
+        "page": 1,
+        "quote": "Stainless Steel Cookware Set",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/quantity",
+        "page": 1,
+        "quote": "500",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/packages",
+        "page": 1,
+        "quote": "CTN X 50",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/net_weight",
+        "page": 1,
+        "quote": "450.00",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/gross_weight",
+        "page": 1,
+        "quote": "520.00",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/0/measurement",
+        "page": 1,
+        "quote": "12.500",
+        "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/description",
+        "page": 1,
+        "quote": "Non-stick Frying Pan 28cm",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/quantity",
+        "page": 1,
+        "quote": "1,000",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/packages",
+        "page": 1,
+        "quote": "CTN X 100",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/net_weight",
+        "page": 1,
+        "quote": "600.00",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/gross_weight",
+        "page": 1,
+        "quote": "680.00",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/1/measurement",
+        "page": 1,
+        "quote": "18.200",
+        "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/description",
+        "page": 1,
+        "quote": "Kitchen Utensil Set (5pc)",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/quantity",
+        "page": 1,
+        "quote": "800",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/packages",
+        "page": 1,
+        "quote": "CTN X 40",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/net_weight",
+        "page": 1,
+        "quote": "320.00",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/gross_weight",
+        "page": 1,
+        "quote": "360.00",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      },
+      {
+        "path": "/items/2/measurement",
+        "page": 1,
+        "quote": "8.600",
+        "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "All three populated rows and six physical table columns annotated. Two empty table rows are not items. Related publisher/layout and shipment reference to ovrseas-bill, but parties and cargo quantities differ as printed; do not reconcile them across PDFs. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+    "annotation_audit": "bench/audits/logistics.json"
+  }
+]

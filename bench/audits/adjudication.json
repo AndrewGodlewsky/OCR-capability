@@ -1,0 +1,26 @@
+{
+  "before_predictions": true,
+  "excluded_fields": [
+    {
+      "case": "logistics-lta-bill",
+      "path": "/notify_party",
+      "reason": "Independent reader cannot verify watermark-obscured suffix; removed from schema/truth/evidence, never replaced by null."
+    }
+  ],
+  "preserved_ambiguities": [
+    {
+      "case": "complex-parseur-stamped",
+      "reason": "Schema explicitly requests labeled Invoice no. 3012; conflicting prominent 3042 retained as source-quality concern. A correct narrow answer is not resolution of document conflict."
+    },
+    {
+      "case": "complex-filedone-scan",
+      "reason": "Micro sign and Greek mu visually indistinguishable; strict Unicode metric preserved and limitation disclosed."
+    }
+  ],
+  "audits": [
+    "bench/audits/invoices.json",
+    "bench/audits/logistics.json",
+    "bench/audits/complex.json"
+  ],
+  "unicode_review": "Invoice/logistics false Unicode findings retracted after explicit UTF-8 reading. Initial complex rupee transcription fixed from source before freeze."
+}

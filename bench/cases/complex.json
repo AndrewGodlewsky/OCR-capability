@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "complex-filedone-scan",
+    "family": "invoice",
+    "title": "Skewed rupee tax invoice, six line items",
+    "publisher": "filedone.ai",
+    "source_url": "https://filedone.ai/sample-files/sample-scanned-invoice.pdf",
+    "landing_url": "https://filedone.ai/sample-files/sample-scanned-invoice",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "605d7cbe6beff3f26dd0f11dbf23179873ee927244dbfcd0446e6052750ede5f",
+    "file": "artifacts/public-pdfs/complex/filedone-scan.pdf",
+    "pages": 1,
+    "complexity": "high",
+    "features": [
+      "raster_only",
+      "publisher_generated_scan",
+      "skew",
+      "grain_and_dust",
+      "rupee_currency",
+      "six_row_table",
+      "multiple_party_blocks"
+    ],
+    "redistribution": "CC0-1.0",
+    "rights_url": "https://filedone.ai/sample-files/sample-scanned-invoice",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice_number": {
+          "type": "string",
+          "title": "Invoice no.",
+          "description": "Printed invoice identifier."
+        },
+        "invoice_date": {
+          "type": "string",
+          "title": "Invoice date",
+          "description": "Invoice issue date, preserving written month."
+        },
+        "due_date": {
+          "type": "string",
+          "title": "Due date",
+          "description": "Printed payment due date."
+        },
+        "order_reference": {
+          "type": "string",
+          "title": "Order ref.",
+          "description": "Customer order reference."
+        },
+        "subtotal": {
+          "type": "string",
+          "title": "Subtotal",
+          "description": "Printed subtotal including currency symbol."
+        },
+        "total_due": {
+          "type": "string",
+          "title": "Total due",
+          "description": "Printed total including currency symbol."
+        },
+        "items": {
+          "type": "array",
+          "title": "Line items",
+          "description": "All printed merchandise/service rows in original order, excluding totals and carry-forward summaries. Wrapped cell lines are joined with one space. Repeated article numbers remain separate rows.",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "number": {
+                "type": "integer",
+                "title": "#",
+                "description": "Printed sequential row number."
+              },
+              "description": {
+                "type": "string",
+                "title": "Description",
+                "description": "Complete printed product description."
+              },
+              "quantity": {
+                "type": "integer",
+                "title": "Qty",
+                "description": "Printed item quantity."
+              },
+              "unit_price": {
+                "type": "string",
+                "title": "Unit price",
+                "description": "Unit price retaining rupee symbol and decimal places."
+              },
+              "amount": {
+                "type": "string",
+                "title": "Amount",
+                "description": "Line amount retaining rupee symbol and decimal places."
+              }
+            },
+            "required": [
+              "number",
+              "description",
+              "quantity",
+              "unit_price",
+              "amount"
+            ]
+          }
+        }
+      },
+      "required": [
+        "invoice_number",
+        "invoice_date",
+        "due_date",
+        "order_reference",
+        "subtotal",
+        "total_due",
+        "items"
+      ]
+    },
+    "truth": {
+      "invoice_number": "INV-2026-0142",
+      "invoice_date": "18 September 2026",
+      "due_date": "18 October 2026",
+      "order_reference": "PO-77310",
+      "subtotal": "\u20b914,702.00",
+      "total_due": "\u20b917,348.36",
+      "items": [
+        {
+          "number": 1,
+          "description": "A4 copier paper, 75 gsm, ream of 500",
+          "quantity": 20,
+          "unit_price": "\u20b9285.00",
+          "amount": "\u20b95,700.00"
+        },
+        {
+          "number": 2,
+          "description": "Ballpoint pens, blue, box of 50",
+          "quantity": 4,
+          "unit_price": "\u20b9420.00",
+          "amount": "\u20b91,680.00"
+        },
+        {
+          "number": 3,
+          "description": "Lever-arch files, A4, pack of 10",
+          "quantity": 3,
+          "unit_price": "\u20b9899.00",
+          "amount": "\u20b92,697.00"
+        },
+        {
+          "number": 4,
+          "description": "Whiteboard markers, assorted, pack of 4",
+          "quantity": 6,
+          "unit_price": "\u20b9160.00",
+          "amount": "\u20b9960.00"
+        },
+        {
+          "number": 5,
+          "description": "Desk organiser, mesh, black",
+          "quantity": 5,
+          "unit_price": "\u20b9349.00",
+          "amount": "\u20b91,745.00"
+        },
+        {
+          "number": 6,
+          "description": "Sticky notes, 76 x 76 mm, pack of 12",
+          "quantity": 8,
+          "unit_price": "\u20b9240.00",
+          "amount": "\u20b91,920.00"
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "/invoice_number",
+        "page": 1,
+        "quote": "INV-2026-0142",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/invoice_date",
+        "page": 1,
+        "quote": "18 September 2026",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/due_date",
+        "page": 1,
+        "quote": "18 October 2026",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/order_reference",
+        "page": 1,
+        "quote": "PO-77310",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/subtotal",
+        "page": 1,
+        "quote": "\u20b914,702.00",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/total_due",
+        "page": 1,
+        "quote": "\u20b917,348.36",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/items/0/number",
+        "page": 1,
+        "quote": "1",
+        "note": "Visually verified complete table row 1, column #. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/description",
+        "page": 1,
+        "quote": "A4 copier paper, 75 gsm, ream of 500",
+        "note": "Visually verified complete table row 1, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/quantity",
+        "page": 1,
+        "quote": "20",
+        "note": "Visually verified complete table row 1, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/unit_price",
+        "page": 1,
+        "quote": "\u20b9285.00",
+        "note": "Visually verified complete table row 1, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/amount",
+        "page": 1,
+        "quote": "\u20b95,700.00",
+        "note": "Visually verified complete table row 1, column Amount. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/number",
+        "page": 1,
+        "quote": "2",
+        "note": "Visually verified complete table row 2, column #. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/description",
+        "page": 1,
+        "quote": "Ballpoint pens, blue, box of 50",
+        "note": "Visually verified complete table row 2, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/quantity",
+        "page": 1,
+        "quote": "4",
+        "note": "Visually verified complete table row 2, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/unit_price",
+        "page": 1,
+        "quote": "\u20b9420.00",
+        "note": "Visually verified complete table row 2, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/amount",
+        "page": 1,
+        "quote": "\u20b91,680.00",
+        "note": "Visually verified complete table row 2, column Amount. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/number",
+        "page": 1,
+        "quote": "3",
+        "note": "Visually verified complete table row 3, column #. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/description",
+        "page": 1,
+        "quote": "Lever-arch files, A4, pack of 10",
+        "note": "Visually verified complete table row 3, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/quantity",
+        "page": 1,
+        "quote": "3",
+        "note": "Visually verified complete table row 3, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/unit_price",
+        "page": 1,
+        "quote": "\u20b9899.00",
+        "note": "Visually verified complete table row 3, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/amount",
+        "page": 1,
+        "quote": "\u20b92,697.00",
+        "note": "Visually verified complete table row 3, column Amount. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/number",
+        "page": 1,
+        "quote": "4",
+        "note": "Visually verified complete table row 4, column #. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/description",
+        "page": 1,
+        "quote": "Whiteboard markers, assorted, pack of 4",
+        "note": "Visually verified complete table row 4, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/quantity",
+        "page": 1,
+        "quote": "6",
+        "note": "Visually verified complete table row 4, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/unit_price",
+        "page": 1,
+        "quote": "\u20b9160.00",
+        "note": "Visually verified complete table row 4, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/amount",
+        "page": 1,
+        "quote": "\u20b9960.00",
+        "note": "Visually verified complete table row 4, column Amount. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/number",
+        "page": 1,
+        "quote": "5",
+        "note": "Visually verified complete table row 5, column #. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/description",
+        "page": 1,
+        "quote": "Desk organiser, mesh, black",
+        "note": "Visually verified complete table row 5, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/quantity",
+        "page": 1,
+        "quote": "5",
+        "note": "Visually verified complete table row 5, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/unit_price",
+        "page": 1,
+        "quote": "\u20b9349.00",
+        "note": "Visually verified complete table row 5, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/amount",
+        "page": 1,
+        "quote": "\u20b91,745.00",
+        "note": "Visually verified complete table row 5, column Amount. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/number",
+        "page": 1,
+        "quote": "6",
+        "note": "Visually verified complete table row 6, column #. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/description",
+        "page": 1,
+        "quote": "Sticky notes, 76 x 76 mm, pack of 12",
+        "note": "Visually verified complete table row 6, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/quantity",
+        "page": 1,
+        "quote": "8",
+        "note": "Visually verified complete table row 6, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/unit_price",
+        "page": 1,
+        "quote": "\u20b9240.00",
+        "note": "Visually verified complete table row 6, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/amount",
+        "page": 1,
+        "quote": "\u20b91,920.00",
+        "note": "Visually verified complete table row 6, column Amount. Numeric grouping is normalized; wrapped text joined with spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "Original publisher PDF downloaded unchanged. Publisher says this fictional specimen was rendered as a degraded scan; it is not an actual office scan. All six table rows annotated. Currency-bearing amounts remain strings. No supplier answer-key file or OCR service was used for annotation.",
+    "annotation_audit": "bench/audits/complex.json"
+  },
+  {
+    "id": "complex-parseur-stamped",
+    "family": "invoice",
+    "title": "Stamped two-page packaging invoice with repeated article numbers",
+    "publisher": "Parseur",
+    "source_url": "https://parseur.com/samples/sample-invoice.pdf",
+    "landing_url": "https://parseur.com/blog/sample-pdf-invoice",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "8c449961350122564e141a940ecfa3778afc7ca2ff2b9ce4a4788de8b87fa0d7",
+    "file": "artifacts/public-pdfs/complex/parseur-stamped.pdf",
+    "pages": 2,
+    "complexity": "high",
+    "features": [
+      "raster_only",
+      "publisher_generated_scan",
+      "two_pages",
+      "stamps",
+      "handwriting",
+      "repeated_article_numbers",
+      "wrapped_descriptions",
+      "carry_forward_totals",
+      "eighteen_row_table",
+      "four_decimal_unit_prices"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://parseur.com/blog/sample-pdf-invoice",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice_number": {
+          "type": "string",
+          "title": "Invoice no.",
+          "description": "The top-right labeled invoice number (repeated in page 2 header); do not substitute the conflicting large page-1 heading."
+        },
+        "invoice_date": {
+          "type": "string",
+          "title": "Invoice date",
+          "description": "Printed invoice date."
+        },
+        "customer_number": {
+          "type": "string",
+          "title": "Customer no.",
+          "description": "Customer reference, not the customer VAT ID."
+        },
+        "order_number": {
+          "type": "string",
+          "title": "Your order",
+          "description": "Printed order number, not handwritten approval."
+        },
+        "delivery_note": {
+          "type": "string",
+          "title": "Delivery note",
+          "description": "Header delivery-note reference."
+        },
+        "delivery_date": {
+          "type": "string",
+          "title": "Delivery date",
+          "description": "Header delivery date."
+        },
+        "total_amount": {
+          "type": "string",
+          "title": "Total amount",
+          "description": "Final total on page 2, not the carry-forward total."
+        },
+        "items": {
+          "type": "array",
+          "title": "Line items",
+          "description": "All printed merchandise/service rows in original order, excluding totals and carry-forward summaries. Wrapped cell lines are joined with one space. Repeated article numbers remain separate rows.",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "position": {
+                "type": "string",
+                "title": "Pos.",
+                "description": "Printed position, retaining leading zero."
+              },
+              "article_number": {
+                "type": "string",
+                "title": "Art. no.",
+                "description": "Printed article identifier; duplicates stay separate."
+              },
+              "description": {
+                "type": "string",
+                "title": "Description",
+                "description": "Product description followed by its delivery-note subline, joined with one space."
+              },
+              "quantity": {
+                "type": "integer",
+                "title": "Qty",
+                "description": "Printed quantity, comma thousands grouping removed."
+              },
+              "unit": {
+                "type": "string",
+                "title": "Unit",
+                "description": "Printed unit."
+              },
+              "unit_price": {
+                "type": "number",
+                "title": "Unit price",
+                "description": "Printed unit price, including up to four decimal places."
+              },
+              "amount": {
+                "type": "number",
+                "title": "Amount EUR",
+                "description": "Printed amount for this physical row."
+              }
+            },
+            "required": [
+              "position",
+              "article_number",
+              "description",
+              "quantity",
+              "unit",
+              "unit_price",
+              "amount"
+            ]
+          }
+        }
+      },
+      "required": [
+        "invoice_number",
+        "invoice_date",
+        "customer_number",
+        "order_number",
+        "delivery_note",
+        "delivery_date",
+        "total_amount",
+        "items"
+      ]
+    },
+    "truth": {
+      "invoice_number": "LP-2026-3012",
+      "invoice_date": "2026-09-21",
+      "customer_number": "38435",
+      "order_number": "4525768868",
+      "delivery_note": "80744309",
+      "delivery_date": "2026-09-13",
+      "total_amount": "EUR 45,078.62",
+      "items": [
+        {
+          "position": "010",
+          "article_number": "SC-403015",
+          "description": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+          "quantity": 10400,
+          "unit": "pcs",
+          "unit_price": 0.4929,
+          "amount": 5126.16
+        },
+        {
+          "position": "020",
+          "article_number": "SC-403015",
+          "description": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+          "quantity": 8200,
+          "unit": "pcs",
+          "unit_price": 0.4886,
+          "amount": 4006.52
+        },
+        {
+          "position": "030",
+          "article_number": "VP-2030-90",
+          "description": "Vacuum pouch 200x300 mm, 90 \u00b5m DN 82608146 of 2026-09-11",
+          "quantity": 6400,
+          "unit": "pcs",
+          "unit_price": 0.0589,
+          "amount": 376.96
+        },
+        {
+          "position": "040",
+          "article_number": "TL-400-60P",
+          "description": "Top film 400 mm, 60 \u00b5m, printed DN 82608146 of 2026-09-11",
+          "quantity": 18,
+          "unit": "roll",
+          "unit_price": 282.2,
+          "amount": 5079.6
+        },
+        {
+          "position": "050",
+          "article_number": "SC-403015",
+          "description": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+          "quantity": 7900,
+          "unit": "pcs",
+          "unit_price": 0.5004,
+          "amount": 3953.16
+        },
+        {
+          "position": "060",
+          "article_number": "SC-403015",
+          "description": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+          "quantity": 1420,
+          "unit": "pcs",
+          "unit_price": 0.4873,
+          "amount": 691.97
+        },
+        {
+          "position": "070",
+          "article_number": "LB-10070T",
+          "description": "Thermal label 100x70 mm, 1,000/roll DN 82608146 of 2026-09-11",
+          "quantity": 30,
+          "unit": "roll",
+          "unit_price": 7.14,
+          "amount": 214.2
+        },
+        {
+          "position": "080",
+          "article_number": "TL-400-60P",
+          "description": "Top film 400 mm, 60 \u00b5m, printed DN 82608146 of 2026-09-11",
+          "quantity": 11,
+          "unit": "roll",
+          "unit_price": 257.53,
+          "amount": 2832.83
+        },
+        {
+          "position": "090",
+          "article_number": "SC-403015",
+          "description": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+          "quantity": 4200,
+          "unit": "pcs",
+          "unit_price": 0.484,
+          "amount": 2032.8
+        },
+        {
+          "position": "100",
+          "article_number": "SF-500-23",
+          "description": "Stretch film 500 mm, 23 \u00b5m, cast DN 82608146 of 2026-09-11",
+          "quantity": 32,
+          "unit": "roll",
+          "unit_price": 12.05,
+          "amount": 385.6
+        },
+        {
+          "position": "110",
+          "article_number": "SF-500-23",
+          "description": "Stretch film 500 mm, 23 \u00b5m, cast DN 82608146 of 2026-09-11",
+          "quantity": 67,
+          "unit": "roll",
+          "unit_price": 10.94,
+          "amount": 732.98
+        },
+        {
+          "position": "120",
+          "article_number": "VP-2030-90",
+          "description": "Vacuum pouch 200x300 mm, 90 \u00b5m DN 82608146 of 2026-09-11",
+          "quantity": 12600,
+          "unit": "pcs",
+          "unit_price": 0.0616,
+          "amount": 776.16
+        },
+        {
+          "position": "130",
+          "article_number": "TF-420-300",
+          "description": "Thermoforming bottom film 420 mm, 300 \u00b5m DN 80744309 of 2026-09-13",
+          "quantity": 33,
+          "unit": "roll",
+          "unit_price": 303.73,
+          "amount": 10023.09
+        },
+        {
+          "position": "140",
+          "article_number": "VP-2030-90",
+          "description": "Vacuum pouch 200x300 mm, 90 \u00b5m DN 80744309 of 2026-09-13",
+          "quantity": 37500,
+          "unit": "pcs",
+          "unit_price": 0.0633,
+          "amount": 2373.75
+        },
+        {
+          "position": "150",
+          "article_number": "VP-2030-90",
+          "description": "Vacuum pouch 200x300 mm, 90 \u00b5m DN 80744309 of 2026-09-13",
+          "quantity": 14000,
+          "unit": "pcs",
+          "unit_price": 0.0606,
+          "amount": 848.4
+        },
+        {
+          "position": "160",
+          "article_number": "LB-10070T",
+          "description": "Thermal label 100x70 mm, 1,000/roll DN 80744309 of 2026-09-13",
+          "quantity": 270,
+          "unit": "roll",
+          "unit_price": 6.86,
+          "amount": 1852.2
+        },
+        {
+          "position": "170",
+          "article_number": "SF-500-23",
+          "description": "Stretch film 500 mm, 23 \u00b5m, cast DN 80744309 of 2026-09-13",
+          "quantity": 46,
+          "unit": "roll",
+          "unit_price": 11.38,
+          "amount": 523.48
+        },
+        {
+          "position": "180",
+          "article_number": "TL-400-60P",
+          "description": "Top film 400 mm, 60 \u00b5m, printed DN 80744309 of 2026-09-13",
+          "quantity": 12,
+          "unit": "roll",
+          "unit_price": 270.73,
+          "amount": 3248.76
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "/invoice_number",
+        "page": 1,
+        "quote": "LP-2026-3012",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/invoice_date",
+        "page": 1,
+        "quote": "2026-09-21",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/customer_number",
+        "page": 1,
+        "quote": "38435",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/order_number",
+        "page": 1,
+        "quote": "4525768868",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/delivery_note",
+        "page": 1,
+        "quote": "80744309",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/delivery_date",
+        "page": 1,
+        "quote": "2026-09-13",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/total_amount",
+        "page": 2,
+        "quote": "EUR 45,078.62",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/items/0/position",
+        "page": 1,
+        "quote": "010",
+        "note": "Visually verified complete table row 1, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/article_number",
+        "page": 1,
+        "quote": "SC-403015",
+        "note": "Visually verified complete table row 1, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/description",
+        "page": 1,
+        "quote": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 1, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/quantity",
+        "page": 1,
+        "quote": "10,400",
+        "note": "Visually verified complete table row 1, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/unit",
+        "page": 1,
+        "quote": "pcs",
+        "note": "Visually verified complete table row 1, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/unit_price",
+        "page": 1,
+        "quote": "0.4929",
+        "note": "Visually verified complete table row 1, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/amount",
+        "page": 1,
+        "quote": "5,126.16",
+        "note": "Visually verified complete table row 1, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/position",
+        "page": 1,
+        "quote": "020",
+        "note": "Visually verified complete table row 2, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/article_number",
+        "page": 1,
+        "quote": "SC-403015",
+        "note": "Visually verified complete table row 2, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/description",
+        "page": 1,
+        "quote": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 2, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/quantity",
+        "page": 1,
+        "quote": "8,200",
+        "note": "Visually verified complete table row 2, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/unit",
+        "page": 1,
+        "quote": "pcs",
+        "note": "Visually verified complete table row 2, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/unit_price",
+        "page": 1,
+        "quote": "0.4886",
+        "note": "Visually verified complete table row 2, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/1/amount",
+        "page": 1,
+        "quote": "4,006.52",
+        "note": "Visually verified complete table row 2, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/position",
+        "page": 1,
+        "quote": "030",
+        "note": "Visually verified complete table row 3, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/article_number",
+        "page": 1,
+        "quote": "VP-2030-90",
+        "note": "Visually verified complete table row 3, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/description",
+        "page": 1,
+        "quote": "Vacuum pouch 200x300 mm, 90 \u00b5m DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 3, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/quantity",
+        "page": 1,
+        "quote": "6,400",
+        "note": "Visually verified complete table row 3, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/unit",
+        "page": 1,
+        "quote": "pcs",
+        "note": "Visually verified complete table row 3, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/unit_price",
+        "page": 1,
+        "quote": "0.0589",
+        "note": "Visually verified complete table row 3, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/2/amount",
+        "page": 1,
+        "quote": "376.96",
+        "note": "Visually verified complete table row 3, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/position",
+        "page": 1,
+        "quote": "040",
+        "note": "Visually verified complete table row 4, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/article_number",
+        "page": 1,
+        "quote": "TL-400-60P",
+        "note": "Visually verified complete table row 4, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/description",
+        "page": 1,
+        "quote": "Top film 400 mm, 60 \u00b5m, printed DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 4, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/quantity",
+        "page": 1,
+        "quote": "18",
+        "note": "Visually verified complete table row 4, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/unit",
+        "page": 1,
+        "quote": "roll",
+        "note": "Visually verified complete table row 4, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/unit_price",
+        "page": 1,
+        "quote": "282.20",
+        "note": "Visually verified complete table row 4, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/3/amount",
+        "page": 1,
+        "quote": "5,079.60",
+        "note": "Visually verified complete table row 4, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/position",
+        "page": 1,
+        "quote": "050",
+        "note": "Visually verified complete table row 5, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/article_number",
+        "page": 1,
+        "quote": "SC-403015",
+        "note": "Visually verified complete table row 5, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/description",
+        "page": 1,
+        "quote": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 5, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/quantity",
+        "page": 1,
+        "quote": "7,900",
+        "note": "Visually verified complete table row 5, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/unit",
+        "page": 1,
+        "quote": "pcs",
+        "note": "Visually verified complete table row 5, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/unit_price",
+        "page": 1,
+        "quote": "0.5004",
+        "note": "Visually verified complete table row 5, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/4/amount",
+        "page": 1,
+        "quote": "3,953.16",
+        "note": "Visually verified complete table row 5, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/position",
+        "page": 1,
+        "quote": "060",
+        "note": "Visually verified complete table row 6, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/article_number",
+        "page": 1,
+        "quote": "SC-403015",
+        "note": "Visually verified complete table row 6, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/description",
+        "page": 1,
+        "quote": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 6, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/quantity",
+        "page": 1,
+        "quote": "1,420",
+        "note": "Visually verified complete table row 6, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/unit",
+        "page": 1,
+        "quote": "pcs",
+        "note": "Visually verified complete table row 6, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/unit_price",
+        "page": 1,
+        "quote": "0.4873",
+        "note": "Visually verified complete table row 6, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/5/amount",
+        "page": 1,
+        "quote": "691.97",
+        "note": "Visually verified complete table row 6, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/6/position",
+        "page": 1,
+        "quote": "070",
+        "note": "Visually verified complete table row 7, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/6/article_number",
+        "page": 1,
+        "quote": "LB-10070T",
+        "note": "Visually verified complete table row 7, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/6/description",
+        "page": 1,
+        "quote": "Thermal label 100x70 mm, 1,000/roll DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 7, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/6/quantity",
+        "page": 1,
+        "quote": "30",
+        "note": "Visually verified complete table row 7, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/6/unit",
+        "page": 1,
+        "quote": "roll",
+        "note": "Visually verified complete table row 7, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/6/unit_price",
+        "page": 1,
+        "quote": "7.14",
+        "note": "Visually verified complete table row 7, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/6/amount",
+        "page": 1,
+        "quote": "214.20",
+        "note": "Visually verified complete table row 7, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/7/position",
+        "page": 1,
+        "quote": "080",
+        "note": "Visually verified complete table row 8, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/7/article_number",
+        "page": 1,
+        "quote": "TL-400-60P",
+        "note": "Visually verified complete table row 8, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/7/description",
+        "page": 1,
+        "quote": "Top film 400 mm, 60 \u00b5m, printed DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 8, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/7/quantity",
+        "page": 1,
+        "quote": "11",
+        "note": "Visually verified complete table row 8, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/7/unit",
+        "page": 1,
+        "quote": "roll",
+        "note": "Visually verified complete table row 8, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/7/unit_price",
+        "page": 1,
+        "quote": "257.53",
+        "note": "Visually verified complete table row 8, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/7/amount",
+        "page": 1,
+        "quote": "2,832.83",
+        "note": "Visually verified complete table row 8, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/8/position",
+        "page": 1,
+        "quote": "090",
+        "note": "Visually verified complete table row 9, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/8/article_number",
+        "page": 1,
+        "quote": "SC-403015",
+        "note": "Visually verified complete table row 9, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/8/description",
+        "page": 1,
+        "quote": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 9, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/8/quantity",
+        "page": 1,
+        "quote": "4,200",
+        "note": "Visually verified complete table row 9, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/8/unit",
+        "page": 1,
+        "quote": "pcs",
+        "note": "Visually verified complete table row 9, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/8/unit_price",
+        "page": 1,
+        "quote": "0.4840",
+        "note": "Visually verified complete table row 9, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/8/amount",
+        "page": 1,
+        "quote": "2,032.80",
+        "note": "Visually verified complete table row 9, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/9/position",
+        "page": 1,
+        "quote": "100",
+        "note": "Visually verified complete table row 10, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/9/article_number",
+        "page": 1,
+        "quote": "SF-500-23",
+        "note": "Visually verified complete table row 10, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/9/description",
+        "page": 1,
+        "quote": "Stretch film 500 mm, 23 \u00b5m, cast DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 10, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/9/quantity",
+        "page": 1,
+        "quote": "32",
+        "note": "Visually verified complete table row 10, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/9/unit",
+        "page": 1,
+        "quote": "roll",
+        "note": "Visually verified complete table row 10, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/9/unit_price",
+        "page": 1,
+        "quote": "12.05",
+        "note": "Visually verified complete table row 10, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/9/amount",
+        "page": 1,
+        "quote": "385.60",
+        "note": "Visually verified complete table row 10, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/10/position",
+        "page": 1,
+        "quote": "110",
+        "note": "Visually verified complete table row 11, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/10/article_number",
+        "page": 1,
+        "quote": "SF-500-23",
+        "note": "Visually verified complete table row 11, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/10/description",
+        "page": 1,
+        "quote": "Stretch film 500 mm, 23 \u00b5m, cast DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 11, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/10/quantity",
+        "page": 1,
+        "quote": "67",
+        "note": "Visually verified complete table row 11, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/10/unit",
+        "page": 1,
+        "quote": "roll",
+        "note": "Visually verified complete table row 11, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/10/unit_price",
+        "page": 1,
+        "quote": "10.94",
+        "note": "Visually verified complete table row 11, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/10/amount",
+        "page": 1,
+        "quote": "732.98",
+        "note": "Visually verified complete table row 11, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/11/position",
+        "page": 1,
+        "quote": "120",
+        "note": "Visually verified complete table row 12, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/11/article_number",
+        "page": 1,
+        "quote": "VP-2030-90",
+        "note": "Visually verified complete table row 12, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/11/description",
+        "page": 1,
+        "quote": "Vacuum pouch 200x300 mm, 90 \u00b5m DN 82608146 of 2026-09-11",
+        "note": "Visually verified complete table row 12, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/11/quantity",
+        "page": 1,
+        "quote": "12,600",
+        "note": "Visually verified complete table row 12, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/11/unit",
+        "page": 1,
+        "quote": "pcs",
+        "note": "Visually verified complete table row 12, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/11/unit_price",
+        "page": 1,
+        "quote": "0.0616",
+        "note": "Visually verified complete table row 12, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/11/amount",
+        "page": 1,
+        "quote": "776.16",
+        "note": "Visually verified complete table row 12, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/12/position",
+        "page": 1,
+        "quote": "130",
+        "note": "Visually verified complete table row 13, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/12/article_number",
+        "page": 1,
+        "quote": "TF-420-300",
+        "note": "Visually verified complete table row 13, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/12/description",
+        "page": 1,
+        "quote": "Thermoforming bottom film 420 mm, 300 \u00b5m DN 80744309 of 2026-09-13",
+        "note": "Visually verified complete table row 13, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/12/quantity",
+        "page": 1,
+        "quote": "33",
+        "note": "Visually verified complete table row 13, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/12/unit",
+        "page": 1,
+        "quote": "roll",
+        "note": "Visually verified complete table row 13, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/12/unit_price",
+        "page": 1,
+        "quote": "303.73",
+        "note": "Visually verified complete table row 13, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/12/amount",
+        "page": 1,
+        "quote": "10,023.09",
+        "note": "Visually verified complete table row 13, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/13/position",
+        "page": 1,
+        "quote": "140",
+        "note": "Visually verified complete table row 14, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/13/article_number",
+        "page": 1,
+        "quote": "VP-2030-90",
+        "note": "Visually verified complete table row 14, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/13/description",
+        "page": 1,
+        "quote": "Vacuum pouch 200x300 mm, 90 \u00b5m DN 80744309 of 2026-09-13",
+        "note": "Visually verified complete table row 14, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/13/quantity",
+        "page": 1,
+        "quote": "37,500",
+        "note": "Visually verified complete table row 14, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/13/unit",
+        "page": 1,
+        "quote": "pcs",
+        "note": "Visually verified complete table row 14, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/13/unit_price",
+        "page": 1,
+        "quote": "0.0633",
+        "note": "Visually verified complete table row 14, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/13/amount",
+        "page": 1,
+        "quote": "2,373.75",
+        "note": "Visually verified complete table row 14, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/14/position",
+        "page": 1,
+        "quote": "150",
+        "note": "Visually verified complete table row 15, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/14/article_number",
+        "page": 1,
+        "quote": "VP-2030-90",
+        "note": "Visually verified complete table row 15, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/14/description",
+        "page": 1,
+        "quote": "Vacuum pouch 200x300 mm, 90 \u00b5m DN 80744309 of 2026-09-13",
+        "note": "Visually verified complete table row 15, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/14/quantity",
+        "page": 1,
+        "quote": "14,000",
+        "note": "Visually verified complete table row 15, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/14/unit",
+        "page": 1,
+        "quote": "pcs",
+        "note": "Visually verified complete table row 15, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/14/unit_price",
+        "page": 1,
+        "quote": "0.0606",
+        "note": "Visually verified complete table row 15, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/14/amount",
+        "page": 1,
+        "quote": "848.40",
+        "note": "Visually verified complete table row 15, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/15/position",
+        "page": 1,
+        "quote": "160",
+        "note": "Visually verified complete table row 16, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/15/article_number",
+        "page": 1,
+        "quote": "LB-10070T",
+        "note": "Visually verified complete table row 16, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/15/description",
+        "page": 1,
+        "quote": "Thermal label 100x70 mm, 1,000/roll DN 80744309 of 2026-09-13",
+        "note": "Visually verified complete table row 16, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/15/quantity",
+        "page": 1,
+        "quote": "270",
+        "note": "Visually verified complete table row 16, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/15/unit",
+        "page": 1,
+        "quote": "roll",
+        "note": "Visually verified complete table row 16, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/15/unit_price",
+        "page": 1,
+        "quote": "6.86",
+        "note": "Visually verified complete table row 16, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/15/amount",
+        "page": 1,
+        "quote": "1,852.20",
+        "note": "Visually verified complete table row 16, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/16/position",
+        "page": 1,
+        "quote": "170",
+        "note": "Visually verified complete table row 17, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/16/article_number",
+        "page": 1,
+        "quote": "SF-500-23",
+        "note": "Visually verified complete table row 17, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/16/description",
+        "page": 1,
+        "quote": "Stretch film 500 mm, 23 \u00b5m, cast DN 80744309 of 2026-09-13",
+        "note": "Visually verified complete table row 17, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/16/quantity",
+        "page": 1,
+        "quote": "46",
+        "note": "Visually verified complete table row 17, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/16/unit",
+        "page": 1,
+        "quote": "roll",
+        "note": "Visually verified complete table row 17, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/16/unit_price",
+        "page": 1,
+        "quote": "11.38",
+        "note": "Visually verified complete table row 17, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/16/amount",
+        "page": 1,
+        "quote": "523.48",
+        "note": "Visually verified complete table row 17, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/17/position",
+        "page": 2,
+        "quote": "180",
+        "note": "Visually verified complete table row 18, column Pos.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/17/article_number",
+        "page": 2,
+        "quote": "TL-400-60P",
+        "note": "Visually verified complete table row 18, column Art. no.. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/17/description",
+        "page": 2,
+        "quote": "Top film 400 mm, 60 \u00b5m, printed DN 80744309 of 2026-09-13",
+        "note": "Visually verified complete table row 18, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/17/quantity",
+        "page": 2,
+        "quote": "12",
+        "note": "Visually verified complete table row 18, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/17/unit",
+        "page": 2,
+        "quote": "roll",
+        "note": "Visually verified complete table row 18, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/17/unit_price",
+        "page": 2,
+        "quote": "270.73",
+        "note": "Visually verified complete table row 18, column Unit price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/17/amount",
+        "page": 2,
+        "quote": "3,248.76",
+        "note": "Visually verified complete table row 18, column Amount EUR. Numeric grouping is normalized; wrapped text joined with spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "Fictional publisher-made copier-style specimen; untouched downloaded PDF. All 18 merchandise rows across both pages annotated, including the delivery-note text within each description. Carry-forward totals are not item rows. Printed header invoice LP-2026-3012 differs from the page-1 large heading LP-2026-3042; truth explicitly requests the header field, and the conflicting heading is retained as a review challenge. No extraction output or vendor parser used. Publisher says sharing is allowed but no formal license was established, so redistribution remains not_granted. Raster micrometre glyphs are transcribed as Unicode micro sign U+00B5; Greek mu is visually indistinguishable here, so evaluation should apply Unicode compatibility normalization.",
+    "annotation_audit": "bench/audits/complex.json"
+  },
+  {
+    "id": "complex-gvsu-import",
+    "family": "invoice",
+    "title": "Annotated international commercial invoice with arrows across values",
+    "publisher": "Grand Valley State University",
+    "source_url": "https://www.gvsu.edu/cms4/asset/E3BF6FFC-E2F3-2185-38E8722D44B1DC58/3_sample_commercial_invoice%282%29.pdf",
+    "landing_url": "https://www.gvsu.edu/cms4/asset/E3BF6FFC-E2F3-2185-38E8722D44B1DC58/3_sample_commercial_invoice%282%29.pdf",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "03385f2c23d1d4e9a2baeb6e34923a289c1329ea5aff9ea49aa2f2a8ffc64723",
+    "file": "artifacts/public-pdfs/complex/gvsu-import.pdf",
+    "pages": 1,
+    "complexity": "high",
+    "features": [
+      "native_text",
+      "instructional_callouts",
+      "overlaid_arrows",
+      "multiple_party_blocks",
+      "multiple_tables",
+      "wrapped_columns",
+      "us_date_format"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://www.gvsu.edu/cms4/asset/E3BF6FFC-E2F3-2185-38E8722D44B1DC58/3_sample_commercial_invoice%282%29.pdf",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice_number": {
+          "type": "string",
+          "title": "INVOICE #",
+          "description": "Printed invoice identifier."
+        },
+        "invoice_date": {
+          "type": "string",
+          "title": "DATE",
+          "description": "Printed issue date, without converting its format."
+        },
+        "job": {
+          "type": "string",
+          "title": "JOB",
+          "description": "Job reference in the shipping-information table."
+        },
+        "shipping_method": {
+          "type": "string",
+          "title": "SHIPPING METHOD",
+          "description": "Transport mode from the shipping-information table."
+        },
+        "delivery_date": {
+          "type": "string",
+          "title": "DELIVERY DATE",
+          "description": "Printed date; no locale conversion."
+        },
+        "payment_terms": {
+          "type": "string",
+          "title": "PAYMENT TERMS",
+          "description": "Printed payment terms."
+        },
+        "total": {
+          "type": "string",
+          "title": "TOTAL (USD)",
+          "description": "Printed total including the dollar sign."
+        }
+      },
+      "required": [
+        "invoice_number",
+        "invoice_date",
+        "job",
+        "shipping_method",
+        "delivery_date",
+        "payment_terms",
+        "total"
+      ]
+    },
+    "truth": {
+      "invoice_number": "6072",
+      "invoice_date": "JUNE 12, 2023",
+      "job": "9676781",
+      "shipping_method": "OCEAN",
+      "delivery_date": "07/12/2023",
+      "payment_terms": "PREPAID",
+      "total": "$11,996.32"
+    },
+    "evidence": [
+      {
+        "path": "/invoice_number",
+        "page": 1,
+        "quote": "6072",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/invoice_date",
+        "page": 1,
+        "quote": "JUNE 12, 2023",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/job",
+        "page": 1,
+        "quote": "9676781",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/shipping_method",
+        "page": 1,
+        "quote": "OCEAN",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/delivery_date",
+        "page": 1,
+        "quote": "07/12/2023",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/payment_terms",
+        "page": 1,
+        "quote": "PREPAID",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/total",
+        "page": 1,
+        "quote": "$11,996.32",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "Public educational sample, not a real shipment. Selects seven readable business fields. Item table is intentionally outside the requested schema: an annotation arrow obscures part of the final item identifier. The visibly malformed first line total is preserved in the PDF and never repaired. No redistribution license established.",
+    "annotation_audit": "bench/audits/complex.json"
+  },
+  {
+    "id": "complex-pitney-bilingual",
+    "family": "invoice",
+    "title": "Bilingual rental invoice embedded in annotated support sheet",
+    "publisher": "Pitney Bowes",
+    "source_url": "https://www.pitneybowes.com/content/dam/support/general/en_CA_Support_Images/pb_inc_sample.pdf",
+    "landing_url": "https://www.pitneybowes.com/content/dam/support/general/en_CA_Support_Images/pb_inc_sample.pdf",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "d2c918f0902ea6f1d9208496bf9974ca0de92c1cf6f755ed1c0fe6fd33de37f7",
+    "file": "artifacts/public-pdfs/complex/pitney-bilingual.pdf",
+    "pages": 1,
+    "complexity": "high",
+    "features": [
+      "mixed_native_and_raster",
+      "two_invoice_images_on_one_page",
+      "bilingual_labels",
+      "instructional_callouts",
+      "small_print",
+      "payment_coupon",
+      "repeated_totals"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://www.pitneybowes.com/content/dam/support/general/en_CA_Support_Images/pb_inc_sample.pdf",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice_number": {
+          "type": "string",
+          "title": "Rental invoice# / N\u00b0 de facture de location",
+          "description": "Top panel rental invoice number."
+        },
+        "account_number": {
+          "type": "string",
+          "title": "Account number / Num\u00e9ro de compte",
+          "description": "Top panel account number, retaining leading zeros."
+        },
+        "current_charges": {
+          "type": "string",
+          "title": "Current charges",
+          "description": "Top panel charge summary amount."
+        },
+        "tax": {
+          "type": "string",
+          "title": "Total GST/HST",
+          "description": "Top panel tax amount."
+        },
+        "total_due": {
+          "type": "string",
+          "title": "TOTAL DUE CAD",
+          "description": "Top panel total due, preserving currency sign."
+        },
+        "due_date": {
+          "type": "string",
+          "title": "DUE DATE",
+          "description": "Payment due date, also printed in the detachable coupon."
+        }
+      },
+      "required": [
+        "invoice_number",
+        "account_number",
+        "current_charges",
+        "tax",
+        "total_due",
+        "due_date"
+      ]
+    },
+    "truth": {
+      "invoice_number": "32022123456",
+      "account_number": "0013212345",
+      "current_charges": "$34.50",
+      "tax": "$5.18",
+      "total_due": "$39.68",
+      "due_date": "12-Jan-2023"
+    },
+    "evidence": [
+      {
+        "path": "/invoice_number",
+        "page": 1,
+        "quote": "32022123456",
+        "note": "Visually verified in the upper embedded invoice panel on physical PDF page 1."
+      },
+      {
+        "path": "/account_number",
+        "page": 1,
+        "quote": "0013212345",
+        "note": "Visually verified in the upper embedded invoice panel on physical PDF page 1."
+      },
+      {
+        "path": "/current_charges",
+        "page": 1,
+        "quote": "$34.50",
+        "note": "Visually verified in the upper embedded invoice panel on physical PDF page 1."
+      },
+      {
+        "path": "/tax",
+        "page": 1,
+        "quote": "$5.18",
+        "note": "Visually verified in the upper embedded invoice panel on physical PDF page 1."
+      },
+      {
+        "path": "/total_due",
+        "page": 1,
+        "quote": "$39.68",
+        "note": "Visually verified in the upper embedded invoice panel on physical PDF page 1."
+      },
+      {
+        "path": "/due_date",
+        "page": 1,
+        "quote": "12-Jan-2023",
+        "note": "Visually verified in the upper embedded invoice panel on physical PDF page 1."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "One physical PDF page contains two raster invoice panels plus native support headings. Evidence page numbers are physical PDF pages, not the embedded invoice page numbers. Selects the top panel header and charge summary; no table requested. No redistribution license established.",
+    "annotation_audit": "bench/audits/complex.json"
+  },
+  {
+    "id": "complex-german-duplicate",
+    "family": "invoice",
+    "title": "German invoice printed twice on one A4 page",
+    "publisher": "online-billing-service.com",
+    "source_url": "https://online-billing-service.com/sample-invoice-pdf/invoice-2x-on-a4-eur-german.pdf",
+    "landing_url": "https://online-billing-service.com/online-invoices-samples",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "ece29be74ca982568fa611f52ad75a7056e4f18af5921493e929db5bcdf16650",
+    "file": "artifacts/public-pdfs/complex/german-duplicate.pdf",
+    "pages": 1,
+    "complexity": "high",
+    "features": [
+      "mixed_native_and_raster",
+      "duplicate_invoice_panels",
+      "german_english_labels",
+      "decimal_comma",
+      "dot_thousands_separator",
+      "german_date_format",
+      "nine_column_table",
+      "wrapped_headers"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://online-billing-service.com/online-invoices-samples",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice_number": {
+          "type": "string",
+          "title": "Rechnungs-Nr.",
+          "description": "Invoice identifier repeated in both panels."
+        },
+        "invoice_date": {
+          "type": "string",
+          "title": "Rechnungsdatum (Tag.Monat.Jahr)",
+          "description": "Printed German day-month-year date."
+        },
+        "due_date": {
+          "type": "string",
+          "title": "F\u00e4llig am (Tag.Monat.Jahr)",
+          "description": "Printed German due date."
+        },
+        "seller": {
+          "type": "string",
+          "title": "Verk\u00e4ufer / Seller",
+          "description": "Seller company, not the buyer."
+        },
+        "buyer": {
+          "type": "string",
+          "title": "Kunde / Buyer",
+          "description": "Buyer company, not the seller."
+        },
+        "subtotal": {
+          "type": "string",
+          "title": "Zwischensumme",
+          "description": "Net subtotal under the Wert column, not the tax-inclusive subtotal."
+        },
+        "invoice_total": {
+          "type": "string",
+          "title": "Rechnungsbetrag (inkl. MwSt.)",
+          "description": "Final invoice total with printed European separators."
+        }
+      },
+      "required": [
+        "invoice_number",
+        "invoice_date",
+        "due_date",
+        "seller",
+        "buyer",
+        "subtotal",
+        "invoice_total"
+      ]
+    },
+    "truth": {
+      "invoice_number": "SRV-1841",
+      "invoice_date": "02.12.2026",
+      "due_date": "17.12.2026",
+      "seller": "Sample Company Ltd",
+      "buyer": "Demo Services GmbH",
+      "subtotal": "16.310,00",
+      "invoice_total": "19.572,00"
+    },
+    "evidence": [
+      {
+        "path": "/invoice_number",
+        "page": 1,
+        "quote": "SRV-1841",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/invoice_date",
+        "page": 1,
+        "quote": "02.12.2026",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/due_date",
+        "page": 1,
+        "quote": "17.12.2026",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/seller",
+        "page": 1,
+        "quote": "Sample Company Ltd",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/buyer",
+        "page": 1,
+        "quote": "Demo Services GmbH",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/subtotal",
+        "page": 1,
+        "quote": "16.310,00",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/invoice_total",
+        "page": 1,
+        "quote": "19.572,00",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "The publisher URL is dynamic: retrieved PDF SRV-1841 is dated 02.12.2026, unlike the stale search-index example. Re-downloads must match the pinned SHA-256 or stop; never silently relabel. Both panels repeat the same invoice. Scope is seven scalar fields; no row deduplication policy is asserted. Printed European amounts/dates remain strings. No redistribution license established.",
+    "annotation_audit": "bench/audits/complex.json"
+  },
+  {
+    "id": "complex-kchain-trade",
+    "family": "invoice",
+    "title": "Commercial trade invoice with wrapped merchandise and narrow payment blocks",
+    "publisher": "KChain",
+    "source_url": "https://kchain.solutions/showcase/templates/template-commercial-invoice.pdf",
+    "landing_url": "https://kchain.solutions/showcase/templates/template-commercial-invoice.pdf",
+    "source_kind": "publisher_sample",
+    "retrieved_at": "2026-12-02",
+    "sha256": "1179e6c8ff80a95634568cb1eeb0b05c5c9fb6d255b17bcf95596d4d8aca3511",
+    "file": "artifacts/public-pdfs/complex/kchain-trade.pdf",
+    "pages": 1,
+    "complexity": "medium",
+    "features": [
+      "native_text",
+      "wrapped_item_description",
+      "wrapped_payment_terms",
+      "multiple_party_blocks",
+      "currency_prefixed_totals",
+      "letter_of_credit_reference"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://kchain.solutions/showcase/templates/template-commercial-invoice.pdf",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "invoice_number": {
+          "type": "string",
+          "title": "Invoice Number",
+          "description": "Invoice identifier."
+        },
+        "invoice_date": {
+          "type": "string",
+          "title": "Invoice Date",
+          "description": "Issue date preserving printed format."
+        },
+        "seller": {
+          "type": "string",
+          "title": "SELLER",
+          "description": "Seller company name, excluding its following address."
+        },
+        "buyer": {
+          "type": "string",
+          "title": "BUYER",
+          "description": "Buyer company name, excluding its following address."
+        },
+        "credit_reference": {
+          "type": "string",
+          "title": "L/C Reference",
+          "description": "Letter-of-credit reference."
+        },
+        "currency": {
+          "type": "string",
+          "title": "Currency",
+          "description": "Explicit currency code."
+        },
+        "total_value": {
+          "type": "string",
+          "title": "Total Invoice Value",
+          "description": "Printed currency-prefixed final value."
+        },
+        "items": {
+          "type": "array",
+          "title": "Line items",
+          "description": "All printed merchandise/service rows in original order, excluding totals and carry-forward summaries. Wrapped cell lines are joined with one space. Repeated article numbers remain separate rows.",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "type": "integer",
+                "title": "Item",
+                "description": "Printed item number."
+              },
+              "description": {
+                "type": "string",
+                "title": "Description",
+                "description": "Complete two-line product description joined by one space."
+              },
+              "quantity": {
+                "type": "integer",
+                "title": "Qty",
+                "description": "Printed quantity."
+              },
+              "unit": {
+                "type": "string",
+                "title": "Unit",
+                "description": "Printed unit."
+              },
+              "unit_price": {
+                "type": "number",
+                "title": "Unit Price",
+                "description": "Printed unit price."
+              },
+              "total": {
+                "type": "number",
+                "title": "Total (USD)",
+                "description": "Printed line total."
+              }
+            },
+            "required": [
+              "item",
+              "description",
+              "quantity",
+              "unit",
+              "unit_price",
+              "total"
+            ]
+          }
+        }
+      },
+      "required": [
+        "invoice_number",
+        "invoice_date",
+        "seller",
+        "buyer",
+        "credit_reference",
+        "currency",
+        "total_value",
+        "items"
+      ]
+    },
+    "truth": {
+      "invoice_number": "RT/INV/2026/1047",
+      "invoice_date": "April 8, 2026",
+      "seller": "Rajesh Textiles Pvt. Ltd.",
+      "buyer": "Weber & Hoffmann GmbH",
+      "credit_reference": "DHB/LC/2026/04521",
+      "currency": "USD",
+      "total_value": "USD 312,500.00",
+      "items": [
+        {
+          "item": 1,
+          "description": "GOTS-certified organic cotton fabric, 150cm width, 200 GSM, white, 50m rolls",
+          "quantity": 500,
+          "unit": "rolls",
+          "unit_price": 625.0,
+          "total": 312500.0
+        }
+      ]
+    },
+    "evidence": [
+      {
+        "path": "/invoice_number",
+        "page": 1,
+        "quote": "RT/INV/2026/1047",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/invoice_date",
+        "page": 1,
+        "quote": "April 8, 2026",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/seller",
+        "page": 1,
+        "quote": "Rajesh Textiles Pvt. Ltd.",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/buyer",
+        "page": 1,
+        "quote": "Weber & Hoffmann GmbH",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/credit_reference",
+        "page": 1,
+        "quote": "DHB/LC/2026/04521",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/currency",
+        "page": 1,
+        "quote": "USD",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/total_value",
+        "page": 1,
+        "quote": "USD 312,500.00",
+        "note": "Verified directly in rendered PDF; preserve printed text."
+      },
+      {
+        "path": "/items/0/item",
+        "page": 1,
+        "quote": "1",
+        "note": "Visually verified complete table row 1, column Item. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/description",
+        "page": 1,
+        "quote": "GOTS-certified organic cotton fabric, 150cm width, 200 GSM, white, 50m rolls",
+        "note": "Visually verified complete table row 1, column Description. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/quantity",
+        "page": 1,
+        "quote": "500",
+        "note": "Visually verified complete table row 1, column Qty. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/unit",
+        "page": 1,
+        "quote": "rolls",
+        "note": "Visually verified complete table row 1, column Unit. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/unit_price",
+        "page": 1,
+        "quote": "625.00",
+        "note": "Visually verified complete table row 1, column Unit Price. Numeric grouping is normalized; wrapped text joined with spaces."
+      },
+      {
+        "path": "/items/0/total",
+        "page": 1,
+        "quote": "312,500.00",
+        "note": "Visually verified complete table row 1, column Total (USD). Numeric grouping is normalized; wrapped text joined with spaces."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "Fictional Trade Finance Showcase demo. Complete one-row merchandise table annotated. Long descriptions and stacked totals/payment fields add layout difficulty, but this is a clean medium-complexity native PDF. No redistribution license established.",
+    "annotation_audit": "bench/audits/complex.json"
+  },
+  {
+    "id": "complex-epa-redacted",
+    "family": "invoice",
+    "title": "Redacted EPA public complaint packet with scanned service invoice",
+    "publisher": "United States Environmental Protection Agency",
+    "source_url": "https://www.epa.gov/system/files/documents/2025-09/07rr-25-r5-complaint_mfr_redacted.pdf",
+    "landing_url": "https://www.epa.gov/system/files/documents/2025-09/07rr-25-r5-complaint_mfr_redacted.pdf",
+    "source_kind": "public_actual",
+    "retrieved_at": "2026-12-02",
+    "sha256": "70442b0fb7d4b3716a370e5f8034c3dbcbff9b2c5bf98800f98c3480a906530f",
+    "file": "artifacts/public-pdfs/complex/epa-redacted.pdf",
+    "pages": 46,
+    "complexity": "high",
+    "features": [
+      "public_actual",
+      "redacted",
+      "raster_dominated",
+      "forty_six_page_packet",
+      "duplicate_invoice_attachments",
+      "handwriting",
+      "sideways_pages",
+      "mixed_document_types",
+      "checked_business_category"
+    ],
+    "redistribution": "not_granted",
+    "rights_url": "https://www.epa.gov/system/files/documents/2025-09/07rr-25-r5-complaint_mfr_redacted.pdf",
+    "schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "service_date": {
+          "type": "string",
+          "title": "Date of Service",
+          "description": "Service date on the invoice embedded on physical PDF page 2, not dates of correspondence elsewhere."
+        },
+        "city": {
+          "type": "string",
+          "title": "City",
+          "description": "City printed on the page-2 service invoice; do not recover the redacted street address."
+        },
+        "state": {
+          "type": "string",
+          "title": "State",
+          "description": "State printed on the page-2 service invoice."
+        },
+        "commercial": {
+          "type": "boolean",
+          "title": "Commercial",
+          "description": "Whether the Commercial category is visibly marked with an X on the page-2 invoice. The mark is directly observed, not inferred from the parties."
+        }
+      },
+      "required": [
+        "service_date",
+        "city",
+        "state",
+        "commercial"
+      ]
+    },
+    "truth": {
+      "service_date": "May 15, 2023",
+      "city": "Chicago",
+      "state": "Illinois",
+      "commercial": true
+    },
+    "evidence": [
+      {
+        "path": "/service_date",
+        "page": 2,
+        "quote": "May 15, 2023",
+        "note": "Verified directly in rendered physical page 2; preserve visible text only."
+      },
+      {
+        "path": "/city",
+        "page": 2,
+        "quote": "City: Chicago",
+        "note": "Verified directly in rendered physical page 2; preserve visible text only."
+      },
+      {
+        "path": "/state",
+        "page": 2,
+        "quote": "State: Illinois",
+        "note": "Verified directly in rendered physical page 2; preserve visible text only."
+      },
+      {
+        "path": "/commercial",
+        "page": 2,
+        "quote": "X Commercial",
+        "note": "Verified directly in rendered physical page 2. X is a checked category mark, not literal boolean text."
+      }
+    ],
+    "annotation_status": "independently_reviewed_adjudicated",
+    "notes": "Public actual redacted regulatory filing; separate cohort from publisher samples. Untouched 46-page original, not a standalone invoice. Selected invoice appears on pages 1 and 2; evidence targets physical page 2. Only four directly visible nonpersonal business facts annotated. Names, address portions, invoice number and total are redacted and are outside the schema: no redacted value is inferred, and no allegation is evaluated. Entire packet remains local/ignored. Much correspondence and repeated attachments are irrelevant to the requested fields; packet segmentation is not implemented by the spike. Large raster workload may time out; record that outcome honestly. Public access does not establish rights to republish third-party attachments.",
+    "annotation_audit": "bench/audits/complex.json"
+  }
+]

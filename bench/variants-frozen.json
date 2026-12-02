@@ -1,0 +1,2682 @@
+{
+  "version": 1,
+  "frozen_at": "2026-12-02T08:13:34.391820+00:00",
+  "baseline_commit": "a9b5ee1a68ee07d23d756193c36605b83b0fde85",
+  "working_head": "a9b5ee1a68ee07d23d756193c36605b83b0fde85",
+  "extractor_sha256": "16652ab70628716b7c44428ffd81e72349d0c91d919d4dacd8413b57079babbc",
+  "case_set_sha256": "d2544c42cf13dc499f19b7640409747d5477d8b06fd0f64ff8fdad9bd9218068",
+  "parent_manifest": "bench/frozen.json",
+  "cases": [
+    {
+      "id": "invoice-tcpdf--scan216",
+      "family": "invoice",
+      "title": "TCPDF Factur-X/ZUGFeRD example",
+      "publisher": "TCPDF / Tecnick",
+      "source_url": "https://tcpdf.org/files/examples/E001_invoice.pdf",
+      "landing_url": "https://tcpdf.org/examples/E001_invoice/",
+      "source_kind": "publisher_sample",
+      "retrieved_at": "2026-12-02",
+      "sha256": "db698bdb0f601e8cebeb08156b0fb0ecc60cf69f753fc8159ec5313734bd8096",
+      "file": "artifacts/public-pdfs/variants/invoice-tcpdf--scan216.pdf",
+      "pages": 1,
+      "complexity": "medium",
+      "features": [
+        "embedded_xml",
+        "german_text",
+        "wrapped_descriptions",
+        "leading_zero_item_ids",
+        "vat",
+        "currency_codes",
+        "controlled_scan216"
+      ],
+      "redistribution": "not_granted",
+      "rights_url": "https://tcpdf.org/examples/E001_invoice/",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "invoice_number": {
+            "type": "string",
+            "title": "Invoice No.",
+            "description": "The printed invoice no. for this invoice."
+          },
+          "invoice_date": {
+            "type": "string",
+            "title": "Invoice Date",
+            "description": "The printed invoice date for this invoice."
+          },
+          "delivery_date": {
+            "type": "string",
+            "title": "Delivery Date",
+            "description": "The printed delivery date for this invoice."
+          },
+          "order_reference": {
+            "type": "string",
+            "title": "Order Ref.",
+            "description": "The printed order ref. for this invoice."
+          },
+          "project": {
+            "type": "string",
+            "title": "Project",
+            "description": "The printed project for this invoice."
+          },
+          "grand_total": {
+            "type": "string",
+            "title": "Grand Total",
+            "description": "The printed grand total for this invoice."
+          },
+          "items": {
+            "type": "array",
+            "title": "Line items",
+            "description": "All billable line items, in printed order. Section headings and summary totals are not items. Preserve wrapped descriptions.",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "position": {
+                  "type": "string",
+                  "title": "Pos.",
+                  "description": "The printed pos. in this item row."
+                },
+                "description": {
+                  "type": "string",
+                  "title": "Description",
+                  "description": "The printed description in this item row."
+                },
+                "quantity": {
+                  "type": "number",
+                  "title": "Qty",
+                  "description": "The printed qty in this item row."
+                },
+                "unit": {
+                  "type": "string",
+                  "title": "Unit",
+                  "description": "The printed unit in this item row."
+                },
+                "unit_price": {
+                  "type": "number",
+                  "title": "Unit Price",
+                  "description": "The printed unit price in this item row."
+                },
+                "amount": {
+                  "type": "number",
+                  "title": "Amount",
+                  "description": "The printed amount in this item row."
+                }
+              },
+              "required": [
+                "position",
+                "description",
+                "quantity",
+                "unit",
+                "unit_price",
+                "amount"
+              ]
+            }
+          }
+        },
+        "required": [
+          "invoice_number",
+          "invoice_date",
+          "delivery_date",
+          "order_reference",
+          "project",
+          "grand_total",
+          "items"
+        ]
+      },
+      "truth": {
+        "invoice_number": "181301674",
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail vom 01.09.2024",
+        "project": "13130162",
+        "grand_total": "EUR 300.00",
+        "items": [
+          {
+            "position": "01",
+            "description": "TGA Obermonteur/Monteur Beamermontage",
+            "quantity": 3,
+            "unit": "HUR",
+            "unit_price": 43.2,
+            "amount": 129.6
+          },
+          {
+            "position": "02",
+            "description": "Beamer-Deckenhalterung Au\u00dferhalb Angebot",
+            "quantity": 1,
+            "unit": "H87",
+            "unit_price": 122.5,
+            "amount": 122.5
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "path": "/invoice_number",
+          "page": 1,
+          "quote": "181301674"
+        },
+        {
+          "path": "/invoice_date",
+          "page": 1,
+          "quote": "15.11.2024"
+        },
+        {
+          "path": "/delivery_date",
+          "page": 1,
+          "quote": "01.11.2024"
+        },
+        {
+          "path": "/order_reference",
+          "page": 1,
+          "quote": "per Mail vom 01.09.2024"
+        },
+        {
+          "path": "/project",
+          "page": 1,
+          "quote": "13130162"
+        },
+        {
+          "path": "/grand_total",
+          "page": 1,
+          "quote": "EUR 300.00"
+        },
+        {
+          "path": "/items/0/position",
+          "page": 1,
+          "quote": "01",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/description",
+          "page": 1,
+          "quote": "TGA Obermonteur/Monteur\nBeamermontage",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/quantity",
+          "page": 1,
+          "quote": "3",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/unit",
+          "page": 1,
+          "quote": "HUR",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/unit_price",
+          "page": 1,
+          "quote": "43.20",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/amount",
+          "page": 1,
+          "quote": "129.60",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/position",
+          "page": 1,
+          "quote": "02",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/description",
+          "page": 1,
+          "quote": "Beamer-Deckenhalterung\nAu\u00dferhalb Angebot",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/quantity",
+          "page": 1,
+          "quote": "1",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/unit",
+          "page": 1,
+          "quote": "H87",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/unit_price",
+          "page": 1,
+          "quote": "122.50",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/amount",
+          "page": 1,
+          "quote": "122.50",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        }
+      ],
+      "annotation_status": "inherited_from_verified_original_same_values",
+      "notes": "Rendered German umlauts/eszett were verified visually. Extraction text has display/encoding quirks in terminal output; visible document controls truth. The embedded XML was not read. Software licensing is not assumed to grant rights to the rendered sample PDF.",
+      "annotation_audit": "bench/audits/invoices.json",
+      "schema_sha256": "8696d0791675edef5e2e653e697c162a6244b914a9ec28935f67ed59bb9d92cb",
+      "truth_sha256": "7104489ca1e997a3514c3e49c9cd55e2f0e221c1155bccedc549fcfad3d201b4",
+      "source_group": "0d154abfdb1a005fe81c6032e803a0100203bff14ee6268f6c1df238e2ea8e22",
+      "cohort": "standalone",
+      "variant": "scan216",
+      "parent_id": "invoice-tcpdf"
+    },
+    {
+      "id": "invoice-tcpdf--lowres",
+      "family": "invoice",
+      "title": "TCPDF Factur-X/ZUGFeRD example",
+      "publisher": "TCPDF / Tecnick",
+      "source_url": "https://tcpdf.org/files/examples/E001_invoice.pdf",
+      "landing_url": "https://tcpdf.org/examples/E001_invoice/",
+      "source_kind": "publisher_sample",
+      "retrieved_at": "2026-12-02",
+      "sha256": "6018388cb51f4a5efb60b7aa00102c04dc7ed441060939933d3d024fa09ea267",
+      "file": "artifacts/public-pdfs/variants/invoice-tcpdf--lowres.pdf",
+      "pages": 1,
+      "complexity": "medium",
+      "features": [
+        "embedded_xml",
+        "german_text",
+        "wrapped_descriptions",
+        "leading_zero_item_ids",
+        "vat",
+        "currency_codes",
+        "controlled_lowres"
+      ],
+      "redistribution": "not_granted",
+      "rights_url": "https://tcpdf.org/examples/E001_invoice/",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "invoice_number": {
+            "type": "string",
+            "title": "Invoice No.",
+            "description": "The printed invoice no. for this invoice."
+          },
+          "invoice_date": {
+            "type": "string",
+            "title": "Invoice Date",
+            "description": "The printed invoice date for this invoice."
+          },
+          "delivery_date": {
+            "type": "string",
+            "title": "Delivery Date",
+            "description": "The printed delivery date for this invoice."
+          },
+          "order_reference": {
+            "type": "string",
+            "title": "Order Ref.",
+            "description": "The printed order ref. for this invoice."
+          },
+          "project": {
+            "type": "string",
+            "title": "Project",
+            "description": "The printed project for this invoice."
+          },
+          "grand_total": {
+            "type": "string",
+            "title": "Grand Total",
+            "description": "The printed grand total for this invoice."
+          },
+          "items": {
+            "type": "array",
+            "title": "Line items",
+            "description": "All billable line items, in printed order. Section headings and summary totals are not items. Preserve wrapped descriptions.",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "position": {
+                  "type": "string",
+                  "title": "Pos.",
+                  "description": "The printed pos. in this item row."
+                },
+                "description": {
+                  "type": "string",
+                  "title": "Description",
+                  "description": "The printed description in this item row."
+                },
+                "quantity": {
+                  "type": "number",
+                  "title": "Qty",
+                  "description": "The printed qty in this item row."
+                },
+                "unit": {
+                  "type": "string",
+                  "title": "Unit",
+                  "description": "The printed unit in this item row."
+                },
+                "unit_price": {
+                  "type": "number",
+                  "title": "Unit Price",
+                  "description": "The printed unit price in this item row."
+                },
+                "amount": {
+                  "type": "number",
+                  "title": "Amount",
+                  "description": "The printed amount in this item row."
+                }
+              },
+              "required": [
+                "position",
+                "description",
+                "quantity",
+                "unit",
+                "unit_price",
+                "amount"
+              ]
+            }
+          }
+        },
+        "required": [
+          "invoice_number",
+          "invoice_date",
+          "delivery_date",
+          "order_reference",
+          "project",
+          "grand_total",
+          "items"
+        ]
+      },
+      "truth": {
+        "invoice_number": "181301674",
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail vom 01.09.2024",
+        "project": "13130162",
+        "grand_total": "EUR 300.00",
+        "items": [
+          {
+            "position": "01",
+            "description": "TGA Obermonteur/Monteur Beamermontage",
+            "quantity": 3,
+            "unit": "HUR",
+            "unit_price": 43.2,
+            "amount": 129.6
+          },
+          {
+            "position": "02",
+            "description": "Beamer-Deckenhalterung Au\u00dferhalb Angebot",
+            "quantity": 1,
+            "unit": "H87",
+            "unit_price": 122.5,
+            "amount": 122.5
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "path": "/invoice_number",
+          "page": 1,
+          "quote": "181301674"
+        },
+        {
+          "path": "/invoice_date",
+          "page": 1,
+          "quote": "15.11.2024"
+        },
+        {
+          "path": "/delivery_date",
+          "page": 1,
+          "quote": "01.11.2024"
+        },
+        {
+          "path": "/order_reference",
+          "page": 1,
+          "quote": "per Mail vom 01.09.2024"
+        },
+        {
+          "path": "/project",
+          "page": 1,
+          "quote": "13130162"
+        },
+        {
+          "path": "/grand_total",
+          "page": 1,
+          "quote": "EUR 300.00"
+        },
+        {
+          "path": "/items/0/position",
+          "page": 1,
+          "quote": "01",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/description",
+          "page": 1,
+          "quote": "TGA Obermonteur/Monteur\nBeamermontage",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/quantity",
+          "page": 1,
+          "quote": "3",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/unit",
+          "page": 1,
+          "quote": "HUR",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/unit_price",
+          "page": 1,
+          "quote": "43.20",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/amount",
+          "page": 1,
+          "quote": "129.60",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/position",
+          "page": 1,
+          "quote": "02",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/description",
+          "page": 1,
+          "quote": "Beamer-Deckenhalterung\nAu\u00dferhalb Angebot",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/quantity",
+          "page": 1,
+          "quote": "1",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/unit",
+          "page": 1,
+          "quote": "H87",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/unit_price",
+          "page": 1,
+          "quote": "122.50",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/amount",
+          "page": 1,
+          "quote": "122.50",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        }
+      ],
+      "annotation_status": "inherited_from_verified_original_same_values",
+      "notes": "Rendered German umlauts/eszett were verified visually. Extraction text has display/encoding quirks in terminal output; visible document controls truth. The embedded XML was not read. Software licensing is not assumed to grant rights to the rendered sample PDF.",
+      "annotation_audit": "bench/audits/invoices.json",
+      "schema_sha256": "8696d0791675edef5e2e653e697c162a6244b914a9ec28935f67ed59bb9d92cb",
+      "truth_sha256": "7104489ca1e997a3514c3e49c9cd55e2f0e221c1155bccedc549fcfad3d201b4",
+      "source_group": "0d154abfdb1a005fe81c6032e803a0100203bff14ee6268f6c1df238e2ea8e22",
+      "cohort": "standalone",
+      "variant": "lowres",
+      "parent_id": "invoice-tcpdf"
+    },
+    {
+      "id": "invoice-tcpdf--rotated",
+      "family": "invoice",
+      "title": "TCPDF Factur-X/ZUGFeRD example",
+      "publisher": "TCPDF / Tecnick",
+      "source_url": "https://tcpdf.org/files/examples/E001_invoice.pdf",
+      "landing_url": "https://tcpdf.org/examples/E001_invoice/",
+      "source_kind": "publisher_sample",
+      "retrieved_at": "2026-12-02",
+      "sha256": "6cbca10fd1fdddc4a0d56ec9250edf2d91d8080b0cf3b2ff4f467630a57b419a",
+      "file": "artifacts/public-pdfs/variants/invoice-tcpdf--rotated.pdf",
+      "pages": 1,
+      "complexity": "medium",
+      "features": [
+        "embedded_xml",
+        "german_text",
+        "wrapped_descriptions",
+        "leading_zero_item_ids",
+        "vat",
+        "currency_codes",
+        "controlled_rotated"
+      ],
+      "redistribution": "not_granted",
+      "rights_url": "https://tcpdf.org/examples/E001_invoice/",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "invoice_number": {
+            "type": "string",
+            "title": "Invoice No.",
+            "description": "The printed invoice no. for this invoice."
+          },
+          "invoice_date": {
+            "type": "string",
+            "title": "Invoice Date",
+            "description": "The printed invoice date for this invoice."
+          },
+          "delivery_date": {
+            "type": "string",
+            "title": "Delivery Date",
+            "description": "The printed delivery date for this invoice."
+          },
+          "order_reference": {
+            "type": "string",
+            "title": "Order Ref.",
+            "description": "The printed order ref. for this invoice."
+          },
+          "project": {
+            "type": "string",
+            "title": "Project",
+            "description": "The printed project for this invoice."
+          },
+          "grand_total": {
+            "type": "string",
+            "title": "Grand Total",
+            "description": "The printed grand total for this invoice."
+          },
+          "items": {
+            "type": "array",
+            "title": "Line items",
+            "description": "All billable line items, in printed order. Section headings and summary totals are not items. Preserve wrapped descriptions.",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "position": {
+                  "type": "string",
+                  "title": "Pos.",
+                  "description": "The printed pos. in this item row."
+                },
+                "description": {
+                  "type": "string",
+                  "title": "Description",
+                  "description": "The printed description in this item row."
+                },
+                "quantity": {
+                  "type": "number",
+                  "title": "Qty",
+                  "description": "The printed qty in this item row."
+                },
+                "unit": {
+                  "type": "string",
+                  "title": "Unit",
+                  "description": "The printed unit in this item row."
+                },
+                "unit_price": {
+                  "type": "number",
+                  "title": "Unit Price",
+                  "description": "The printed unit price in this item row."
+                },
+                "amount": {
+                  "type": "number",
+                  "title": "Amount",
+                  "description": "The printed amount in this item row."
+                }
+              },
+              "required": [
+                "position",
+                "description",
+                "quantity",
+                "unit",
+                "unit_price",
+                "amount"
+              ]
+            }
+          }
+        },
+        "required": [
+          "invoice_number",
+          "invoice_date",
+          "delivery_date",
+          "order_reference",
+          "project",
+          "grand_total",
+          "items"
+        ]
+      },
+      "truth": {
+        "invoice_number": "181301674",
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail vom 01.09.2024",
+        "project": "13130162",
+        "grand_total": "EUR 300.00",
+        "items": [
+          {
+            "position": "01",
+            "description": "TGA Obermonteur/Monteur Beamermontage",
+            "quantity": 3,
+            "unit": "HUR",
+            "unit_price": 43.2,
+            "amount": 129.6
+          },
+          {
+            "position": "02",
+            "description": "Beamer-Deckenhalterung Au\u00dferhalb Angebot",
+            "quantity": 1,
+            "unit": "H87",
+            "unit_price": 122.5,
+            "amount": 122.5
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "path": "/invoice_number",
+          "page": 1,
+          "quote": "181301674"
+        },
+        {
+          "path": "/invoice_date",
+          "page": 1,
+          "quote": "15.11.2024"
+        },
+        {
+          "path": "/delivery_date",
+          "page": 1,
+          "quote": "01.11.2024"
+        },
+        {
+          "path": "/order_reference",
+          "page": 1,
+          "quote": "per Mail vom 01.09.2024"
+        },
+        {
+          "path": "/project",
+          "page": 1,
+          "quote": "13130162"
+        },
+        {
+          "path": "/grand_total",
+          "page": 1,
+          "quote": "EUR 300.00"
+        },
+        {
+          "path": "/items/0/position",
+          "page": 1,
+          "quote": "01",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/description",
+          "page": 1,
+          "quote": "TGA Obermonteur/Monteur\nBeamermontage",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/quantity",
+          "page": 1,
+          "quote": "3",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/unit",
+          "page": 1,
+          "quote": "HUR",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/unit_price",
+          "page": 1,
+          "quote": "43.20",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/amount",
+          "page": 1,
+          "quote": "129.60",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/position",
+          "page": 1,
+          "quote": "02",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/description",
+          "page": 1,
+          "quote": "Beamer-Deckenhalterung\nAu\u00dferhalb Angebot",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/quantity",
+          "page": 1,
+          "quote": "1",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/unit",
+          "page": 1,
+          "quote": "H87",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/unit_price",
+          "page": 1,
+          "quote": "122.50",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/amount",
+          "page": 1,
+          "quote": "122.50",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        }
+      ],
+      "annotation_status": "inherited_from_verified_original_same_values",
+      "notes": "Rendered German umlauts/eszett were verified visually. Extraction text has display/encoding quirks in terminal output; visible document controls truth. The embedded XML was not read. Software licensing is not assumed to grant rights to the rendered sample PDF.",
+      "annotation_audit": "bench/audits/invoices.json",
+      "schema_sha256": "8696d0791675edef5e2e653e697c162a6244b914a9ec28935f67ed59bb9d92cb",
+      "truth_sha256": "7104489ca1e997a3514c3e49c9cd55e2f0e221c1155bccedc549fcfad3d201b4",
+      "source_group": "0d154abfdb1a005fe81c6032e803a0100203bff14ee6268f6c1df238e2ea8e22",
+      "cohort": "standalone",
+      "variant": "rotated",
+      "parent_id": "invoice-tcpdf"
+    },
+    {
+      "id": "invoice-examplepdf--scan216",
+      "family": "invoice",
+      "title": "ExamplePDF fictional widget invoice",
+      "publisher": "ExamplePDF",
+      "source_url": "https://examplepdf.com/assets/pdf/examples/invoice-sample.pdf",
+      "landing_url": "https://examplepdf.com/examples/invoice/",
+      "source_kind": "publisher_sample",
+      "retrieved_at": "2026-12-02",
+      "sha256": "c29c0b0c5cd19f034c56ebd64b7c47a8b0a3cb26c41a3f1be8a72310feea6a2e",
+      "file": "artifacts/public-pdfs/variants/invoice-examplepdf--scan216.pdf",
+      "pages": 1,
+      "complexity": "medium",
+      "features": [
+        "low_contrast_table_header",
+        "monospace_fields",
+        "side_by_side_dates",
+        "currency_code",
+        "shipping_line",
+        "controlled_scan216"
+      ],
+      "redistribution": "not_granted",
+      "rights_url": "https://examplepdf.com/examples/invoice/",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "invoice_number": {
+            "type": "string",
+            "title": "No.",
+            "description": "The printed no. for this invoice."
+          },
+          "invoice_date": {
+            "type": "string",
+            "title": "Date",
+            "description": "The printed date for this invoice."
+          },
+          "due_date": {
+            "type": "string",
+            "title": "Due",
+            "description": "The printed due for this invoice."
+          },
+          "terms": {
+            "type": "string",
+            "title": "Terms",
+            "description": "The printed terms for this invoice."
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal",
+            "description": "The printed subtotal for this invoice."
+          },
+          "tax": {
+            "type": "number",
+            "title": "Tax (8.25%)",
+            "description": "The printed tax (8.25%) for this invoice."
+          },
+          "total_due": {
+            "type": "string",
+            "title": "Total Due",
+            "description": "The printed total due for this invoice."
+          },
+          "items": {
+            "type": "array",
+            "title": "Line items",
+            "description": "All billable line items, in printed order. Section headings and summary totals are not items. Preserve wrapped descriptions.",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "title": "Description",
+                  "description": "The printed description in this item row."
+                },
+                "quantity": {
+                  "type": "number",
+                  "title": "Qty",
+                  "description": "The printed qty in this item row."
+                },
+                "unit_price": {
+                  "type": "number",
+                  "title": "Unit Price",
+                  "description": "The printed unit price in this item row."
+                },
+                "amount": {
+                  "type": "number",
+                  "title": "Amount",
+                  "description": "The printed amount in this item row."
+                }
+              },
+              "required": [
+                "description",
+                "quantity",
+                "unit_price",
+                "amount"
+              ]
+            }
+          }
+        },
+        "required": [
+          "invoice_number",
+          "invoice_date",
+          "due_date",
+          "terms",
+          "subtotal",
+          "tax",
+          "total_due",
+          "items"
+        ]
+      },
+      "truth": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": "Net 30",
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": 12,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": 40,
+            "unit_price": 0.85,
+            "amount": 34
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": 7,
+            "unit_price": 6.75,
+            "amount": 47.25
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1,
+            "unit_price": 15,
+            "amount": 15
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "path": "/invoice_number",
+          "page": 1,
+          "quote": "INV-2026-0042"
+        },
+        {
+          "path": "/invoice_date",
+          "page": 1,
+          "quote": "2026-07-15"
+        },
+        {
+          "path": "/due_date",
+          "page": 1,
+          "quote": "2026-08-14"
+        },
+        {
+          "path": "/terms",
+          "page": 1,
+          "quote": "Net 30"
+        },
+        {
+          "path": "/subtotal",
+          "page": 1,
+          "quote": "146.65"
+        },
+        {
+          "path": "/tax",
+          "page": 1,
+          "quote": "12.10"
+        },
+        {
+          "path": "/total_due",
+          "page": 1,
+          "quote": "USD 158.75"
+        },
+        {
+          "path": "/items/0/description",
+          "page": 1,
+          "quote": "Widget Alpha (industrial grade)",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/quantity",
+          "page": 1,
+          "quote": "12",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/unit_price",
+          "page": 1,
+          "quote": "4.20",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/amount",
+          "page": 1,
+          "quote": "50.40",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/description",
+          "page": 1,
+          "quote": "Bracket Gamma (galvanized)",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/quantity",
+          "page": 1,
+          "quote": "40",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/unit_price",
+          "page": 1,
+          "quote": "0.85",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/amount",
+          "page": 1,
+          "quote": "34.00",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/description",
+          "page": 1,
+          "quote": "Flange Delta (precision)",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/quantity",
+          "page": 1,
+          "quote": "7",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/unit_price",
+          "page": 1,
+          "quote": "6.75",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/amount",
+          "page": 1,
+          "quote": "47.25",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/description",
+          "page": 1,
+          "quote": "Shipping and handling",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/quantity",
+          "page": 1,
+          "quote": "1",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/unit_price",
+          "page": 1,
+          "quote": "15.00",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/amount",
+          "page": 1,
+          "quote": "15.00",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        }
+      ],
+      "annotation_status": "inherited_from_verified_original_same_values",
+      "notes": "Table header is unusually low contrast in the original PDF. Footer mojibake is in the source and was not repaired. All four billable rows, including shipping, are included.",
+      "annotation_audit": "bench/audits/invoices.json",
+      "schema_sha256": "5b67761a51e8d335a8d3d41bc2b1aed860c146646d5e9aa3230159d85615fe18",
+      "truth_sha256": "eddb8aa8980669eb32ebafc8d3be989f9ff7e54b82d08a16b6c2b06bd0a0e878",
+      "source_group": "81bce86b188c720cf899574506f3faa88b77c801f36465d2441516b7febd8982",
+      "cohort": "standalone",
+      "variant": "scan216",
+      "parent_id": "invoice-examplepdf"
+    },
+    {
+      "id": "invoice-examplepdf--lowres",
+      "family": "invoice",
+      "title": "ExamplePDF fictional widget invoice",
+      "publisher": "ExamplePDF",
+      "source_url": "https://examplepdf.com/assets/pdf/examples/invoice-sample.pdf",
+      "landing_url": "https://examplepdf.com/examples/invoice/",
+      "source_kind": "publisher_sample",
+      "retrieved_at": "2026-12-02",
+      "sha256": "69ac002ac96b78f3e88fbc3964da544636d9715334f2f9e0e7cb63c36f52eab6",
+      "file": "artifacts/public-pdfs/variants/invoice-examplepdf--lowres.pdf",
+      "pages": 1,
+      "complexity": "medium",
+      "features": [
+        "low_contrast_table_header",
+        "monospace_fields",
+        "side_by_side_dates",
+        "currency_code",
+        "shipping_line",
+        "controlled_lowres"
+      ],
+      "redistribution": "not_granted",
+      "rights_url": "https://examplepdf.com/examples/invoice/",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "invoice_number": {
+            "type": "string",
+            "title": "No.",
+            "description": "The printed no. for this invoice."
+          },
+          "invoice_date": {
+            "type": "string",
+            "title": "Date",
+            "description": "The printed date for this invoice."
+          },
+          "due_date": {
+            "type": "string",
+            "title": "Due",
+            "description": "The printed due for this invoice."
+          },
+          "terms": {
+            "type": "string",
+            "title": "Terms",
+            "description": "The printed terms for this invoice."
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal",
+            "description": "The printed subtotal for this invoice."
+          },
+          "tax": {
+            "type": "number",
+            "title": "Tax (8.25%)",
+            "description": "The printed tax (8.25%) for this invoice."
+          },
+          "total_due": {
+            "type": "string",
+            "title": "Total Due",
+            "description": "The printed total due for this invoice."
+          },
+          "items": {
+            "type": "array",
+            "title": "Line items",
+            "description": "All billable line items, in printed order. Section headings and summary totals are not items. Preserve wrapped descriptions.",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "title": "Description",
+                  "description": "The printed description in this item row."
+                },
+                "quantity": {
+                  "type": "number",
+                  "title": "Qty",
+                  "description": "The printed qty in this item row."
+                },
+                "unit_price": {
+                  "type": "number",
+                  "title": "Unit Price",
+                  "description": "The printed unit price in this item row."
+                },
+                "amount": {
+                  "type": "number",
+                  "title": "Amount",
+                  "description": "The printed amount in this item row."
+                }
+              },
+              "required": [
+                "description",
+                "quantity",
+                "unit_price",
+                "amount"
+              ]
+            }
+          }
+        },
+        "required": [
+          "invoice_number",
+          "invoice_date",
+          "due_date",
+          "terms",
+          "subtotal",
+          "tax",
+          "total_due",
+          "items"
+        ]
+      },
+      "truth": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": "Net 30",
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": 12,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": 40,
+            "unit_price": 0.85,
+            "amount": 34
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": 7,
+            "unit_price": 6.75,
+            "amount": 47.25
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1,
+            "unit_price": 15,
+            "amount": 15
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "path": "/invoice_number",
+          "page": 1,
+          "quote": "INV-2026-0042"
+        },
+        {
+          "path": "/invoice_date",
+          "page": 1,
+          "quote": "2026-07-15"
+        },
+        {
+          "path": "/due_date",
+          "page": 1,
+          "quote": "2026-08-14"
+        },
+        {
+          "path": "/terms",
+          "page": 1,
+          "quote": "Net 30"
+        },
+        {
+          "path": "/subtotal",
+          "page": 1,
+          "quote": "146.65"
+        },
+        {
+          "path": "/tax",
+          "page": 1,
+          "quote": "12.10"
+        },
+        {
+          "path": "/total_due",
+          "page": 1,
+          "quote": "USD 158.75"
+        },
+        {
+          "path": "/items/0/description",
+          "page": 1,
+          "quote": "Widget Alpha (industrial grade)",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/quantity",
+          "page": 1,
+          "quote": "12",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/unit_price",
+          "page": 1,
+          "quote": "4.20",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/amount",
+          "page": 1,
+          "quote": "50.40",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/description",
+          "page": 1,
+          "quote": "Bracket Gamma (galvanized)",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/quantity",
+          "page": 1,
+          "quote": "40",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/unit_price",
+          "page": 1,
+          "quote": "0.85",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/amount",
+          "page": 1,
+          "quote": "34.00",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/description",
+          "page": 1,
+          "quote": "Flange Delta (precision)",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/quantity",
+          "page": 1,
+          "quote": "7",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/unit_price",
+          "page": 1,
+          "quote": "6.75",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/amount",
+          "page": 1,
+          "quote": "47.25",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/description",
+          "page": 1,
+          "quote": "Shipping and handling",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/quantity",
+          "page": 1,
+          "quote": "1",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/unit_price",
+          "page": 1,
+          "quote": "15.00",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/amount",
+          "page": 1,
+          "quote": "15.00",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        }
+      ],
+      "annotation_status": "inherited_from_verified_original_same_values",
+      "notes": "Table header is unusually low contrast in the original PDF. Footer mojibake is in the source and was not repaired. All four billable rows, including shipping, are included.",
+      "annotation_audit": "bench/audits/invoices.json",
+      "schema_sha256": "5b67761a51e8d335a8d3d41bc2b1aed860c146646d5e9aa3230159d85615fe18",
+      "truth_sha256": "eddb8aa8980669eb32ebafc8d3be989f9ff7e54b82d08a16b6c2b06bd0a0e878",
+      "source_group": "81bce86b188c720cf899574506f3faa88b77c801f36465d2441516b7febd8982",
+      "cohort": "standalone",
+      "variant": "lowres",
+      "parent_id": "invoice-examplepdf"
+    },
+    {
+      "id": "invoice-examplepdf--rotated",
+      "family": "invoice",
+      "title": "ExamplePDF fictional widget invoice",
+      "publisher": "ExamplePDF",
+      "source_url": "https://examplepdf.com/assets/pdf/examples/invoice-sample.pdf",
+      "landing_url": "https://examplepdf.com/examples/invoice/",
+      "source_kind": "publisher_sample",
+      "retrieved_at": "2026-12-02",
+      "sha256": "684e7149d0e16a144b9b5952515e34a86eb1ab940b25f20e0dfdfe55f86ce398",
+      "file": "artifacts/public-pdfs/variants/invoice-examplepdf--rotated.pdf",
+      "pages": 1,
+      "complexity": "medium",
+      "features": [
+        "low_contrast_table_header",
+        "monospace_fields",
+        "side_by_side_dates",
+        "currency_code",
+        "shipping_line",
+        "controlled_rotated"
+      ],
+      "redistribution": "not_granted",
+      "rights_url": "https://examplepdf.com/examples/invoice/",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "invoice_number": {
+            "type": "string",
+            "title": "No.",
+            "description": "The printed no. for this invoice."
+          },
+          "invoice_date": {
+            "type": "string",
+            "title": "Date",
+            "description": "The printed date for this invoice."
+          },
+          "due_date": {
+            "type": "string",
+            "title": "Due",
+            "description": "The printed due for this invoice."
+          },
+          "terms": {
+            "type": "string",
+            "title": "Terms",
+            "description": "The printed terms for this invoice."
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal",
+            "description": "The printed subtotal for this invoice."
+          },
+          "tax": {
+            "type": "number",
+            "title": "Tax (8.25%)",
+            "description": "The printed tax (8.25%) for this invoice."
+          },
+          "total_due": {
+            "type": "string",
+            "title": "Total Due",
+            "description": "The printed total due for this invoice."
+          },
+          "items": {
+            "type": "array",
+            "title": "Line items",
+            "description": "All billable line items, in printed order. Section headings and summary totals are not items. Preserve wrapped descriptions.",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "description": {
+                  "type": "string",
+                  "title": "Description",
+                  "description": "The printed description in this item row."
+                },
+                "quantity": {
+                  "type": "number",
+                  "title": "Qty",
+                  "description": "The printed qty in this item row."
+                },
+                "unit_price": {
+                  "type": "number",
+                  "title": "Unit Price",
+                  "description": "The printed unit price in this item row."
+                },
+                "amount": {
+                  "type": "number",
+                  "title": "Amount",
+                  "description": "The printed amount in this item row."
+                }
+              },
+              "required": [
+                "description",
+                "quantity",
+                "unit_price",
+                "amount"
+              ]
+            }
+          }
+        },
+        "required": [
+          "invoice_number",
+          "invoice_date",
+          "due_date",
+          "terms",
+          "subtotal",
+          "tax",
+          "total_due",
+          "items"
+        ]
+      },
+      "truth": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": "Net 30",
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": 12,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": 40,
+            "unit_price": 0.85,
+            "amount": 34
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": 7,
+            "unit_price": 6.75,
+            "amount": 47.25
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1,
+            "unit_price": 15,
+            "amount": 15
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "path": "/invoice_number",
+          "page": 1,
+          "quote": "INV-2026-0042"
+        },
+        {
+          "path": "/invoice_date",
+          "page": 1,
+          "quote": "2026-07-15"
+        },
+        {
+          "path": "/due_date",
+          "page": 1,
+          "quote": "2026-08-14"
+        },
+        {
+          "path": "/terms",
+          "page": 1,
+          "quote": "Net 30"
+        },
+        {
+          "path": "/subtotal",
+          "page": 1,
+          "quote": "146.65"
+        },
+        {
+          "path": "/tax",
+          "page": 1,
+          "quote": "12.10"
+        },
+        {
+          "path": "/total_due",
+          "page": 1,
+          "quote": "USD 158.75"
+        },
+        {
+          "path": "/items/0/description",
+          "page": 1,
+          "quote": "Widget Alpha (industrial grade)",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/quantity",
+          "page": 1,
+          "quote": "12",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/unit_price",
+          "page": 1,
+          "quote": "4.20",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/0/amount",
+          "page": 1,
+          "quote": "50.40",
+          "note": "Visually verified in billable row 1; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/description",
+          "page": 1,
+          "quote": "Bracket Gamma (galvanized)",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/quantity",
+          "page": 1,
+          "quote": "40",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/unit_price",
+          "page": 1,
+          "quote": "0.85",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/1/amount",
+          "page": 1,
+          "quote": "34.00",
+          "note": "Visually verified in billable row 2; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/description",
+          "page": 1,
+          "quote": "Flange Delta (precision)",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/quantity",
+          "page": 1,
+          "quote": "7",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/unit_price",
+          "page": 1,
+          "quote": "6.75",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/2/amount",
+          "page": 1,
+          "quote": "47.25",
+          "note": "Visually verified in billable row 3; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/description",
+          "page": 1,
+          "quote": "Shipping and handling",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/quantity",
+          "page": 1,
+          "quote": "1",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/unit_price",
+          "page": 1,
+          "quote": "15.00",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        },
+        {
+          "path": "/items/3/amount",
+          "page": 1,
+          "quote": "15.00",
+          "note": "Visually verified in billable row 4; wrapped whitespace is represented with single spaces in truth."
+        }
+      ],
+      "annotation_status": "inherited_from_verified_original_same_values",
+      "notes": "Table header is unusually low contrast in the original PDF. Footer mojibake is in the source and was not repaired. All four billable rows, including shipping, are included.",
+      "annotation_audit": "bench/audits/invoices.json",
+      "schema_sha256": "5b67761a51e8d335a8d3d41bc2b1aed860c146646d5e9aa3230159d85615fe18",
+      "truth_sha256": "eddb8aa8980669eb32ebafc8d3be989f9ff7e54b82d08a16b6c2b06bd0a0e878",
+      "source_group": "81bce86b188c720cf899574506f3faa88b77c801f36465d2441516b7febd8982",
+      "cohort": "standalone",
+      "variant": "rotated",
+      "parent_id": "invoice-examplepdf"
+    },
+    {
+      "id": "logistics-ovrseas-bill--scan216",
+      "family": "bill-of-lading",
+      "title": "ovrseas populated ocean bill of lading",
+      "publisher": "ovrseas",
+      "source_url": "https://ovrseas.io/samples/bill-of-lading-sample.pdf",
+      "landing_url": "https://ovrseas.io/templates/bill-of-lading",
+      "source_kind": "publisher_sample",
+      "retrieved_at": "2026-12-02",
+      "sha256": "a4291b5e37d630666731844485600d692458160edc207b96c909a2fae260ed40",
+      "file": "artifacts/public-pdfs/variants/logistics-ovrseas-bill--scan216.pdf",
+      "pages": 1,
+      "complexity": "medium",
+      "features": [
+        "native_text",
+        "multiple_parties",
+        "side_by_side_fields",
+        "complete_table",
+        "wrapped_cells",
+        "container_table",
+        "controlled_scan216"
+      ],
+      "redistribution": "not_granted",
+      "rights_url": "https://ovrseas.io/templates/bill-of-lading",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bill_number": {
+            "type": "string",
+            "title": "Bill of Lading Number",
+            "description": "Bill of lading identifier."
+          },
+          "shipper": {
+            "type": "string",
+            "title": "Shipper",
+            "description": "Shipper company name, excluding address."
+          },
+          "consignee": {
+            "type": "string",
+            "title": "Consignee",
+            "description": "Consignee company name, excluding address."
+          },
+          "vessel": {
+            "type": "string",
+            "title": "Vessel / Aircraft",
+            "description": "Named carrying vessel."
+          },
+          "port_of_loading": {
+            "type": "string",
+            "title": "Port of Loading",
+            "description": "Printed loading port."
+          },
+          "freight_charges": {
+            "type": "string",
+            "title": "Freight Charges",
+            "description": "Printed freight payment instruction."
+          },
+          "items": {
+            "type": "array",
+            "title": "Items",
+            "description": "All populated detail rows in printed order; exclude blank rows and summary totals.",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "marks": {
+                  "type": "string",
+                  "title": "MARKS & NUMBERS",
+                  "description": "Marks and numbers for this cargo row."
+                },
+                "packages": {
+                  "type": "string",
+                  "title": "KIND & NO OF PKGS",
+                  "description": "Package type and count as printed."
+                },
+                "description": {
+                  "type": "string",
+                  "title": "DESCRIPTION OF GOODS",
+                  "description": "Full goods description."
+                },
+                "net_weight": {
+                  "type": "number",
+                  "title": "NET WT (KG)",
+                  "description": "Net cargo weight in kilograms."
+                },
+                "gross_weight": {
+                  "type": "number",
+                  "title": "GROSS WT (KG)",
+                  "description": "Gross cargo weight in kilograms."
+                },
+                "measurement": {
+                  "type": "number",
+                  "title": "MEAS. (m\u00b3)",
+                  "description": "Cargo volume in cubic metres."
+                }
+              },
+              "required": [
+                "marks",
+                "packages",
+                "description",
+                "net_weight",
+                "gross_weight",
+                "measurement"
+              ]
+            }
+          }
+        },
+        "required": [
+          "bill_number",
+          "shipper",
+          "consignee",
+          "vessel",
+          "port_of_loading",
+          "freight_charges",
+          "items"
+        ]
+      },
+      "truth": {
+        "bill_number": "POLU2501150042",
+        "shipper": "Pacific Trading Co.",
+        "consignee": "Sydney Import Ltd.",
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": "SYDIMP 1-20",
+            "packages": "PLT X 20",
+            "description": "Stainless Steel Cookware Sets",
+            "net_weight": 2400,
+            "gross_weight": 2800,
+            "measurement": 28.5
+          },
+          {
+            "marks": "SYDIMP 21-40",
+            "packages": "CTN X 500",
+            "description": "Non-stick Frying Pans 28cm",
+            "net_weight": 1800,
+            "gross_weight": 2100,
+            "measurement": 18.2
+          },
+          {
+            "marks": "SYDIMP 41-60",
+            "packages": "CTN X 400",
+            "description": "Kitchen Utensil Sets (5pc)",
+            "net_weight": 1200,
+            "gross_weight": 1400,
+            "measurement": 12.8
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "path": "/bill_number",
+          "page": 1,
+          "quote": "POLU2501150042",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/shipper",
+          "page": 1,
+          "quote": "Pacific Trading Co.",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/consignee",
+          "page": 1,
+          "quote": "Sydney Import Ltd.",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/vessel",
+          "page": 1,
+          "quote": "PACIFIC AURORA",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/port_of_loading",
+          "page": 1,
+          "quote": "Long Beach, USA",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/freight_charges",
+          "page": 1,
+          "quote": "FREIGHT COLLECT",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/items/0/marks",
+          "page": 1,
+          "quote": "SYDIMP 1-20",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/packages",
+          "page": 1,
+          "quote": "PLT X 20",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/description",
+          "page": 1,
+          "quote": "Stainless Steel Cookware Sets",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/net_weight",
+          "page": 1,
+          "quote": "2,400.00",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/gross_weight",
+          "page": 1,
+          "quote": "2,800.00",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/measurement",
+          "page": 1,
+          "quote": "28.500",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/marks",
+          "page": 1,
+          "quote": "SYDIMP 21-40",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/packages",
+          "page": 1,
+          "quote": "CTN X 500",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/description",
+          "page": 1,
+          "quote": "Non-stick Frying Pans 28cm",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/net_weight",
+          "page": 1,
+          "quote": "1,800.00",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/gross_weight",
+          "page": 1,
+          "quote": "2,100.00",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/measurement",
+          "page": 1,
+          "quote": "18.200",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/marks",
+          "page": 1,
+          "quote": "SYDIMP 41-60",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/packages",
+          "page": 1,
+          "quote": "CTN X 400",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/description",
+          "page": 1,
+          "quote": "Kitchen Utensil Sets (5pc)",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/net_weight",
+          "page": 1,
+          "quote": "1,200.00",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/gross_weight",
+          "page": 1,
+          "quote": "1,400.00",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/measurement",
+          "page": 1,
+          "quote": "12.800",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        }
+      ],
+      "annotation_status": "inherited_from_verified_original_same_values",
+      "notes": "All three cargo rows and all six cargo columns annotated. The separate container-information table is outside the requested cargo array. Related publisher/layout to ovrseas-packing; do not treat as independent supplier evidence. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+      "annotation_audit": "bench/audits/logistics.json",
+      "schema_sha256": "c4a20b60a2a5c437e0f499d98e2671410a1f69c49995daee2da57279bb64596a",
+      "truth_sha256": "3520db57f394e686ea7c70e172e556e1b72df81e9cda5bddfcda3003431d9551",
+      "source_group": "90c25826f372d8ddc14d55dca2111268d18bb8f1386897d0136dc39e1b9b30ce",
+      "cohort": "standalone",
+      "variant": "scan216",
+      "parent_id": "logistics-ovrseas-bill"
+    },
+    {
+      "id": "logistics-ovrseas-bill--lowres",
+      "family": "bill-of-lading",
+      "title": "ovrseas populated ocean bill of lading",
+      "publisher": "ovrseas",
+      "source_url": "https://ovrseas.io/samples/bill-of-lading-sample.pdf",
+      "landing_url": "https://ovrseas.io/templates/bill-of-lading",
+      "source_kind": "publisher_sample",
+      "retrieved_at": "2026-12-02",
+      "sha256": "19c666c62244417e50ff0b9c195e818267d989ea98957e90f2bb0784757d7dec",
+      "file": "artifacts/public-pdfs/variants/logistics-ovrseas-bill--lowres.pdf",
+      "pages": 1,
+      "complexity": "medium",
+      "features": [
+        "native_text",
+        "multiple_parties",
+        "side_by_side_fields",
+        "complete_table",
+        "wrapped_cells",
+        "container_table",
+        "controlled_lowres"
+      ],
+      "redistribution": "not_granted",
+      "rights_url": "https://ovrseas.io/templates/bill-of-lading",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bill_number": {
+            "type": "string",
+            "title": "Bill of Lading Number",
+            "description": "Bill of lading identifier."
+          },
+          "shipper": {
+            "type": "string",
+            "title": "Shipper",
+            "description": "Shipper company name, excluding address."
+          },
+          "consignee": {
+            "type": "string",
+            "title": "Consignee",
+            "description": "Consignee company name, excluding address."
+          },
+          "vessel": {
+            "type": "string",
+            "title": "Vessel / Aircraft",
+            "description": "Named carrying vessel."
+          },
+          "port_of_loading": {
+            "type": "string",
+            "title": "Port of Loading",
+            "description": "Printed loading port."
+          },
+          "freight_charges": {
+            "type": "string",
+            "title": "Freight Charges",
+            "description": "Printed freight payment instruction."
+          },
+          "items": {
+            "type": "array",
+            "title": "Items",
+            "description": "All populated detail rows in printed order; exclude blank rows and summary totals.",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "marks": {
+                  "type": "string",
+                  "title": "MARKS & NUMBERS",
+                  "description": "Marks and numbers for this cargo row."
+                },
+                "packages": {
+                  "type": "string",
+                  "title": "KIND & NO OF PKGS",
+                  "description": "Package type and count as printed."
+                },
+                "description": {
+                  "type": "string",
+                  "title": "DESCRIPTION OF GOODS",
+                  "description": "Full goods description."
+                },
+                "net_weight": {
+                  "type": "number",
+                  "title": "NET WT (KG)",
+                  "description": "Net cargo weight in kilograms."
+                },
+                "gross_weight": {
+                  "type": "number",
+                  "title": "GROSS WT (KG)",
+                  "description": "Gross cargo weight in kilograms."
+                },
+                "measurement": {
+                  "type": "number",
+                  "title": "MEAS. (m\u00b3)",
+                  "description": "Cargo volume in cubic metres."
+                }
+              },
+              "required": [
+                "marks",
+                "packages",
+                "description",
+                "net_weight",
+                "gross_weight",
+                "measurement"
+              ]
+            }
+          }
+        },
+        "required": [
+          "bill_number",
+          "shipper",
+          "consignee",
+          "vessel",
+          "port_of_loading",
+          "freight_charges",
+          "items"
+        ]
+      },
+      "truth": {
+        "bill_number": "POLU2501150042",
+        "shipper": "Pacific Trading Co.",
+        "consignee": "Sydney Import Ltd.",
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": "SYDIMP 1-20",
+            "packages": "PLT X 20",
+            "description": "Stainless Steel Cookware Sets",
+            "net_weight": 2400,
+            "gross_weight": 2800,
+            "measurement": 28.5
+          },
+          {
+            "marks": "SYDIMP 21-40",
+            "packages": "CTN X 500",
+            "description": "Non-stick Frying Pans 28cm",
+            "net_weight": 1800,
+            "gross_weight": 2100,
+            "measurement": 18.2
+          },
+          {
+            "marks": "SYDIMP 41-60",
+            "packages": "CTN X 400",
+            "description": "Kitchen Utensil Sets (5pc)",
+            "net_weight": 1200,
+            "gross_weight": 1400,
+            "measurement": 12.8
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "path": "/bill_number",
+          "page": 1,
+          "quote": "POLU2501150042",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/shipper",
+          "page": 1,
+          "quote": "Pacific Trading Co.",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/consignee",
+          "page": 1,
+          "quote": "Sydney Import Ltd.",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/vessel",
+          "page": 1,
+          "quote": "PACIFIC AURORA",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/port_of_loading",
+          "page": 1,
+          "quote": "Long Beach, USA",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/freight_charges",
+          "page": 1,
+          "quote": "FREIGHT COLLECT",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/items/0/marks",
+          "page": 1,
+          "quote": "SYDIMP 1-20",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/packages",
+          "page": 1,
+          "quote": "PLT X 20",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/description",
+          "page": 1,
+          "quote": "Stainless Steel Cookware Sets",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/net_weight",
+          "page": 1,
+          "quote": "2,400.00",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/gross_weight",
+          "page": 1,
+          "quote": "2,800.00",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/measurement",
+          "page": 1,
+          "quote": "28.500",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/marks",
+          "page": 1,
+          "quote": "SYDIMP 21-40",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/packages",
+          "page": 1,
+          "quote": "CTN X 500",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/description",
+          "page": 1,
+          "quote": "Non-stick Frying Pans 28cm",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/net_weight",
+          "page": 1,
+          "quote": "1,800.00",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/gross_weight",
+          "page": 1,
+          "quote": "2,100.00",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/measurement",
+          "page": 1,
+          "quote": "18.200",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/marks",
+          "page": 1,
+          "quote": "SYDIMP 41-60",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/packages",
+          "page": 1,
+          "quote": "CTN X 400",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/description",
+          "page": 1,
+          "quote": "Kitchen Utensil Sets (5pc)",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/net_weight",
+          "page": 1,
+          "quote": "1,200.00",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/gross_weight",
+          "page": 1,
+          "quote": "1,400.00",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/measurement",
+          "page": 1,
+          "quote": "12.800",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        }
+      ],
+      "annotation_status": "inherited_from_verified_original_same_values",
+      "notes": "All three cargo rows and all six cargo columns annotated. The separate container-information table is outside the requested cargo array. Related publisher/layout to ovrseas-packing; do not treat as independent supplier evidence. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+      "annotation_audit": "bench/audits/logistics.json",
+      "schema_sha256": "c4a20b60a2a5c437e0f499d98e2671410a1f69c49995daee2da57279bb64596a",
+      "truth_sha256": "3520db57f394e686ea7c70e172e556e1b72df81e9cda5bddfcda3003431d9551",
+      "source_group": "90c25826f372d8ddc14d55dca2111268d18bb8f1386897d0136dc39e1b9b30ce",
+      "cohort": "standalone",
+      "variant": "lowres",
+      "parent_id": "logistics-ovrseas-bill"
+    },
+    {
+      "id": "logistics-ovrseas-bill--rotated",
+      "family": "bill-of-lading",
+      "title": "ovrseas populated ocean bill of lading",
+      "publisher": "ovrseas",
+      "source_url": "https://ovrseas.io/samples/bill-of-lading-sample.pdf",
+      "landing_url": "https://ovrseas.io/templates/bill-of-lading",
+      "source_kind": "publisher_sample",
+      "retrieved_at": "2026-12-02",
+      "sha256": "cfb0f8054a74c17a12583a3761631b0468ffe5922e38ae06f2fa5ee50ec401ec",
+      "file": "artifacts/public-pdfs/variants/logistics-ovrseas-bill--rotated.pdf",
+      "pages": 1,
+      "complexity": "medium",
+      "features": [
+        "native_text",
+        "multiple_parties",
+        "side_by_side_fields",
+        "complete_table",
+        "wrapped_cells",
+        "container_table",
+        "controlled_rotated"
+      ],
+      "redistribution": "not_granted",
+      "rights_url": "https://ovrseas.io/templates/bill-of-lading",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bill_number": {
+            "type": "string",
+            "title": "Bill of Lading Number",
+            "description": "Bill of lading identifier."
+          },
+          "shipper": {
+            "type": "string",
+            "title": "Shipper",
+            "description": "Shipper company name, excluding address."
+          },
+          "consignee": {
+            "type": "string",
+            "title": "Consignee",
+            "description": "Consignee company name, excluding address."
+          },
+          "vessel": {
+            "type": "string",
+            "title": "Vessel / Aircraft",
+            "description": "Named carrying vessel."
+          },
+          "port_of_loading": {
+            "type": "string",
+            "title": "Port of Loading",
+            "description": "Printed loading port."
+          },
+          "freight_charges": {
+            "type": "string",
+            "title": "Freight Charges",
+            "description": "Printed freight payment instruction."
+          },
+          "items": {
+            "type": "array",
+            "title": "Items",
+            "description": "All populated detail rows in printed order; exclude blank rows and summary totals.",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "marks": {
+                  "type": "string",
+                  "title": "MARKS & NUMBERS",
+                  "description": "Marks and numbers for this cargo row."
+                },
+                "packages": {
+                  "type": "string",
+                  "title": "KIND & NO OF PKGS",
+                  "description": "Package type and count as printed."
+                },
+                "description": {
+                  "type": "string",
+                  "title": "DESCRIPTION OF GOODS",
+                  "description": "Full goods description."
+                },
+                "net_weight": {
+                  "type": "number",
+                  "title": "NET WT (KG)",
+                  "description": "Net cargo weight in kilograms."
+                },
+                "gross_weight": {
+                  "type": "number",
+                  "title": "GROSS WT (KG)",
+                  "description": "Gross cargo weight in kilograms."
+                },
+                "measurement": {
+                  "type": "number",
+                  "title": "MEAS. (m\u00b3)",
+                  "description": "Cargo volume in cubic metres."
+                }
+              },
+              "required": [
+                "marks",
+                "packages",
+                "description",
+                "net_weight",
+                "gross_weight",
+                "measurement"
+              ]
+            }
+          }
+        },
+        "required": [
+          "bill_number",
+          "shipper",
+          "consignee",
+          "vessel",
+          "port_of_loading",
+          "freight_charges",
+          "items"
+        ]
+      },
+      "truth": {
+        "bill_number": "POLU2501150042",
+        "shipper": "Pacific Trading Co.",
+        "consignee": "Sydney Import Ltd.",
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": "SYDIMP 1-20",
+            "packages": "PLT X 20",
+            "description": "Stainless Steel Cookware Sets",
+            "net_weight": 2400,
+            "gross_weight": 2800,
+            "measurement": 28.5
+          },
+          {
+            "marks": "SYDIMP 21-40",
+            "packages": "CTN X 500",
+            "description": "Non-stick Frying Pans 28cm",
+            "net_weight": 1800,
+            "gross_weight": 2100,
+            "measurement": 18.2
+          },
+          {
+            "marks": "SYDIMP 41-60",
+            "packages": "CTN X 400",
+            "description": "Kitchen Utensil Sets (5pc)",
+            "net_weight": 1200,
+            "gross_weight": 1400,
+            "measurement": 12.8
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "path": "/bill_number",
+          "page": 1,
+          "quote": "POLU2501150042",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/shipper",
+          "page": 1,
+          "quote": "Pacific Trading Co.",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/consignee",
+          "page": 1,
+          "quote": "Sydney Import Ltd.",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/vessel",
+          "page": 1,
+          "quote": "PACIFIC AURORA",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/port_of_loading",
+          "page": 1,
+          "quote": "Long Beach, USA",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/freight_charges",
+          "page": 1,
+          "quote": "FREIGHT COLLECT",
+          "note": "Visually checked against the printed field; wrapped whitespace is transcribed as spaces."
+        },
+        {
+          "path": "/items/0/marks",
+          "page": 1,
+          "quote": "SYDIMP 1-20",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/packages",
+          "page": 1,
+          "quote": "PLT X 20",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/description",
+          "page": 1,
+          "quote": "Stainless Steel Cookware Sets",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/net_weight",
+          "page": 1,
+          "quote": "2,400.00",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/gross_weight",
+          "page": 1,
+          "quote": "2,800.00",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/0/measurement",
+          "page": 1,
+          "quote": "28.500",
+          "note": "Printed detail row 1; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/marks",
+          "page": 1,
+          "quote": "SYDIMP 21-40",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/packages",
+          "page": 1,
+          "quote": "CTN X 500",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/description",
+          "page": 1,
+          "quote": "Non-stick Frying Pans 28cm",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/net_weight",
+          "page": 1,
+          "quote": "1,800.00",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/gross_weight",
+          "page": 1,
+          "quote": "2,100.00",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/1/measurement",
+          "page": 1,
+          "quote": "18.200",
+          "note": "Printed detail row 2; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/marks",
+          "page": 1,
+          "quote": "SYDIMP 41-60",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/packages",
+          "page": 1,
+          "quote": "CTN X 400",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/description",
+          "page": 1,
+          "quote": "Kitchen Utensil Sets (5pc)",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/net_weight",
+          "page": 1,
+          "quote": "1,200.00",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/gross_weight",
+          "page": 1,
+          "quote": "1,400.00",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        },
+        {
+          "path": "/items/2/measurement",
+          "page": 1,
+          "quote": "12.800",
+          "note": "Printed detail row 3; numeric formatting normalized, wrapped cell whitespace transcribed as spaces."
+        }
+      ],
+      "annotation_status": "inherited_from_verified_original_same_values",
+      "notes": "All three cargo rows and all six cargo columns annotated. The separate container-information table is outside the requested cargo array. Related publisher/layout to ovrseas-packing; do not treat as independent supplier evidence. Source PDF preserved unchanged. Public download does not establish a redistribution license. Labels frozen before any pipeline run; visual transcription checked against local render.",
+      "annotation_audit": "bench/audits/logistics.json",
+      "schema_sha256": "c4a20b60a2a5c437e0f499d98e2671410a1f69c49995daee2da57279bb64596a",
+      "truth_sha256": "3520db57f394e686ea7c70e172e556e1b72df81e9cda5bddfcda3003431d9551",
+      "source_group": "90c25826f372d8ddc14d55dca2111268d18bb8f1386897d0136dc39e1b9b30ce",
+      "cohort": "standalone",
+      "variant": "rotated",
+      "parent_id": "logistics-ovrseas-bill"
+    },
+    {
+      "id": "complex-epa-redacted--page2",
+      "family": "invoice",
+      "title": "Redacted EPA public complaint packet with scanned service invoice",
+      "publisher": "United States Environmental Protection Agency",
+      "source_url": "https://www.epa.gov/system/files/documents/2025-09/07rr-25-r5-complaint_mfr_redacted.pdf",
+      "landing_url": "https://www.epa.gov/system/files/documents/2025-09/07rr-25-r5-complaint_mfr_redacted.pdf",
+      "source_kind": "public_actual",
+      "retrieved_at": "2026-12-02",
+      "sha256": "3dc4e56f36b7ac1210906ee5dfe7d8fb516dd8a7fb840912484d8a36d650efb8",
+      "file": "artifacts/public-pdfs/variants/complex-epa-redacted--page2.pdf",
+      "pages": 1,
+      "complexity": "high",
+      "features": [
+        "public_actual",
+        "redacted",
+        "raster_dominated",
+        "page_extraction",
+        "checked_business_category"
+      ],
+      "redistribution": "not_granted",
+      "rights_url": "https://www.epa.gov/system/files/documents/2025-09/07rr-25-r5-complaint_mfr_redacted.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "service_date": {
+            "type": "string",
+            "title": "Date of Service",
+            "description": "Service date on the invoice embedded on physical PDF page 2, not dates of correspondence elsewhere."
+          },
+          "city": {
+            "type": "string",
+            "title": "City",
+            "description": "City printed on the page-2 service invoice; do not recover the redacted street address."
+          },
+          "state": {
+            "type": "string",
+            "title": "State",
+            "description": "State printed on the page-2 service invoice."
+          },
+          "commercial": {
+            "type": "boolean",
+            "title": "Commercial",
+            "description": "Whether the Commercial category is visibly marked with an X on the page-2 invoice. The mark is directly observed, not inferred from the parties."
+          }
+        },
+        "required": [
+          "service_date",
+          "city",
+          "state",
+          "commercial"
+        ]
+      },
+      "truth": {
+        "service_date": "May 15, 2023",
+        "city": "Chicago",
+        "state": "Illinois",
+        "commercial": true
+      },
+      "evidence": [
+        {
+          "path": "/service_date",
+          "page": 1,
+          "quote": "May 15, 2023",
+          "note": "Verified directly in rendered physical page 2; preserve visible text only."
+        },
+        {
+          "path": "/city",
+          "page": 1,
+          "quote": "City: Chicago",
+          "note": "Verified directly in rendered physical page 2; preserve visible text only."
+        },
+        {
+          "path": "/state",
+          "page": 1,
+          "quote": "State: Illinois",
+          "note": "Verified directly in rendered physical page 2; preserve visible text only."
+        },
+        {
+          "path": "/commercial",
+          "page": 1,
+          "quote": "X Commercial",
+          "note": "Verified directly in rendered physical page 2. X is a checked category mark, not literal boolean text."
+        }
+      ],
+      "annotation_status": "independently_reviewed_adjudicated",
+      "notes": "Public actual redacted regulatory filing; separate cohort from publisher samples. Untouched 46-page original, not a standalone invoice. Selected invoice appears on pages 1 and 2; evidence targets physical page 2. Only four directly visible nonpersonal business facts annotated. Names, address portions, invoice number and total are redacted and are outside the schema: no redacted value is inferred, and no allegation is evaluated. Entire packet remains local/ignored. Much correspondence and repeated attachments are irrelevant to the requested fields; packet segmentation is not implemented by the spike. Large raster workload may time out; record that outcome honestly. Public access does not establish rights to republish third-party attachments.",
+      "annotation_audit": "bench/audits/complex.json",
+      "schema_sha256": "0ff90252e2f5df47a660c6e64d141fe460e3b4106c96fbe18ee1bbebbdf2a501",
+      "truth_sha256": "0e981569a8d4be57227f1bae559891cb7df28deb3ccb54175b38faf35176624c",
+      "source_group": "70442b0fb7d4b3716a370e5f8034c3dbcbff9b2c5bf98800f98c3480a906530f",
+      "cohort": "standalone",
+      "variant": "page_extract",
+      "parent_id": "complex-epa-redacted"
+    }
+  ],
+  "note": "Controlled variants, not new independent original documents. Inherited gold verified against source pages."
+}

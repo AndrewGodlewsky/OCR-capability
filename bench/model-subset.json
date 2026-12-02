@@ -1,0 +1,20 @@
+{
+  "purpose": "Predeclared before baseline predictions; scalar-only CPU comparison on diverse originals and isolated actual invoice",
+  "cases": [
+    "invoice-examplepdf",
+    "invoice-sliced",
+    "invoice-tcpdf",
+    "invoice-sectiontotal",
+    "logistics-ovrseas-bill",
+    "logistics-exportdoc-packing",
+    "complex-filedone-scan",
+    "complex-parseur-stamped",
+    "complex-german-duplicate",
+    "complex-epa-redacted--page2"
+  ],
+  "selection": "Coverage of native labels, totals, multilingual numbers, raster tables, stamps, and real redacted page; not selected on observed accuracy.",
+  "timeout_seconds": 180,
+  "selection_rule": "Highest model_score per field, stable original order on ties; also report any exact candidate separately.",
+  "normalization": "Use the unchanged baseline normalize function on suggestion text and the same scalar schema. No locale conversion, currency stripping, Unicode compatibility folding or case folding.",
+  "array_scope": "Excluded from both models compared scalar denominators; full baseline report still includes rows."
+}

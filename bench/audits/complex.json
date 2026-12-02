@@ -1,0 +1,55 @@
+{
+  "reviewer": "benchmark_logistics (independent second annotator; not complex label author)",
+  "case_ids": [
+    "complex-filedone-scan",
+    "complex-parseur-stamped",
+    "complex-gvsu-import",
+    "complex-pitney-bilingual",
+    "complex-german-duplicate",
+    "complex-kchain-trade",
+    "complex-epa-redacted"
+  ],
+  "findings": [],
+  "verified_cases": [
+    "complex-filedone-scan",
+    "complex-parseur-stamped",
+    "complex-gvsu-import",
+    "complex-pitney-bilingual",
+    "complex-german-duplicate",
+    "complex-kchain-trade",
+    "complex-epa-redacted"
+  ],
+  "limitations": [
+    "All 206 requested scalar facts and all 25 requested table rows visually checked on eight selected physical pages. EPA review limited to requested visible facts on physical PDF page 2, not all 46 pages. Original PDF hashes and evidence coverage/page assignments checked.",
+    "No extraction/model/OCR output or vendor answer key consulted. Existing original-source renders were the primary evidence. Original case file was not modified.",
+    "Parseur document-level invoice identifier is genuinely conflicting: large page-1 heading LP-2026-3042 differs from labeled top-right LP-2026-3012, repeated on page 2. The current schema explicitly scopes the top-right field, so its truth LP-2026-3012 is correct for that narrow task. Do not claim this resolves which business identifier is valid or treat unrestricted invoice-number extraction as unambiguous.",
+    "Parseur raster micrometre glyph cannot visually distinguish U+00B5 MICRO SIGN from U+03BC GREEK SMALL LETTER MU. U+00B5 truth is verified only as a conventional visual transcription; use Unicode compatibility equivalence for scoring. Byte-exact codepoint correctness cannot be established from the raster source.",
+    "All eighteen Parseur rows remain distinct and ordered, including repeated article IDs. Seventeen rows are on page 1; row 180 is on page 2. Carry-forward 41,829.86 is not an item, and final printed EUR 45,078.62 is correct. Arithmetic checked only as a consistency aid, never as a replacement for printed values.",
+    "Filedone rupee symbols are visually present and correctly stored as U+20B9, with no question-mark substitution. All six rows, subtotal and final amount match the image.",
+    "GVSU has malformed grouping in its first unrequested line total. Requested final total is visibly $11,996.32 and was not reconstructed or repaired.",
+    "Pitney embedded invoice page numbering differs from physical PDF page numbering: both panels occupy one physical page, and all requested evidence correctly targets page 1. Leading-zero account and CAD-labeled dollar amounts match.",
+    "German duplicated invoice panels match each other and the selected fields. European decimal/grouping separators are deliberately strings. Dynamic source URL must remain pinned by hash.",
+    "EPA Commercial is a visibly marked category, so true is a direct mark interpretation under the explicit schema. No redacted identifier, amount, street address or personal data was recovered.",
+    "This confirms transcription under the chosen schemas and stated Unicode equivalence, not professional adjudication, transaction validity or calibrated extraction accuracy."
+  ],
+  "reviewed_manifest_sha256": "4ce6f74573bc15937444269cfc6940c293de58061be804f3ae01461173eead95",
+  "verified_scalar_count": 206,
+  "verified_item_rows": 25,
+  "unresolved_source_ambiguities": [
+    {
+      "id": "complex-parseur-stamped",
+      "path": "/invoice_number",
+      "evidence_page": 1,
+      "detail": "Document-level conflict remains LP-2026-3012 versus LP-2026-3042. Current field scope disambiguates only the requested location, not business validity."
+    },
+    {
+      "id": "complex-parseur-stamped",
+      "path": "/items/*/description",
+      "evidence_page": [
+        1,
+        2
+      ],
+      "detail": "Micro sign versus Greek mu codepoint is not visually distinguishable in raster; use compatibility equivalence."
+    }
+  ]
+}

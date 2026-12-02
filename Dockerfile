@@ -12,6 +12,7 @@ COPY src ./src
 RUN uv sync --frozen --no-dev
 COPY examples ./examples
 COPY evals ./evals
+COPY bench ./bench
 ENV PATH="/app/.venv/bin:$PATH"
 
 FROM base AS test

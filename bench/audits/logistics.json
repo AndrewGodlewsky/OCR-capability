@@ -1,0 +1,47 @@
+{
+  "reviewer": "benchmark_invoices (independent second annotator)",
+  "case_ids": [
+    "logistics-lta-bill",
+    "logistics-yjit-bill",
+    "logistics-ovrseas-bill",
+    "logistics-exportdoc-packing",
+    "logistics-packlistly-packing",
+    "logistics-packlistly-vgm",
+    "logistics-onsemi-packing",
+    "logistics-fedex-commercial",
+    "logistics-ovrseas-packing"
+  ],
+  "findings": [
+    {
+      "id": "logistics-lta-bill",
+      "path": "/truth/notify_party",
+      "old": "SAME AS CONSIGNEE",
+      "proposed": null,
+      "reason": "Unresolved exact transcription: the SAMPLE watermark obscures trailing letters in the notify-party value even in an independent 216-DPI render. Visible prefix supports the interpretation but not every character. Proposed null means no supported replacement: remove this field from schema, required, truth and evidence before a fully verified freeze, or retain the case as unresolved. Do not set the extracted business value to null.",
+      "evidence_page": 1
+    }
+  ],
+  "verified_cases": [
+    "logistics-yjit-bill",
+    "logistics-ovrseas-bill",
+    "logistics-exportdoc-packing",
+    "logistics-packlistly-packing",
+    "logistics-packlistly-vgm",
+    "logistics-onsemi-packing",
+    "logistics-fedex-commercial",
+    "logistics-ovrseas-packing"
+  ],
+  "limitations": [
+    "This audit is visual second annotation of source facts, not extraction evaluation. No pipeline or model output was run or inspected.",
+    "Eight cases have all requested facts independently resolved without corrections. LTA /notify_party cannot be fully resolved because the watermark hides trailing letters; its remaining seven facts are visually supported.",
+    "All 11 requested detail rows across four arrays were inspected, including all columns: ovrseas bill 3, ExportDoc packing 1, Packlistly packing 4, ovrseas packing 3. No omitted populated rows or swapped gross/net/package/unit roles found.",
+    "ON Semiconductor and FedEx facts were independently re-rendered from physical PDF page 7, confirming evidence page numbers; their other instructional pages are outside the annotated scalar scope.",
+    "Source SHA-256 hashes and page counts match the manifest. Dates and units are literal; no computed reconciliation or semantic date interpretation was used. Image-only sources cannot supply exact native text spans."
+  ],
+  "audit_correction": {
+    "retracted_finding_count": 16,
+    "reason": "The initial audit misdiagnosed display/decoding corruption as source JSON corruption. A diagnostic Python read_text() call omitted encoding on Windows and decoded UTF-8 as the locale encoding; PowerShell Get-Content also displayed mojibake. Explicit UTF-8 parsing proves the source annotations are correct. All 16 originally proposed replacements are identical to their source values.",
+    "verification": "Parsed source and audit with read_text(encoding=\"utf-8-sig\"); ascii() confirms U+2013 en dashes, U+00D7 multiplication signs, U+00B3 superscript threes. No source-case correction is needed or was made.",
+    "source_manifest_sha256_at_correction": "4639cf2b482413c0bc2df925a2d15c7ff6034d078443be052afac3d91fe3377b"
+  }
+}
