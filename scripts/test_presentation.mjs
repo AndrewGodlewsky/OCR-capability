@@ -1,0 +1,61 @@
+// Exercise the shipped controller without browser automation.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+import test from 'node:test';
+
+const html = await readFile(new URL('../docs/presentation/index.html', import.meta.url), 'utf8');
+const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+function setup(hash = '') {
+  function element() {
+    const classes = new Set();
+    return {style:{},hidden:true,attrs:{},handlers:{},tagName:'DIV',
+      classList:{toggle(k,v){if(v === undefined) v = !classes.has(k);v ? classes.add(k) : classes.delete(k);},contains:k=>classes.has(k)},
+      setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,v){this.handlers[k]=v;}};
+  }
+  const slides = Array.from({length:(html.match(/<section class="slide/g)||[]).length}, (_,i)=>{
+    const el=element();el.querySelector=()=>({content:{textContent:`Note ${i+1}`}});return el;
+  });
+  const elements=new Map();
+  const get=id=>{if(!elements.has(id)) elements.set(id,element());return elements.get(id);};
+  const listeners={};
+  const window={innerWidth:1280,innerHeight:720,location:{hash},history:{replaceState(a,b,c){window.location.hash=c;}},addEventListener(k,v){listeners[k]=v;}};
+  const document={querySelectorAll:()=>slides,getElementById:get,body:element(),addEventListener(k,v){listeners[k]=v;}};
+  vm.runInNewContext(script,{window,document,Date,URL,Blob,setTimeout});
+  return {slides,get,window,listeners,key(key,tagName='DIV'){let prevented=false;listeners.keydown({key,target:{tagName},preventDefault(){prevented=true;}});return prevented;}};
+}
+test('all 16 slides ship inline, with embedded fonts and no external runtime resources',()=>{
+  assert.equal((html.match(/<section class="slide/g)||[]).length,16);
+  assert.ok(html.includes('data:font/ttf;base64,'));
+  assert.ok(!/<(?:script|link|img)[^>]+(?:src|href)=["']https?:/i.test(html));
+  assert.ok(html.includes('SIL OPEN FONT LICENSE'));
+});
+test('navigation clamps at boundaries and makes inactive slides inert',()=>{
+  const p=setup();assert.equal(p.get('count').textContent,'1 / 16');
+  assert.equal(p.get('prev').disabled,true);
+  p.key('End');assert.equal(p.get('count').textContent,'16 / 16');
+  assert.equal(p.get('next').disabled,true);p.key('ArrowRight');
+  assert.equal(p.get('count').textContent,'16 / 16');
+  assert.ok(p.slides.slice(0,-1).every(s=>s.inert && s.attrs['aria-hidden']==='true'));
+  p.key('Home');p.get('next').onclick();assert.equal(p.get('noteText').textContent,'Note 2');
+});
+test('deep links and notes update without reflowing the 16:9 stage',()=>{
+  const p=setup('#9');assert.equal(p.get('count').textContent,'9 / 16');
+  assert.equal(p.get('deckStage').style.transform,'translate(0px,0px) scale(0.6666666666666666)');
+  p.window.innerWidth=390;p.window.innerHeight=844;p.listeners.resize();
+  assert.ok(p.get('deckStage').style.transform.includes('scale(0.203125)'));
+  p.key('n');assert.equal(p.get('notes').hidden,false);
+  p.key('Escape');assert.equal(p.get('notes').hidden,true);
+});
+test('editing and focused controls do not accidentally advance slides',()=>{
+  const p=setup();p.key('e');p.key('ArrowRight');
+  assert.equal(p.get('count').textContent,'1 / 16');
+  p.key('Escape');p.key(' ','BUTTON');assert.equal(p.get('count').textContent,'1 / 16');
+  assert.equal(p.key(' '),true);assert.equal(p.get('count').textContent,'2 / 16');
+});
+test('swipes work and denied local-file history does not break navigation',()=>{
+  const p=setup();p.window.history.replaceState=()=>{throw new Error('blocked');};
+  p.get('deckStage').handlers.touchstart({touches:[{clientX:200}]});
+  p.get('deckStage').handlers.touchend({changedTouches:[{clientX:80}]});
+  assert.equal(p.get('count').textContent,'2 / 16');
+});

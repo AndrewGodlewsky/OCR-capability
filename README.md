@@ -52,7 +52,7 @@ CLI exit codes: `0` accepted, `2` needs review, `1` failed. `--out` writes the f
 
 | Audience | Start here |
 |---|---|
-| Senior management | [Plain-language brief](docs/management-brief.md) |
+| Senior management | [HTML slides](docs/presentation/index.html), [architecture gallery](docs/diagrams/index.html), [plain-language brief](docs/management-brief.md) |
 | Project owner | [Intent](intent.md), [decisions](decisions.md), [remaining work](docs/roadmap.md) |
 | Developer / future agent | [AGENTS.md](AGENTS.md), [architecture](architecture.md), [API and schema](docs/api.md) |
 | Evaluator | [Results and limitations](docs/evaluation.md), [examples](examples/manifest.json) |

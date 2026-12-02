@@ -1,0 +1,23 @@
+/* === THEME AND FIXED ARTWORK === */
+:root{--stage-bg:#102b35;--slide-bg:#f6f7f3}
+*{box-sizing:border-box}
+body{font-family:Geist,sans-serif}
+.slide>svg{display:block;width:1920px;height:1080px}
+.slide{transition:opacity .22s ease}
+/* === CONTROLS OUTSIDE THE CANVAS === */
+.deck-controls{display:flex;align-items:center;gap:6px;max-width:96vw;padding:6px;background:#153d4b;color:#fff;border:1px solid #8cabaf;border-radius:6px;overflow:auto;opacity:.18;transition:opacity .2s}
+.deck-controls:hover,.deck-controls:focus-within{opacity:1}
+button{white-space:nowrap;background:transparent;color:inherit;border:1px solid transparent;border-radius:4px;padding:8px 10px;font:14px Geist,sans-serif;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#235e6d}
+button:focus-visible,a:focus-visible{outline:3px solid #e6a845;outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+#count{white-space:nowrap;font-size:13px;padding:0 8px}
+/* === PRESENTER NOTES AND EDITING === */
+#notes{position:fixed;right:20px;top:20px;width:min(560px,calc(100vw - 40px));max-height:75vh;overflow:auto;padding:24px;background:#fff;color:#153d4b;border:2px solid #235e6d;z-index:1001;font-size:18px;line-height:1.6}
+#notes h2{font-size:24px;margin-top:0}#notes a{color:#235e6d}
+body.editing .active text{cursor:text;outline:1px dashed #a4492e}
+.no-script{position:fixed;bottom:0;background:white;color:#153d4b;z-index:2000;padding:16px}
+/* === PRINT AND REDUCED MOTION === */
+@page{size:20in 11.25in;margin:0}
+@media print{#notes,.no-script{display:none!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media(prefers-reduced-motion:reduce){.slide,.deck-controls{transition:none!important}}

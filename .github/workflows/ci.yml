@@ -20,6 +20,12 @@ jobs:
       - run: uv run ruff format --check .
       - name: Test UI state transitions without browser automation
         run: node --test scripts/test_ui.mjs
+      - name: Check management presentation without browser automation
+        run: node --test scripts/test_presentation.mjs
+      - name: Verify presentation sources reproduce the committed artifacts
+        run: |
+          python docs/presentation/build.py
+          git diff --exit-code -- docs/diagrams docs/presentation
       - run: docker build --target test -t docjson-test .
       - name: Test CPU extraction without networking
         run: docker run --rm --network none --memory 4g --cpus 4 --pids-limit 128 docjson-test

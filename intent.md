@@ -29,3 +29,7 @@ The owner requested diverse public PDFs and delegated research to expose where t
 ## Best-effort contract extension
 
 The owner requested caller-defined JSON and per-element uncertainty so consumers can choose their own acceptance thresholds. Best-effort mode returns a schema/template-shaped data object with per-field raw model scores, alternatives and source evidence. It does not turn model scores into probabilities or approved payloads. Dynamic names/nested objects and bounded flat-object arrays are supported; arbitrary JSON Schema remains outside the spike. [Contract and examples](docs/best-effort.md).
+
+## Management presentation
+
+The owner requested polished architectural diagrams and HTML slides explaining the spike's pros and cons. The [presentation](docs/presentation/index.html) and [diagram gallery](docs/diagrams/index.html) explain implemented behavior, measured limitations and the separate proposed enterprise direction. Preserve benchmark denominators and distinguish observed replays from fresh holdouts when updating these artifacts.

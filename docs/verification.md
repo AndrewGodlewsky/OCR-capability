@@ -63,3 +63,14 @@ A final independent report audit recomputed the published cohort, field, row, mo
 - Original benchmark source/schema/truth/results remain frozen. Later source changes require the historical revision for original runs or a new experiment; the hash guard remains enforced.
 
 The optional model profile is left running locally on port 8000 with a read-only model mount. Probability calibration, unrestricted JSON Schema, reliable arbitrary tables, production authorization and manual visual UI checks remain unverified/out of scope.
+# Management presentation verification — December 2, 2026
+
+Added six architecture views, a 16-slide offline HTML deck, speaker notes and a source ledger. No extraction code, model dependency, frozen corpus or benchmark result changed.
+
+- Ten Node checks passed: five presentation-controller checks and the five existing UI-state checks. Presentation coverage includes navigation boundaries, deep links, notes, edit-mode guards, swipe navigation, denied local-file history, and uniform 16:9 scaling at desktop and phone sizes. These use script/DOM stubs, not browser automation.
+- Ruff lint and formatting passed. Local artifact links, unique HTML/SVG IDs, UTF-8 content and embedded font bytes were checked. The generator is deterministic; CI checks regeneration against committed artifacts.
+- All 16 slide SVGs were rendered offline with resvg 2.6.2 and visually inspected. Bundled-font text measurements, including weight 600, reported no clipping after label revisions. The diagram skill geometry checker reported zero findings for six individual diagrams and their gallery.
+- The diagram skill safety checker does not fully pass these artifacts: it rejects embedded font data URLs, and its conservative character-width heuristic overestimates several labels. Font-stripped scratch copies exposed no other findings; actual font measurements and rendered artwork were used to assess those labels. These exceptions are recorded rather than presented as a clean upstream safety-check result.
+- Browser UI appearance, fullscreen/download behavior in a real browser, and printed pagination remain manually unverified. The owner's no-browser-automation preference was honored. Font notices travel inside each self-contained HTML file.
+
+See the [presenter guide](presentation/README.md) for the source map and maintenance commands. Existing extraction verification below remains tied to its original implementation and runs.

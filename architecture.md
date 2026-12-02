@@ -1,21 +1,25 @@
 # Current spike architecture
 
-A PDF and JSON Schema enter one local service. It reads the PDF, finds explicit facts, checks the requested structure, and returns JSON with source evidence. No external AI service participates.
+A PDF and JSON Schema enter one local service. Best-effort mode also accepts a single PNG/JPEG and an example JSON template. The service reads words and positions, proposes facts, checks the requested structure, and returns JSON with source evidence. No external AI service participates. See the [six-view architecture gallery](docs/diagrams/index.html) and [management presentation](docs/presentation/index.html).
 
 ```mermaid
 flowchart TD
-    A[Browser or CLI: PDF + schema] --> B[Input and schema checks]
+    A[Browser, API or CLI: document + requested shape] --> B[Input and schema checks]
     B --> C[Isolated CPU worker]
     C --> D{Raster content or unusable text?}
     D -->|No| E[Native PDF text and positions]
-    D -->|Yes| F[Render page + local OCR]
+    D -->|Yes| F[Render PDF page or read image + local OCR]
     E --> G[Canonical pages, words and lines]
     F --> G
     G --> H[Match labels and table columns]
     H --> I[Normalize types and attach evidence]
     I --> J[Validate schema and review rules]
     J --> K[Accepted JSON or review candidate]
-    K --> L[Optional local GLiNER2 suggestions]
+    G -. Optional local scalar proposals .-> L[GLiNER2]
+    I --> M[Best-effort selection and projection]
+    L --> M
+    M --> N[Unapproved data + field metadata]
+    L -. Strict suggestions remain unapproved .-> K
 ```
 
 ## Runtime

@@ -1,5 +1,7 @@
 # Can we turn business PDFs into trustworthy data locally?
 
+Presentation material: [16-slide HTML briefing](presentation/index.html), [six architecture diagrams](diagrams/index.html), and [presenter guide with evidence sources](presentation/README.md). Open the HTML files locally; GitHub displays their source.
+
 **Local processing works. Reliable extraction across varied business documents needs more work.** The spike provides a working Docker service, upload page and structured JSON output on CPU hardware. The broader benchmark shows that the current extraction method is too limited for unattended invoice or shipping automation.
 
 ## What we tested

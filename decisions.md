@@ -83,3 +83,9 @@ Use the highest eligible local model score; fallback label/table candidates have
 The strict extractor discarded conflicting labels before the new mode could expose them. Add opt-in collection of all grounded label candidates while leaving strict abstention unchanged. Best-effort model calls retain the maximum score per span across overlapping windows; legacy suggestion mode keeps first-window behavior for historical comparison. Disclose the provider's 0.5 proposal floor. Tie scores use page/start/end order.
 
 Image-to-PDF conversion inflated valid JPEGs beyond the upload cap and created child-owned temporary files that could survive a hard kill. Use direct, bounded image OCR and shared canonicalization instead. Guard asynchronous example/schema loading with input versions and block extraction while inputs are loading, preventing stale data downloads. Regression tests reproduce each material review finding. Hard timeout still returns an error, with no partial-result promise.
+
+## D020 - Make the management story portable and evidence-based
+
+Deliver six complementary architectural views and a 16-slide offline HTML briefing, with embedded licensed fonts, speaker notes and a source ledger. Use the existing navy/teal identity and clearly mark proposed enterprise components. Keep strict approval separate from best-effort field selection; preserve the public baseline and known-example replay as distinct measurements. Do not imply calibrated probabilities, operational readiness, measured labor savings or ROI.
+
+Use editable SVG artwork and a small standard-library generator so future agents can update the diagrams and slides together. Render artwork with an offline SVG renderer and exercise navigation with Node; honor the owner's prohibition on browser automation. Browser appearance and printing still need a manual check. The presentation changes no extraction behavior and does not trigger a new frozen benchmark.
