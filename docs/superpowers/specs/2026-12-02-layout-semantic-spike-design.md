@@ -22,7 +22,7 @@ Research priority: Docling 2.156.0 standard pipeline; NuExtract-2.0-2B official 
 
 ## Components and contracts
 
-Keep research code under `spikes/layout-semantic/` with its own dependency locks/images. The existing service's environment and optional GLiNER installation must not be mutated to satisfy a challenger. Separate parser/model images or environments during comparison; execute them sequentially. After selecting a winner, assemble one deployment image with the API and required local worker/engine binaries, retaining separate Python environments if dependency constraints require them. No distributed service platform is needed.
+Keep research code under `spikes/layout-semantic/` with its own dependency locks/images. The existing service's environment and optional GLiNER installation must not be mutated to satisfy a challenger. Separate parser/model images or environments during comparison; execute them sequentially. After selecting a winner, assemble this spike's own deployment image with its API and required local worker/engine binaries, retaining separate Python environments if dependency constraints require them. Use a distinct Compose project, image tags and loopback port; keep the baseline service/lock unchanged for comparisons. Contract reuse must be explicitly versioned or vendored with tests, never an implicit import from the baseline environment. No distributed service platform is needed.
 
 | Record | Required content |
 |---|---|

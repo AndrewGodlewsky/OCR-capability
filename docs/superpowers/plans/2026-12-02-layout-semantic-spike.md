@@ -4,7 +4,7 @@
 
 **Goal:** Determine whether a locally contained CPU pipeline can produce useful, source-grounded caller-shaped JSON across invoices, packing lists and shipping documents, and deliver one experimentally validated path if it can.
 
-**Architecture:** Compare structured parser + semantic mapper against direct-image extraction and narrow deterministic controls. Run challengers in isolated locked environments/images, retain raw results and failure denominators, then integrate only a measured winner behind an opt-in experimental route in the existing protected service.
+**Architecture:** Compare structured parser + semantic mapper against direct-image extraction and narrow deterministic controls. Run challengers in isolated locked environments/images, retain raw results and failure denominators, then deliver only a measured winner through this spike's own protected experimental service, preserving the baseline for comparison.
 
 **Tech stack:** Existing Python 3.12 coordinator/schema/benchmark code, isolated Docling and PaddleOCR/PaddleX adapters, pinned CPU llama.cpp and official NuExtract/Qwen artifacts, Docker, pytest and existing Node UI tests. Model/backend versions start from the research ledger and become actual build locks only after compatibility verification.
 
@@ -37,7 +37,7 @@ The following paths and commands are planned; they do not exist merely because t
 | `bench/spike2.py`, `bench/spike2_metrics.py`, `bench/spikes/layout-semantic-v1.json` | Immutable experiment runner, original business metrics plus new diagnostic measures |
 | `scripts/provision_spike2.py`, `docs/models/spike2/` | Explicit setup-only downloads, independent selected-artifact and notice manifests |
 | `spikes/layout-semantic/tests/`, `spikes/layout-semantic/tests/test_spike2_benchmark.py` | Candidate contract/adapter tests and lightweight benchmark integration tests |
-| Later: `spikes/baseline/src/docjson/{api,worker}.py`, `spikes/baseline/src/docjson/static/index.html`, `compose.spike2.yaml`, `scripts/audit_privacy.py` | Opt-in promotion of the winning path, only after benchmark and containment gates |
+| Later: `spikes/layout-semantic/spike2/{api,worker}.py`, `spikes/layout-semantic/static/`, `spikes/layout-semantic/compose.yaml`, spike-owned audit harness | Independent experimental service for the winning path, only after benchmark and containment gates |
 
 Use JSON-serializable dictionaries for cross-process records; contract validation in `contracts.py` checks the required fields/types in the spec. Exact entry points:
 
@@ -49,7 +49,7 @@ Use JSON-serializable dictionaries for cross-process records; contract validatio
 - `projection.project(request: dict, document: dict, generated: dict) -> dict` returning `ExperimentResult` with null payload.
 - `bench.spike2.run(manifest_path: Path, out: Path) -> dict`: refuse an existing report destination; run every declared case/arm or record its explicit failure.
 
-The coordinator uses existing `request_schema`/`compile_schema` admission before constructing `PreparedRequest`. Engine conversion never receives unchecked schema references. Field/path descriptors retain original descriptions and the original schema for final validation. Do not generate an unrelated schema dialect silently.
+The coordinator preserves the existing `request_schema`/`compile_schema` admission contract before constructing `PreparedRequest`. Reuse through an explicitly versioned shared package or documented vendored snapshot with contract tests; do not import the baseline's private source through its virtual environment or mutate its dependencies. Engine conversion never receives unchecked schema references. Field/path descriptors retain original descriptions and the original schema for final validation. Do not generate an unrelated schema dialect silently.
 
 ## Review focus
 
@@ -133,12 +133,12 @@ The coordinator uses existing `request_schema`/`compile_schema` admission before
 
 ### Task 8: Integrate only a justified winner and repeat security verification
 
-**Files:** optional `compose.spike2.yaml`/winning image target; API/worker/static UI integration; regression tests; privacy harness; architecture/decisions/intent/management/verification docs and presentation sources.
+**Files:** `spikes/layout-semantic/compose.yaml` and its winning image target; spike-owned API/worker/static UI; regression tests and privacy harness; architecture/decisions/intent/management/verification docs and presentation sources.
 
-- [ ] Write failing tests for the disabled-by-default experimental route, server-owned provider selection, authentication before parsing, malformed provider output, timeout cleanup and stale UI results. Define `POST /v1/extract-experimental` with the same schema/template admission and null-payload best-effort envelope; do not alter existing endpoints.
-- [ ] Assemble the winner in one self-hosted image. Use separate local environments if required; no host Docker socket or remote model service. Provide a clearly labeled experimental UI mode with evidence/unknown confidence/coverage visible.
+- [ ] Write failing tests for the disabled-by-default experimental route, server-owned provider selection, authentication before parsing, malformed provider output, timeout cleanup and stale UI results. Define `POST /v1/extract-experimental` in this spike's own service with the same schema/template admission and null-payload best-effort envelope; do not alter baseline endpoints.
+- [ ] Assemble the winner in its own self-hosted image and Compose project, with distinct image tags and a loopback port separate from baseline. Use separate local environments if required; no host Docker socket or remote model service. Provide a clearly labeled experimental UI with evidence/unknown confidence/coverage visible. Keep root Compose launching baseline.
 - [ ] If a helper server is unavoidable, specify its exact in-container address/port and review the minimal policy delta before use. Test external TCP, DNS (including Docker DNS), UDP and IPv6 with a working test route; fail closed for absent rules/assets. Preserve host/browser caveats.
-- [ ] Extend `scripts/audit_privacy.py` to trace the new route, child/native engines, cold startup, missing/corrupt assets, prompt-injection fixtures, malformed outputs and helper transport. Require zero observed forbidden initiation calls/drops in normal workloads and deliberate probes blocked; source/image provenance must match.
+- [ ] Implement a spike-owned audit harness, reusing reviewed baseline methods without changing its evidence semantics, to trace the new route, child/native engines, cold startup, missing/corrupt assets, prompt-injection fixtures, malformed outputs and helper transport. Require zero observed forbidden initiation calls/drops in normal workloads and deliberate probes blocked; source/image provenance must match.
 - [ ] Run applicable root/model tests, experiment tests, offline image tests, Node handlers, lint/format and actual HTTP smoke tests. Update management documentation/diagrams with measured scope; do not imply arbitrary-schema support or production certification. Commit/push main and inspect CI on the exact final HEAD.
 
 ## Completion and stop conditions
