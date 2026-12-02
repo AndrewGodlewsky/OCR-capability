@@ -72,3 +72,14 @@ def test_unknown_coordinate_origin_rejected():
     data["texts"][0]["prov"][0]["bbox"]["coord_origin"] = "guess"
     with pytest.raises(ValueError, match="origin"):
         adapt(data, "success", "a" * 64)
+
+
+def test_missing_converted_pages_stay_in_ledger():
+    from spike2.parsers.docling import retain_page_ledger
+
+    record = adapt(exported(), "partial_success", "a" * 64)
+    geometry = [{"page": i, "width": 100, "height": 200} for i in [1, 2]]
+    retain_page_ledger(record, geometry)
+    assert [p["id"] for p in record["pages"]] == [1, 2]
+    assert record["pages"][1]["coverage"] == "failed"
+    assert "missing_source_page" in record["issues"]

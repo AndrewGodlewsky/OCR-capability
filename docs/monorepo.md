@@ -5,7 +5,7 @@ Each spike tests an extraction approach independently. Sharing a repository give
 ```text
 spikes/
   baseline/           implemented: Python project/lock, src, tests, deploy, Dockerfile
-  layout-semantic/    first scalar-only batch increment; full experiment pending
+  layout-semantic/    full-schema batch path; broader experiment/registration pending
 examples/            shared fictional PDFs, schemas and truth
 bench/               frozen public labels and historical baseline evaluation adapters
 evals/               baseline synthetic generator/scorer

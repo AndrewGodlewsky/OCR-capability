@@ -54,7 +54,7 @@ ENV LD_LIBRARY_PATH=/engine
 COPY spikes/layout-semantic/spike2 ./spike2
 COPY spikes/layout-semantic/trusted-assets.json ./trusted-assets.json
 USER 10001:10001
-ENTRYPOINT ["python", "-m", "spike2.semantic_smoke"]
+ENTRYPOINT ["python", "-m", "spike2.full_worker"]
 
 FROM docling AS docling-audit
 USER root

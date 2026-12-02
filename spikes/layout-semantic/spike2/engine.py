@@ -82,9 +82,13 @@ def local_engine(provider):
             process.wait(timeout=5)
 
 
-def generate(prompt):
+def token_count(prompt):
     tokens = request("/tokenize", {"content": prompt, "add_special": True})["tokens"]
-    budget = check_budget(len(tokens))
+    return len(tokens)
+
+
+def generate(prompt):
+    budget = check_budget(token_count(prompt))
     response = request(
         "/completion",
         {

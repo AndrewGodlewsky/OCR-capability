@@ -5,7 +5,7 @@ Read [intent](intent.md), [decisions](decisions.md), [architecture](architecture
 ## Choose the project
 
 - `spikes/baseline/`: implemented local PDF/image extraction and protected demo. Read its [AGENTS.md](spikes/baseline/AGENTS.md) before touching it **or its root adapters**.
-- `spikes/layout-semantic/`: first scalar-only batch increment. Read its local handoff and measured progress before extending it. Full comparison/promotion gates remain pending; registry status stays planned.
+- `spikes/layout-semantic/`: full-schema batch mapper and versioned comparison. Read its local handoff and comparison report before extending it. Broader challenger/holdout/service gates remain pending; uniform command registration stays planned.
 - `python scripts/spikes.py list` shows status; `check` validates manifests; `run <id> <command>` invokes declared operations from repository root. CI discovers implemented spikes automatically.
 - Each spike owns an independent Python project, lock, source, tests and Dockerfile. No shared uv dependency workspace. Scope lint/format to the owning spike and explicitly shared tooling; never impose one spike's rules on siblings.
 

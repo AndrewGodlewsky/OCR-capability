@@ -34,9 +34,9 @@ These are raw model scores, not measured probabilities. In a replay of the known
 
 ## Recommended next investment
 
-The repository now keeps each experiment in its own project, with separate dependencies, builds and tests. This lets us compare alternative approaches while retaining the working baseline and its evidence. The next layout/semantic experiment has a reserved location and plan; it has not been built yet. [Experiment catalogue](../spikes/README.md).
+The repository keeps each experiment in its own project, with separate dependencies, builds and tests. The second approach now runs locally as a batch tool, including typed fields, nested objects and ordered item rows. Its [comparison report](spike2-comparison.md) tracks the same public originals and variants against the preserved baseline. [Experiment catalogue](../spikes/README.md).
 
-Continue with a bounded second experiment that preserves document layout and complete table rows, then uses a local model to assign their meaning. The [research-backed recommendation](next-spike.md) starts with Docling plus NuExtract, compares a second table reader and a direct-image model, and keeps the existing local security boundary. None of these replacements has been tested in this repository yet.
+The implemented second path uses Docling to preserve document layout and detected table cells, then NuExtract to assign their meaning. Missing tables and uncertain completeness still require review. The [research-backed recommendation](next-spike.md) also proposes a second table reader and a direct-image model; those full challenger comparisons remain open.
 
 First establish which approach improves complete business outputs on the known failures. Then test the chosen configuration on new public layouts reserved in advance, recording errors, CPU cost and every timeout. The plan has explicit proceed, narrow-scope and stop decisions; a newer model or well-formed JSON alone is not success. A practical source-page review/correction workflow remains part of a later supervised pilot.
 
@@ -56,8 +56,8 @@ Start the service with `docker compose up --build -d`, then open `http://localho
 
 Supporting material: [full benchmark and per-document results](public-benchmark.md), [architecture](../architecture.md), [recorded decisions](../decisions.md), [remaining work](roadmap.md), and [verification](verification.md).
 
-## Next approach: first working build
+## Second approach: full-schema batch build
 
-The second spike now has a local batch path that reads a PDF with a layout-aware parser and asks a small extraction model for caller-named fields. Initial fictional invoice checks recovered requested identifiers, supplier names and currency while leaving an absent purchase order blank. A separate image-model control read two different invoice numbers but added unwanted Markdown around its JSON.
+The second spike reads PDFs with a layout-aware parser and asks a small local extraction model for caller-named fields. It now handles nested information, numbers and physical item rows. The complete fictional invoice test recovered all 20 requested values and three rows after source checks. The public comparison, rather than that easy example, determines where this approach is useful.
 
-This is early engineering evidence, not a new accuracy benchmark. The initial version handles one page and string fields; complete line items, complex packets, varied supplier evaluation and confidence calibration remain unfinished. One mixed-page test recovered all row text but detected no table, showing why table completeness needs its own gate. The [build report](spike2-first-build.md) records exact measurements, failed attempts and privacy checks. Baseline remains available for comparison.
+The [first-build report](spike2-first-build.md) preserves earlier scalar-only tests and failures. The [full comparison](spike2-comparison.md) records the new scope and measured outcomes. Reliable table completeness, packet selection, unseen supplier evaluation and calibrated confidence remain unfinished. Baseline stays available as a separate working service.

@@ -18,7 +18,7 @@ def forbidden_calls(trace):
 
 
 def main():
-    modules = {"docling": "spike2.worker", "nuextract": "spike2.semantic_smoke"}
+    modules = {"docling": "spike2.worker", "nuextract": "spike2.full_worker"}
     module = modules[sys.argv[1]]
     trace = Path("/tmp/native.trace")
     with Path("/tmp/workload.json").open("wb") as output:

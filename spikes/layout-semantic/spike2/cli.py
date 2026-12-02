@@ -1,4 +1,4 @@
-"""Run the first scalar-only PDF-to-JSON experiment in two offline containers."""
+"""Run full-schema candidate extraction in two offline CPU containers."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .assets import verify
 from .container_runtime import docker_environment, run_container
-from .semantic import admit
+from .mapping import prepare
 
 
 def prepare_output(out: Path) -> Path:
@@ -39,7 +39,7 @@ def main():
     verify(manifest, args.models, "nuextract")
     if args.schema.stat().st_size > 128 * 1024:
         raise ValueError("schema exceeds 128 KiB")
-    admit(json.loads(args.schema.read_text(encoding="utf-8")))
+    prepare(json.loads(args.schema.read_text(encoding="utf-8")))
     out = prepare_output(args.out)
     parse_run = run_container(
         image_id("docjson-layout-docling:dev"),

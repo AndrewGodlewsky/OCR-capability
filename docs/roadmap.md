@@ -2,7 +2,7 @@
 
 The spike is a way to make the next investment decision with evidence. Work in this order; do not replace measured quality with a larger model by default.
 
-The [monorepo structure](monorepo.md) now isolates implemented and planned spikes with independent locks/builds/tests and automatic CI discovery. The [baseline](../spikes/baseline/README.md) remains runnable; [layout-semantic](../spikes/layout-semantic/README.md) has a [first scalar-only batch increment](spike2-first-build.md), not a completed experiment.
+The [monorepo structure](monorepo.md) isolates spikes with independent locks/builds/tests and automatic discovery for registered CI commands. The [baseline](../spikes/baseline/README.md) remains runnable; [layout-semantic](../spikes/layout-semantic/README.md) now has a full-schema batch path and a [versioned comparison](spike2-comparison.md). The broader challenger, unseen-layout evaluation and service roadmap remains open.
 
 The immediate technical work is now specified in the [next-spike recommendation](next-spike.md), [design](superpowers/specs/2026-12-02-layout-semantic-spike-design.md) and [implementation plan](superpowers/plans/2026-12-02-layout-semantic-spike.md). Compare Docling/NuExtract, reduced Paddle with the same mapper, and direct-image Qwen under explicit CPU and privacy gates. Begin with public/fictional data; the authorized customer pilot below remains a separate gate. Docling/NuExtract now have a limited runnable path; Qwen has a two-image input-use control. Paddle, complete rows, packets, the public comparison and calibration/holdout remain pending.
 

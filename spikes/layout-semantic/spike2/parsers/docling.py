@@ -117,6 +117,24 @@ def adapt(data: dict, status: str, source_hash: str) -> dict:
     }
 
 
+def retain_page_ledger(record, geometry):
+    record["original_pdf_geometry"] = geometry
+    present = {p["id"] for p in record["pages"]}
+    for page in geometry:
+        if page["page"] not in present:
+            record["pages"].append(
+                {
+                    "id": page["page"],
+                    "text": "",
+                    "coverage": "failed",
+                    "width": page["width"],
+                    "height": page["height"],
+                }
+            )
+            record["issues"].append("missing_source_page")
+    record["pages"].sort(key=lambda p: p["id"])
+
+
 def read_document(path: Path, config: dict) -> dict:
     # Caller verifies the independent asset manifest before this function imports any engine.
     admit_pdf(path)
@@ -136,11 +154,23 @@ def read_document(path: Path, config: dict) -> dict:
             raise ValueError("PDF requires 1–50 pages")
         if any(p.width * p.height * 9 > 20_000_000 for p in pdf.pages):
             raise ValueError("page exceeds 20 megapixels at 216 DPI")
+        original_geometry = [
+            {
+                "page": p.page_number,
+                "rotation": p.rotation,
+                "width": p.width,
+                "height": p.height,
+                "cropbox": p.cropbox,
+                "mediabox": p.mediabox,
+            }
+            for p in pdf.pages
+        ]
     options = PdfPipelineOptions(
         artifacts_path=Path(config["asset_root"]),
         enable_remote_services=False,
         allow_external_plugins=False,
         do_ocr=True,
+        generate_parsed_pages=True,
         do_table_structure=True,
         do_picture_description=False,
         do_picture_classification=False,
@@ -163,4 +193,27 @@ def read_document(path: Path, config: dict) -> dict:
     )
     record = adapt(result.document.export_to_dict(), result.status.value, digest(path))
     record["conversion_status"] = result.status.value
+    retain_page_ledger(record, original_geometry)
+    record["retained_source_cells"] = []
+    for page in result.pages:
+        parsed = page.parsed_page
+        if parsed is None:
+            record["issues"].append("parsed_page_unavailable")
+            continue
+        for ordinal, cell in enumerate(parsed.textline_cells):
+            record["retained_source_cells"].append(
+                {
+                    "id": f"p{page.page_no}/lines/{ordinal}",
+                    "page": page.page_no,
+                    "upstream_index": cell.index,
+                    "text": cell.text,
+                    "orig": cell.orig,
+                    "origin": "ocr" if cell.from_ocr else "native",
+                    "raw_confidence": cell.confidence,
+                    "bbox": cell.rect.to_bounding_box()
+                    .to_top_left_origin(page.size.height)
+                    .model_dump(mode="json"),
+                }
+            )
+    # Exported text/table items do not carry reliable links to these cells. Keep that gap explicit.
     return record

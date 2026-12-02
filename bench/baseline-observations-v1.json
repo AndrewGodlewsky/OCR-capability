@@ -1,0 +1,787 @@
+{
+  "version": 1,
+  "note": "Reduced original historical observations, not rerun inference. Exact candidates preserved; full page text/evidence omitted. raw_sha256 identifies the original local result file.",
+  "cases": {
+    "complex-filedone-scan": {
+      "raw_sha256": "960a4bca4cd532a1c00f77595be6897bb802bd7c231d0804da28868a1640b534",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": []
+        }
+      }
+    },
+    "complex-parseur-stamped": {
+      "raw_sha256": "a194051d397c4f8af88b4e74a8c7ac1fb8f6dc7d8c5f425a2aca0fa99732ffd8",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": [
+            {
+              "position": "010",
+              "article_number": "SC-403015",
+              "description": "Shippingcarton400x300x150mm,printed 10,400",
+              "unit": "pcs",
+              "unit_price": 0.4929,
+              "amount": 5126.16
+            },
+            {
+              "description": "DN82608146of2026-09-11"
+            },
+            {
+              "position": "020",
+              "article_number": "SC-403015",
+              "description": "Shippingcarton400x300x150mm,printed",
+              "quantity": 8200,
+              "unit": "pcs",
+              "unit_price": 0.4886,
+              "amount": 4006.52
+            },
+            {
+              "description": "DN 82608146of2026-09-11"
+            },
+            {
+              "position": "030",
+              "article_number": "VP-2030-90",
+              "description": "Vacuumpouch200x300mm,90μm",
+              "quantity": 6400,
+              "unit": "pcs",
+              "unit_price": 0.0589,
+              "amount": 376.96
+            },
+            {
+              "description": "DN 82608146of2026-09-11"
+            },
+            {
+              "position": "040",
+              "article_number": "TL-400-60P",
+              "description": "Topfilm400mm,60μm,printed",
+              "quantity": 18,
+              "unit": "roll",
+              "unit_price": 282.2,
+              "amount": 5079.6
+            },
+            {
+              "description": "DN 82608146of2026-09-11"
+            },
+            {
+              "position": "050",
+              "article_number": "SC-403015",
+              "description": "Shippingcarton400x300x150mm,printed",
+              "quantity": 7900,
+              "unit": "pcs",
+              "unit_price": 0.5004,
+              "amount": 3953.16
+            },
+            {
+              "description": "DN 82608146of2026-09-11"
+            },
+            {
+              "position": "060",
+              "article_number": "SC-403015",
+              "description": "Shippingcarton400x300x150mm,printed",
+              "quantity": 1420,
+              "unit": "pcs",
+              "unit_price": 0.4873,
+              "amount": 691.97
+            },
+            {
+              "description": "DN 82608146of2026-09-11"
+            },
+            {
+              "position": "070",
+              "article_number": "LB-10070T",
+              "description": "Thermallabel100x70mm,1,000/roll",
+              "quantity": 30,
+              "unit": "roll",
+              "unit_price": 7.14,
+              "amount": 214.2
+            },
+            {
+              "description": "DN 82608146 of2026-09-11"
+            },
+            {
+              "position": "080",
+              "article_number": "TL-400-60P",
+              "description": "Topfilm400mm，60μm,printed",
+              "quantity": 11,
+              "unit": "roll",
+              "unit_price": 257.53,
+              "amount": 2832.83
+            },
+            {
+              "description": "DN82608146of2026-09-11"
+            },
+            {
+              "position": "060",
+              "article_number": "SC-403015",
+              "description": "Shippingcarton400x300x150mm,printed",
+              "quantity": 4200,
+              "unit": "pcs",
+              "unit_price": 0.484,
+              "amount": 2032.8
+            },
+            {
+              "description": "DN 82608146 of2026-09-11"
+            },
+            {
+              "position": "100",
+              "article_number": "SF-500-23",
+              "description": "Stretchfilm500mm,23μm,cast",
+              "quantity": 32,
+              "unit": "roll",
+              "unit_price": 12.05,
+              "amount": 385.6
+            },
+            {
+              "description": "DN 82608146of2026-09-11"
+            }
+          ]
+        }
+      }
+    },
+    "complex-gvsu-import": {
+      "raw_sha256": "8ea0a0d39aae8a8c98c73181a24494b0d11b3f2b5183d5012d4c3f83ac4a420a",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {}
+      }
+    },
+    "complex-pitney-bilingual": {
+      "raw_sha256": "20612e141ef46b410131ed0e65e13ad07697c0547d7865685043512dec234ece",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {}
+      }
+    },
+    "complex-german-duplicate": {
+      "raw_sha256": "2d3027ddc1e95e7abc0b83950638ae5bd9b829dbf04bab6e1ea7acf5c34af1c9",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {}
+      }
+    },
+    "complex-kchain-trade": {
+      "raw_sha256": "a931db9f801b6521373a109d83e6d241e9a36dfcccc03c123fc522f16ac18928",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "invoice_number": "RT/INV/2026/1047",
+          "invoice_date": "April 8, 2026",
+          "credit_reference": "DHB/LC/2026/04521",
+          "currency": "USD",
+          "items": [
+            {
+              "item": 1,
+              "description": "GOTS-certified organic cotton fabric, 150cm width,",
+              "quantity": 500,
+              "unit": "rolls",
+              "unit_price": 625.0,
+              "total": 312500.0
+            },
+            {
+              "description": "200 GSM, white, 50m rolls"
+            }
+          ]
+        }
+      }
+    },
+    "complex-epa-redacted": {
+      "raw_sha256": "0d0a2a598e3a18d541303d42f50f6ac94b183981bebe09040977bc0fee29ea05",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {}
+      }
+    },
+    "invoice-sliced": {
+      "raw_sha256": "dc7869053c948a51b97a2e34e59bb02eaf517311f5ce7eebad449f2146ccc24d",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": [
+            {
+              "quantity": 1.0,
+              "service": "WebDesign",
+              "rate": "$85.00",
+              "adjust": "0.00%",
+              "subtotal": "$85.00"
+            },
+            {
+              "service": "Thisisasampledescription..."
+            }
+          ]
+        }
+      }
+    },
+    "invoice-belgium": {
+      "raw_sha256": "bea3f01dfb895d246534dd6f18e677110a1118196f18c1fd78265a26dadcf3af",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "amount_due": "3 116 EUR",
+          "vat_total": "516 EUR",
+          "seller_vat_identifier": "BE0123456749"
+        }
+      }
+    },
+    "invoice-tcpdf": {
+      "raw_sha256": "68c16498d587b4e9d0fa267bf4e8a6dc856d0fc9ee77596a5a5eeebc40543871",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": [
+            {
+              "position": "01",
+              "description": "TGA Obermonteur/Monteur",
+              "quantity": 3.0,
+              "unit": "HUR",
+              "unit_price": 43.2,
+              "amount": 129.6
+            },
+            {
+              "description": "Beamermontage"
+            },
+            {
+              "position": "02",
+              "description": "Beamer-Deckenhalterung",
+              "quantity": 1.0,
+              "unit": "H87",
+              "unit_price": 122.5,
+              "amount": 122.5
+            },
+            {
+              "description": "Außerhalb Angebot"
+            },
+            {
+              "unit": "Total"
+            },
+            {
+              "unit": "19%"
+            }
+          ]
+        }
+      }
+    },
+    "invoice-sectiontotal": {
+      "raw_sha256": "2ece44965711c7466e4b5f1c83aaf9d1b4c9360e4e48f45cd0ed4a997879a604",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "invoice_date": "12 Nov 2026",
+          "due_date": "26 Nov 2026",
+          "items": [
+            {
+              "description": "Hardware and installation"
+            },
+            {
+              "description": "Dell monitor 27\"",
+              "quantity": 1.0,
+              "unit_price": 299.0,
+              "vat": "20%",
+              "amount": 299.0
+            },
+            {
+              "description": "Laptop setup and configuration",
+              "quantity": 1.0,
+              "unit_price": 150.0,
+              "vat": "20%",
+              "amount": 150.0
+            },
+            {
+              "description": "Network cabling",
+              "quantity": 3.0,
+              "unit_price": 45.0,
+              "vat": "20%",
+              "amount": 135.0
+            }
+          ]
+        }
+      }
+    },
+    "invoice-nyu": {
+      "raw_sha256": "b656f28a41c5e332601d7fd69f7aecd4aed235886aa79d04ebaa887c669e47fa",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "purpose": "Laundry Service",
+          "items": [
+            {
+              "description": "(42 x $11) $"
+            },
+            {
+              "description": "(71 pieces x $.50)"
+            },
+            {
+              "description": "(10 pices x $ 7)"
+            }
+          ]
+        }
+      }
+    },
+    "invoice-examplepdf": {
+      "raw_sha256": "0dce8efe124564d662c65afefe950f4f4f9b832132a7c5698c7e298156aba4ff",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "subtotal": 146.65,
+          "tax": 12.1,
+          "total_due": "USD 158.75",
+          "items": [
+            {
+              "description": "Widget Alpha (industrial grade)",
+              "quantity": 12.0,
+              "unit_price": 4.2,
+              "amount": 50.4
+            },
+            {
+              "description": "Bracket Gamma (galvanized)",
+              "quantity": 40.0,
+              "unit_price": 0.85,
+              "amount": 34.0
+            },
+            {
+              "description": "Flange Delta (precision)",
+              "quantity": 7.0,
+              "unit_price": 6.75,
+              "amount": 47.25
+            },
+            {
+              "description": "Shipping and handling",
+              "quantity": 1.0,
+              "unit_price": 15.0,
+              "amount": 15.0
+            }
+          ]
+        }
+      }
+    },
+    "invoice-freshbooks": {
+      "raw_sha256": "774e185f4a77403af087129218e322e560411dab71d15a5b9a538ca33c985d4b",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": [
+            {
+              "description": "Project Management (Hourly)",
+              "rate": "$50",
+              "quantity": 3.0,
+              "line_total": "$150"
+            },
+            {
+              "line_total": "Invoice number"
+            },
+            {
+              "description": "CreativeDesign",
+              "rate": "$50",
+              "quantity": 2.0,
+              "line_total": "$100 A clearinvoice number"
+            },
+            {
+              "line_total": "makes it easy for you"
+            },
+            {
+              "description": "BrandPackage",
+              "rate": "$250",
+              "line_total": "$250 (and your customers)to"
+            },
+            {
+              "line_total": "reference aninvoice,"
+            },
+            {
+              "line_total": "making tracking and"
+            },
+            {
+              "line_total": "$500.00 follow-ups easier."
+            },
+            {
+              "line_total": "$35.00"
+            }
+          ]
+        }
+      }
+    },
+    "invoice-simplyedit": {
+      "raw_sha256": "a4e235983e388746a8c9fe1222eb41705a45aac89870cc12ccd68121c0d77b72",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "bill_to": "GreenleafStationers,Pune",
+          "amount_in_words": "Sixthousand three hundred fifteen only.",
+          "items": [
+            {
+              "description": "A4CopierPaper(500sheets)",
+              "quantity": 10.0,
+              "amount": 2450.0
+            },
+            {
+              "number": 2,
+              "description": "BallPens,Blue(boxof50)",
+              "quantity": 4.0
+            },
+            {
+              "number": 3,
+              "description": "Spiral Notebooks,200pages",
+              "quantity": 25.0
+            },
+            {
+              "number": 4,
+              "description": "Staplerwith2,000pins",
+              "quantity": 6.0
+            }
+          ]
+        }
+      }
+    },
+    "logistics-lta-bill": {
+      "raw_sha256": "365ae83f3ad665da384454f4d74707c5ae6f9ead67a80da4f8763d3ba8c0a4a0",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {}
+      }
+    },
+    "logistics-yjit-bill": {
+      "raw_sha256": "ed6ca095debdb75481c6c4a915178db4b9e76b724cfd34aa9f62f110d767b59f",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {}
+      }
+    },
+    "logistics-ovrseas-bill": {
+      "raw_sha256": "2289fc6ed8ceaf0a09f405e65b4f32154c97f35d1e6dbb63a7525b985366b32b",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": []
+        }
+      }
+    },
+    "logistics-exportdoc-packing": {
+      "raw_sha256": "8a12b7df48432b0322739cfc262fdd93cdb479708daba7560abf1f49c3fb4f4c",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "document_number": "PL-20260830-08300186",
+          "date": "2026-08-30",
+          "items": [
+            {
+              "description": "Cotton T-shirt,unisex,",
+              "sku": "CT-2408",
+              "quantity": "500PCS",
+              "packages": 20,
+              "net_weight": 150.0,
+              "gross_weight": 170.0,
+              "volume": 1.68
+            },
+            {}
+          ]
+        }
+      }
+    },
+    "logistics-packlistly-packing": {
+      "raw_sha256": "10b03c44005b741d145ef37161a1e31607bfa45e90c47a1677e9473c0a033bb2",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": [
+            {
+              "description": "E"
+            },
+            {
+              "carton_range": "1–10",
+              "description": "TP-45 L",
+              "cartons": 10,
+              "per_carton": 12,
+              "quantity": "120 pcs",
+              "net_weight": 180.0
+            },
+            {
+              "description": "P"
+            },
+            {
+              "description": "Trail backpack 45L, polyester"
+            },
+            {
+              "description": "M"
+            },
+            {
+              "carton_range": "11–29",
+              "description": "IJ-200 A",
+              "cartons": 19,
+              "per_carton": 10,
+              "quantity": "190 pcs",
+              "net_weight": 171.0
+            },
+            {
+              "description": "Men's down S jacket, nylon shell"
+            },
+            {
+              "carton_range": "30–35",
+              "description": "TK-PR",
+              "cartons": 6,
+              "per_carton": 25,
+              "quantity": "150 pairs",
+              "net_weight": 82.5
+            },
+            {
+              "description": "Trekking poles, aluminum (pair)"
+            },
+            {
+              "carton_range": "36",
+              "description": "SMP",
+              "cartons": 1,
+              "per_carton": 5,
+              "quantity": "5 pcs",
+              "net_weight": 3.0
+            },
+            {
+              "description": "Product samples (catalogs)"
+            },
+            {
+              "size": "36"
+            }
+          ]
+        }
+      }
+    },
+    "logistics-packlistly-vgm": {
+      "raw_sha256": "a4f2b4e5302687366661acf873f0c8c3c4b3d4eadd4f9a3ac35e40915cb97eaf",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {}
+      }
+    },
+    "logistics-onsemi-packing": {
+      "raw_sha256": "4db4f09d190c82061df7e380555649a801e5b029708d9ba201d497d69961d559",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {}
+      }
+    },
+    "logistics-fedex-commercial": {
+      "raw_sha256": "d4ce87d385c3bb4c25d207df3ec18e2c0fdf67cd5e699335b28cf507560fc319",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {}
+      }
+    },
+    "logistics-ovrseas-packing": {
+      "raw_sha256": "54c76f66b347e88eb3007ecc72d93c65203c962739207c24a739860a4666d07a",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": []
+        }
+      }
+    },
+    "invoice-tcpdf--scan216": {
+      "raw_sha256": "d5da8e8a45cfa42088ea2b11aad5dcf9336a78b8d16200492ba43fc5d5228bec",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": [
+            {
+              "position": "01",
+              "description": "TGA Obermonteur/Monteur",
+              "quantity": 3.0,
+              "unit": "HUR",
+              "unit_price": 43.2,
+              "amount": 129.6
+            },
+            {
+              "description": "Beamermontage"
+            },
+            {
+              "position": "02",
+              "description": "Beamer-Deckenhalterung",
+              "quantity": 1.0,
+              "unit": "H87",
+              "unit_price": 122.5,
+              "amount": 122.5
+            },
+            {
+              "description": "AuBerhalbAngebot"
+            },
+            {
+              "unit": "Net Total"
+            },
+            {
+              "unit": "VAT 19%"
+            }
+          ]
+        }
+      }
+    },
+    "invoice-tcpdf--lowres": {
+      "raw_sha256": "71eca3fe8215df35f10e09c1630458a0f7b575df056291e8d62023c741d2094f",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": [
+            {
+              "position": "01",
+              "description": "TGAObermonteur/Monteur",
+              "quantity": 3.0,
+              "unit": "HUR",
+              "unit_price": 43.2,
+              "amount": 129.6
+            },
+            {
+              "description": "Beamermontage"
+            },
+            {
+              "position": "02",
+              "description": "Beamer-Deckenhalterung",
+              "quantity": 1.0,
+              "unit": "H87",
+              "unit_price": 122.5,
+              "amount": 122.5
+            },
+            {
+              "description": "AuBerhalbAngebot"
+            },
+            {},
+            {},
+            {
+              "unit": "GrandTotal"
+            },
+            {
+              "unit": "Prepaid"
+            },
+            {
+              "unit": "Due Amount"
+            },
+            {
+              "position": "PaymentTerms:Zahlbarsofortrein",
+              "description": "netto"
+            },
+            {
+              "position": "Bank:IBANDE91100000000123456789"
+            },
+            {
+              "position": "PaymentReference:Rechnung181301674"
+            },
+            {
+              "position": "Factur-X1.07/ZUGFeRD2.3-embeddedXMLattachment:factur-x.xml"
+            }
+          ]
+        }
+      }
+    },
+    "invoice-tcpdf--rotated": {
+      "raw_sha256": "93445781d2e1606b035447a358d7f93f97579212eb186ce918e4afb4d896031b",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "invoice_number": "181301674",
+          "project": "13130162",
+          "items": []
+        }
+      }
+    },
+    "invoice-examplepdf--scan216": {
+      "raw_sha256": "a0ff97bf4eb36613e79b8c5dc050550c909e208b08cee0f9d593f6a4b87bcdf7",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "subtotal": 146.65,
+          "tax": 12.1,
+          "total_due": "USD 158.75",
+          "items": []
+        }
+      }
+    },
+    "invoice-examplepdf--lowres": {
+      "raw_sha256": "1e1a5601a20f04dd7f6ada476143d17e7dfaa3202e7303225e7d3a16f3d1de1d",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "subtotal": 146.65,
+          "tax": 12.1,
+          "total_due": "USD 158.75",
+          "items": []
+        }
+      }
+    },
+    "invoice-examplepdf--rotated": {
+      "raw_sha256": "b967cc169516969ef2989fe8d47b5998b572e5de2bd51e7e9acb8f79318617f0",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "invoice_date": "2026-07-15 INVOICE",
+          "due_date": "2026-08-14",
+          "terms": "Net 30",
+          "total_due": "Tax (8.25%): 15.00 6.75 0.85 4.20",
+          "items": []
+        }
+      }
+    },
+    "logistics-ovrseas-bill--scan216": {
+      "raw_sha256": "ddc09f3b5b0fa78e915b42563ae99eae8362871bcbb3fc20294fcde9ab26b860",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": []
+        }
+      }
+    },
+    "logistics-ovrseas-bill--lowres": {
+      "raw_sha256": "65399cc82c5c58f5f7d2bdcbff625c9e5241a167d031936fbcf3b886e7013cc8",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": []
+        }
+      }
+    },
+    "logistics-ovrseas-bill--rotated": {
+      "raw_sha256": "cd382a67477bb5f8bc6d0db2c880eca8b429bd45460eec3a5ae1e8148a2bdec1",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {
+          "items": []
+        }
+      }
+    },
+    "complex-epa-redacted--page2": {
+      "raw_sha256": "f268c0b0516c0576358996649df47638c54f80b5baf0da696d39fdd86d67ae67",
+      "outcome": {
+        "status": "needs_review",
+        "payload": null,
+        "candidate": {}
+      }
+    }
+  }
+}

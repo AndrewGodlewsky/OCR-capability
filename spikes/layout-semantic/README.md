@@ -1,12 +1,12 @@
 ﻿# Layout and semantic extraction
 
-Status: **implementation started; limited scalar diagnostic runs locally**. This is the first build increment, not the completed comparison. The registry remains `planned` until the full evaluation and promotion gates exist. A separate foundation CI job tests this increment.
+Status: **full-schema batch extraction implemented; comparison in progress**. The runnable path supports typed fields, nested objects and ordered line items. The registry remains `planned` because the uniform model-backed CI commands and broader experiment gates are not registered. A separate foundation CI job tests the implementation.
 
 Read the [recommendation](../../docs/next-spike.md), [design](../../docs/superpowers/specs/2026-12-02-layout-semantic-spike-design.md), [task plan](../../docs/superpowers/plans/2026-12-02-layout-semantic-spike.md) and [implementation report](../../docs/spike2-first-build.md). Track implementation in [issue 7](https://github.com/AndrewGodlewsky/OCR-capability/issues/7).
 
-The runnable path is PDF → Docling layout/OCR → NuExtract 2B → source-matched string fields. It accepts **one page and at most 25 top-level string fields**, including caller-defined names/descriptions. The schema admission snapshot rejects unsupported assertions and references. Nested objects, arrays, numeric extraction, example templates, packet selection and complete row recovery are pending. Unsupported requests fail explicitly. Every output has `payload: null`, unknown confidence and review-required status.
+The runnable path is PDF → Docling layout/OCR → NuExtract 2B → grounded candidates. It accepts the bounded [schema contract](VENDORED.md): caller-defined names/descriptions, nested objects, strings/numbers/integers/booleans and arrays of flat objects. A PDF can contain 1–50 pages. Each generation has at most 6,144 input tokens and 2,048 output tokens, with at most 16 calls and a shared 600-second document deadline. Context is split at whole elements/rows and field groups; oversized indivisible inputs and truncated outputs stay unresolved. Example JSON templates, image input and packet selection are not implemented in this batch interface. Every output has `payload: null`, unknown confidence and review-required status.
 
-Docling exports page text, element IDs and unmerged cells where detected. This adapter does not certify coverage or distinguish native/OCR origin. Identical repeated text retains distinct source IDs; scalar projection leaves multiple matching spans unresolved. Evidence offsets refer to the returned single-page `canonical_text`, not PDF bytes. A unique text match does not prove the correct business role.
+Docling retains page text, element/cell IDs, table geometry and original PDF crop/rotation metadata. Its lower-level source cells identify native/OCR origin, but links from exported table/text items back to those cells remain unresolved. Evidence offsets refer to each canonical page in `parser/stdout.json`, not PDF bytes. Physical row IDs preserve duplicate items and source order. Exact caller-label/column-header matches narrow row evidence; ambiguous quotes and overlapping evidence assigned to different fields are withheld. Missing tables, split rows, cross-page continuation and business-role accuracy remain explicit limitations. Evidence does not certify OCR correctness or document completeness.
 
 ## Run from the repository root
 
@@ -18,10 +18,20 @@ uv run --project spikes/layout-semantic python -m spike2.provision --manifest sp
 uv run --project spikes/layout-semantic python -m spike2.provision --manifest spikes/layout-semantic/trusted-assets.json --root models/spike2 --provider nuextract
 docker build -f spikes/layout-semantic/Dockerfile --target docling -t docjson-layout-docling:dev .
 docker build -f spikes/layout-semantic/Dockerfile --target semantic -t docjson-layout-semantic:dev .
-uv run --project spikes/layout-semantic python -m spike2.cli examples/pdfs/invoice-native.pdf spikes/layout-semantic/examples/invoice-scalars.schema.json --out artifacts/spike2/my-first-run
+uv run --project spikes/layout-semantic python -m spike2.cli examples/pdfs/invoice-native.pdf examples/schemas/invoice.json --out artifacts/spike2/my-first-run
 ```
 
-Choose a new output directory each time. `result.json` holds caller-shaped data, per-field evidence/alternatives, the raw model response and provenance. `parser/` and `semantic/` retain observations and container receipts, including failures. These can contain document data; keep sensitive results outside Git. Use fictional/public documents for this initial build.
+Choose a new output directory each time. `result.json` holds caller-shaped `data`, per-field evidence/alternatives, complete raw model responses, page/row coverage and provenance. `proposal_data` contains normalized proposals before evidence filtering, after valid-value and physical-row checks; it is not a raw-model accuracy measure. Rejected unknown/duplicate/malformed row counts remain explicit. `probability_correct` and `score` are null: this model path supplies no calibrated field confidence. `parser/` and `semantic/` retain observations and container receipts, including failures. These can contain document data; keep sensitive results outside Git. Use fictional/public documents for evaluation.
+
+## Compare with the historical baseline
+
+Use the [comparison protocol and results](../../docs/spike2-comparison.md). Provision the exact public PDF bytes using the existing explicit setup commands there, then run:
+
+```powershell
+uv run --project spikes/layout-semantic python -m spike2.benchmark --out artifacts/spike2/my-comparison
+```
+
+The runner verifies all 24 original and ten variant PDFs, their frozen schemas/truth, the archived historical candidates, and source hashes inside both immutable images. It refuses stale images and existing output directories. All 34 cases run sequentially, including long packets; timeouts/failures remain in the denominator. A checkpoint report is saved after every case. The baseline side re-scores preserved historical outputs; it does not run a new baseline model. Historical native-Windows timings and fresh Linux-container timings are not a controlled speed comparison.
 
 The coordinator runs separate, sequential containers with no network interface except loopback, no published ports, read-only inputs/models/root filesystem, UID 10001, no capabilities, four CPUs, bounded processes/tmpfs, no swap/core dumps and a shared 600-second processing deadline. Default memory is 6 GiB; `--memory 4g` measures the smaller profile separately. `16g` is an exploratory ceiling, not a measured requirement. The model endpoint is fixed at unpublished `127.0.0.1:18081` inside its isolated namespace. There is no web UI/API in this increment; root Compose still runs baseline.
 
