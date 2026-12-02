@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.superpowers/
+artifacts/
+models/
+.env
+*.egg-info/
+dist/
+build/

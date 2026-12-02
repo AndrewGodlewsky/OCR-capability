@@ -1,0 +1,56 @@
+[
+  {
+    "pdf": "pdfs/invoice-native.pdf",
+    "schema": "schemas/invoice.json",
+    "truth": "truth/invoice.json",
+    "variant": "native"
+  },
+  {
+    "pdf": "pdfs/invoice-scanned.pdf",
+    "schema": "schemas/invoice.json",
+    "truth": "truth/invoice.json",
+    "variant": "scanned"
+  },
+  {
+    "pdf": "pdfs/invoice-mixed.pdf",
+    "schema": "schemas/invoice.json",
+    "truth": "truth/invoice.json",
+    "variant": "mixed"
+  },
+  {
+    "pdf": "pdfs/packing-list-native.pdf",
+    "schema": "schemas/packing-list.json",
+    "truth": "truth/packing-list.json",
+    "variant": "native"
+  },
+  {
+    "pdf": "pdfs/packing-list-scanned.pdf",
+    "schema": "schemas/packing-list.json",
+    "truth": "truth/packing-list.json",
+    "variant": "scanned"
+  },
+  {
+    "pdf": "pdfs/packing-list-mixed.pdf",
+    "schema": "schemas/packing-list.json",
+    "truth": "truth/packing-list.json",
+    "variant": "mixed"
+  },
+  {
+    "pdf": "pdfs/shipping-document-native.pdf",
+    "schema": "schemas/shipping-document.json",
+    "truth": "truth/shipping-document.json",
+    "variant": "native"
+  },
+  {
+    "pdf": "pdfs/shipping-document-scanned.pdf",
+    "schema": "schemas/shipping-document.json",
+    "truth": "truth/shipping-document.json",
+    "variant": "scanned"
+  },
+  {
+    "pdf": "pdfs/shipping-document-mixed.pdf",
+    "schema": "schemas/shipping-document.json",
+    "truth": "truth/shipping-document.json",
+    "variant": "mixed"
+  }
+]

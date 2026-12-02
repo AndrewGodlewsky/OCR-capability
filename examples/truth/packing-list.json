@@ -1,0 +1,28 @@
+{
+  "packingListNumber": "PK-00271",
+  "shipTo": "Westport Warehouse",
+  "packageCount": 3,
+  "lineItems": [
+    {
+      "sku": "A-00",
+      "description": "Steel bracket type 1",
+      "quantity": 2,
+      "unitPrice": 15,
+      "lineTotal": 30
+    },
+    {
+      "sku": "A-01",
+      "description": "Steel bracket type 2",
+      "quantity": 2,
+      "unitPrice": 15,
+      "lineTotal": 30
+    },
+    {
+      "sku": "A-02",
+      "description": "Steel bracket type 3",
+      "quantity": 2,
+      "unitPrice": 15,
+      "lineTotal": 30
+    }
+  ]
+}

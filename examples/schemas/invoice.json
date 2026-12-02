@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "properties": {
+    "invoiceNumber": {
+      "type": "string",
+      "title": "Invoice Number",
+      "description": "Printed invoice number."
+    },
+    "invoiceDate": {
+      "type": "string",
+      "title": "Invoice Date",
+      "description": "Printed invoice date.",
+      "format": "date"
+    },
+    "supplier": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "Supplier Name",
+          "description": "Printed supplier name."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "currency": {
+      "type": "string",
+      "title": "Currency",
+      "description": "Printed currency."
+    },
+    "totalAmount": {
+      "type": "number",
+      "title": "Grand Total",
+      "description": "Printed grand total."
+    },
+    "lineItems": {
+      "type": "array",
+      "title": "Line Items",
+      "description": "Every printed item row, in order.",
+      "maxItems": 1000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "title": "SKU",
+            "description": "Printed sku."
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "Printed description."
+          },
+          "quantity": {
+            "type": "integer",
+            "title": "Quantity",
+            "description": "Printed quantity."
+          },
+          "unitPrice": {
+            "type": "number",
+            "title": "Unit Price",
+            "description": "Printed unit price."
+          },
+          "lineTotal": {
+            "type": "number",
+            "title": "Line Total",
+            "description": "Printed line total."
+          }
+        },
+        "required": [
+          "sku",
+          "description",
+          "quantity",
+          "unitPrice",
+          "lineTotal"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "invoiceNumber",
+    "invoiceDate",
+    "supplier",
+    "currency",
+    "totalAmount",
+    "lineItems"
+  ],
+  "additionalProperties": false
+}

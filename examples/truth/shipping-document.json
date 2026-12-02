@@ -1,0 +1,29 @@
+{
+  "shipmentNumber": "SHP-09172",
+  "carrier": "Seabird Freight",
+  "grossWeight": 125.5,
+  "weightUnit": "kg",
+  "lineItems": [
+    {
+      "sku": "A-00",
+      "description": "Steel bracket type 1",
+      "quantity": 2,
+      "unitPrice": 15,
+      "lineTotal": 30
+    },
+    {
+      "sku": "A-01",
+      "description": "Steel bracket type 2",
+      "quantity": 2,
+      "unitPrice": 15,
+      "lineTotal": 30
+    },
+    {
+      "sku": "A-02",
+      "description": "Steel bracket type 3",
+      "quantity": 2,
+      "unitPrice": 15,
+      "lineTotal": 30
+    }
+  ]
+}

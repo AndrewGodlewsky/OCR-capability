@@ -1,0 +1,22 @@
+# What this spike is for
+
+We want to turn a business PDF and a description of the information we need (JSON Schema) into usable, traceable JSON, entirely on our own infrastructure.
+
+The first users are people testing invoices, packing lists, and shipping documents. The business question is whether local extraction can reduce manual data entry without quietly introducing wrong facts. CPU operation is the baseline; a GPU must remain optional. No cloud document processing or hosted AI is part of the runtime.
+
+This repository is a **working experiment**, not an enterprise product. A successful spike provides a repeatable local demonstration, sample documents, tests, measured results, and explicit limits. It must show uncertainty instead of manufacturing missing values. It must distinguish a JSON shape check from proof that the extracted facts are correct.
+
+The owner authorized implementation choices, tests, documentation, and commits/pushes to `main` on December 2, 2026. Decisions made during implementation belong in [decisions.md](decisions.md). The implementation scope is [the spike plan](docs/superpowers/plans/2026-12-02-working-spike.md); the earlier enterprise design remains a future direction, not a claim of implemented features.
+
+## Success criteria
+
+- A person can start the service, upload a PDF and schema, and inspect the result and its source evidence.
+- CPU-only operation processes native, scanned, and mixed synthetic documents locally.
+- Missing, conflicting, or unsupported values produce a review outcome, never fabricated success.
+- Automated tests and an evaluation command are reproducible by the next developer or agent.
+- Docker packaging works without runtime internet access after dependencies are built.
+- Management can understand what was demonstrated and what investment remains.
+
+## Outside this spike
+
+Production SLA, high availability, ERP integration, handwriting, arbitrary JSON Schema, automatic financial posting, calibrated confidence, and guaranteed accuracy on unseen supplier documents. These require subsequent work and real customer documents.
