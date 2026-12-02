@@ -189,7 +189,7 @@ def main():
                     "--mount",
                     f"type=bind,source={invalid_rules},target=/app/deploy/egress.nft,readonly",
                 ],
-                "syntax error",
+                "/app/deploy/egress.nft:1:",
             ),
         ):
             probe_name = f"{name}-{label}"
