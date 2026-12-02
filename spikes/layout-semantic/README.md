@@ -49,15 +49,24 @@ from spike2.cli import image_id
 from spike2.container_runtime import run_container
 
 models = Path("models/spike2")
-run_container(image_id("docjson-layout-docling-audit:dev"),
+run_container(
+    image_id("docjson-layout-docling-audit:dev"),
     [(models, "/models"), (Path("examples/pdfs/invoice-mixed.pdf"), "/input.pdf")],
     json.dumps({"provider": "docling", "input": "/input.pdf"}),
-    Path("artifacts/spike2/audit-parser"), memory="4g")
-run_container(image_id("docjson-layout-semantic-audit:dev"),
-    [(models, "/models"),
-     (Path("artifacts/spike2/my-first-run/parser/stdout.json"), "/document.json"),
-     (Path("spikes/layout-semantic/examples/invoice-scalars.schema.json"), "/schema.json")],
-    "", Path("artifacts/spike2/audit-semantic"), memory="4g")
+    Path("artifacts/spike2/audit-parser"),
+    memory="4g",
+)
+run_container(
+    image_id("docjson-layout-semantic-audit:dev"),
+    [
+        (models, "/models"),
+        (Path("artifacts/spike2/my-first-run/parser/stdout.json"), "/document.json"),
+        (Path("spikes/layout-semantic/examples/invoice-scalars.schema.json"), "/schema.json"),
+    ],
+    "",
+    Path("artifacts/spike2/audit-semantic"),
+    memory="4g",
+)
 ```
 
 Inspect both `run.json` and `stdout.json`: require completed workload, confirmed cleanup, zero forbidden initiations, only loopback interfaces and a blocked external probe. The audit exits nonzero for failed workloads, forbidden calls or a successful probe. The initial receipts cover different fictional parser fixtures as recorded in the report; do not replace those historical observations with a rerun. Raw traces stay ephemeral in the container; diagnostics/results remain local. This does not certify untested workload paths.
