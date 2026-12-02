@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -32,6 +33,7 @@ jobs:
       - name: Verify presentation sources reproduce the committed artifacts
         run: |
           python docs/presentation/build.py
+          python docs/presentation/build_comparison.py
           git diff --exit-code -- docs/diagrams docs/presentation
   cpu-spike:
     needs: repository

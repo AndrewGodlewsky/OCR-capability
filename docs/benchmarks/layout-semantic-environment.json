@@ -1,0 +1,21 @@
+{
+  "captured_at": "2026-12-02T18:43:29.5111399Z",
+  "cpu": {
+    "Name": "Intel(R) Core(TM) Ultra 9 285K",
+    "NumberOfCores": 24,
+    "NumberOfLogicalProcessors": 24
+  },
+  "host_memory": {
+    "TotalPhysicalMemory": 34043850752
+  },
+  "docker": {
+    "ServerVersion": "29.9.2",
+    "OperatingSystem": "Docker Desktop",
+    "OSType": "linux",
+    "Architecture": "x86_64",
+    "NCPU": 24,
+    "MemTotal": 16609599488,
+    "KernelVersion": "6.6.87.2-microsoft-standard-WSL2"
+  },
+  "note": "Captured during the comparison; workload caps are four CPUs and 6 GiB. The host and Docker VM have additional capacity. This is not a controlled historical latency comparison."
+}
