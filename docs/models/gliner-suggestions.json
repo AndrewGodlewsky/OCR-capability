@@ -1,0 +1,64 @@
+{
+  "status": "experimental_suggestions",
+  "payload": null,
+  "suggestions": [
+    {
+      "path": "/invoiceNumber",
+      "page": 1,
+      "start": 87,
+      "end": 96,
+      "text": "INV-00042",
+      "model_score": 1.0,
+      "requires_review": true
+    },
+    {
+      "path": "/invoiceDate",
+      "page": 1,
+      "start": 111,
+      "end": 121,
+      "text": "2026-11-18",
+      "model_score": 1.0,
+      "requires_review": true
+    },
+    {
+      "path": "/supplier/name",
+      "page": 1,
+      "start": 137,
+      "end": 153,
+      "text": "Harbor Parts Co.",
+      "model_score": 0.9998729228973389,
+      "requires_review": true
+    },
+    {
+      "path": "/currency",
+      "page": 1,
+      "start": 164,
+      "end": 167,
+      "text": "USD",
+      "model_score": 1.0,
+      "requires_review": true
+    },
+    {
+      "path": "/totalAmount",
+      "page": 1,
+      "start": 181,
+      "end": 183,
+      "text": "90",
+      "model_score": 0.9922188520431519,
+      "requires_review": true
+    }
+  ],
+  "skipped": [
+    {
+      "path": "/lineItems",
+      "reason": "Repeated records use the separate table baseline"
+    }
+  ],
+  "window_failures": [],
+  "seconds": 7.218,
+  "model_repo": "fastino/gliner2-base-v1",
+  "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+  "device": "cpu",
+  "score_is_calibrated_probability": false,
+  "limitations": "Scalar candidates only; bounded windows do not prove full field or document coverage."
+}

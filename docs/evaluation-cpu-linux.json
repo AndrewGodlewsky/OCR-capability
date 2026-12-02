@@ -1,0 +1,152 @@
+{
+  "scope": "Development-only synthetic corpus; templates are not held out. Not a production accuracy estimate.",
+  "runtime": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "python": "3.12.13",
+  "documents": 9,
+  "accepted": 3,
+  "exact_payload_matches": 3,
+  "false_acceptances": 0,
+  "median_pipeline_seconds": 2.2,
+  "cases": [
+    {
+      "document": "pdfs/invoice-native.pdf",
+      "variant": "native",
+      "status": "accepted",
+      "exact_payload_match": true,
+      "correct_candidate_fields": 20,
+      "expected_fields": 20,
+      "candidate_fields": 20,
+      "seconds": 0.012,
+      "issues": []
+    },
+    {
+      "document": "pdfs/invoice-scanned.pdf",
+      "variant": "scanned",
+      "status": "needs_review",
+      "exact_payload_match": false,
+      "correct_candidate_fields": 20,
+      "expected_fields": 20,
+      "candidate_fields": 20,
+      "seconds": 2.332,
+      "issues": [
+        {
+          "path": "",
+          "code": "ocr_requires_review",
+          "message": "OCR accuracy is not calibrated; verify the candidate against the PDF"
+        }
+      ]
+    },
+    {
+      "document": "pdfs/invoice-mixed.pdf",
+      "variant": "mixed",
+      "status": "needs_review",
+      "exact_payload_match": false,
+      "correct_candidate_fields": 20,
+      "expected_fields": 20,
+      "candidate_fields": 20,
+      "seconds": 2.487,
+      "issues": [
+        {
+          "path": "",
+          "code": "ocr_requires_review",
+          "message": "OCR accuracy is not calibrated; verify the candidate against the PDF"
+        }
+      ]
+    },
+    {
+      "document": "pdfs/packing-list-native.pdf",
+      "variant": "native",
+      "status": "accepted",
+      "exact_payload_match": true,
+      "correct_candidate_fields": 18,
+      "expected_fields": 18,
+      "candidate_fields": 18,
+      "seconds": 0.01,
+      "issues": []
+    },
+    {
+      "document": "pdfs/packing-list-scanned.pdf",
+      "variant": "scanned",
+      "status": "needs_review",
+      "exact_payload_match": false,
+      "correct_candidate_fields": 18,
+      "expected_fields": 18,
+      "candidate_fields": 18,
+      "seconds": 2.206,
+      "issues": [
+        {
+          "path": "",
+          "code": "ocr_requires_review",
+          "message": "OCR accuracy is not calibrated; verify the candidate against the PDF"
+        }
+      ]
+    },
+    {
+      "document": "pdfs/packing-list-mixed.pdf",
+      "variant": "mixed",
+      "status": "needs_review",
+      "exact_payload_match": false,
+      "correct_candidate_fields": 17,
+      "expected_fields": 18,
+      "candidate_fields": 18,
+      "seconds": 2.203,
+      "issues": [
+        {
+          "path": "",
+          "code": "low_ocr_score",
+          "message": "Page 1 contains uncertain OCR"
+        },
+        {
+          "path": "",
+          "code": "ocr_requires_review",
+          "message": "OCR accuracy is not calibrated; verify the candidate against the PDF"
+        }
+      ]
+    },
+    {
+      "document": "pdfs/shipping-document-native.pdf",
+      "variant": "native",
+      "status": "accepted",
+      "exact_payload_match": true,
+      "correct_candidate_fields": 19,
+      "expected_fields": 19,
+      "candidate_fields": 19,
+      "seconds": 0.01,
+      "issues": []
+    },
+    {
+      "document": "pdfs/shipping-document-scanned.pdf",
+      "variant": "scanned",
+      "status": "needs_review",
+      "exact_payload_match": false,
+      "correct_candidate_fields": 18,
+      "expected_fields": 19,
+      "candidate_fields": 19,
+      "seconds": 2.2,
+      "issues": [
+        {
+          "path": "",
+          "code": "ocr_requires_review",
+          "message": "OCR accuracy is not calibrated; verify the candidate against the PDF"
+        }
+      ]
+    },
+    {
+      "document": "pdfs/shipping-document-mixed.pdf",
+      "variant": "mixed",
+      "status": "needs_review",
+      "exact_payload_match": false,
+      "correct_candidate_fields": 18,
+      "expected_fields": 19,
+      "candidate_fields": 19,
+      "seconds": 2.177,
+      "issues": [
+        {
+          "path": "",
+          "code": "ocr_requires_review",
+          "message": "OCR accuracy is not calibrated; verify the candidate against the PDF"
+        }
+      ]
+    }
+  ]
+}

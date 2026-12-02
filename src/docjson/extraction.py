@@ -70,6 +70,14 @@ def evidence(page, start, end, method):
 
 def extract(document, schema):
     issues = list(document.issues)
+    if any(page.engine == "rapidocr" for page in document.pages):
+        issues.append(
+            {
+                "path": "",
+                "code": "ocr_requires_review",
+                "message": "OCR accuracy is not calibrated; verify the candidate against the PDF",
+            }
+        )
     sources = {}
 
     def issue(path, code, message):
@@ -113,6 +121,7 @@ def extract(document, schema):
         properties = spec["items"]["properties"]
         records = []
         found_header = False
+        header_pages = set()
         for page in document.pages:
             anchors = None
             for line in page.lines:
@@ -129,6 +138,7 @@ def extract(document, schema):
                 if len(header) == len(properties) and len({x for x, _ in header}) == len(header):
                     anchors = sorted(header)
                     found_header = True
+                    header_pages.add(page.number)
                     continue
                 if anchors is None:
                     continue
@@ -162,6 +172,9 @@ def extract(document, schema):
                 records.append(row)
         if not found_header or not records:
             issue(path, "unresolved_table", "No complete table header and readable rows found")
+        uncovered = [page.number for page in document.pages if page.number not in header_pages]
+        if uncovered:
+            issue(path, "table_coverage", f"Cannot establish table coverage on pages {uncovered}")
         return records
 
     def build(node, path="", parent=""):

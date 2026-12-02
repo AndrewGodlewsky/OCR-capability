@@ -1,0 +1,33 @@
+FROM python:3.12.13-slim-bookworm@sha256:4766d8b510c428e595d74b9cc5bbb2fae8e26316fffb4adc89908d79aacd58a2 AS base
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 UV_LINK_MODE=copy \
+    HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 \
+    OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 DOCJSON_EXAMPLES=/app/examples
+RUN apt-get update && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir uv==0.13.6 \
+    && useradd --create-home --uid 10001 docjson
+WORKDIR /app
+COPY pyproject.toml uv.lock ./
+COPY src ./src
+RUN uv sync --frozen --no-dev
+COPY examples ./examples
+COPY evals ./evals
+ENV PATH="/app/.venv/bin:$PATH"
+
+FROM base AS test
+RUN uv sync --frozen
+COPY tests ./tests
+USER docjson
+CMD ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider"]
+
+FROM base AS model
+RUN uv sync --frozen --no-dev --extra gliner
+USER docjson
+EXPOSE 8000
+CMD ["docjson", "serve", "--host", "0.0.0.0"]
+
+FROM base AS runtime
+USER docjson
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+CMD ["docjson", "serve", "--host", "0.0.0.0"]

@@ -1,0 +1,49 @@
+# Current spike architecture
+
+A PDF and JSON Schema enter one local service. It reads the PDF, finds explicit facts, checks the requested structure, and returns JSON with source evidence. No external AI service participates.
+
+```mermaid
+flowchart TD
+    A[Browser or CLI: PDF + schema] --> B[Input and schema checks]
+    B --> C[Isolated CPU worker]
+    C --> D{Raster content or unusable text?}
+    D -->|No| E[Native PDF text and positions]
+    D -->|Yes| F[Render page + local OCR]
+    E --> G[Canonical pages, words and lines]
+    F --> G
+    G --> H[Match labels and table columns]
+    H --> I[Normalize types and attach evidence]
+    I --> J[Validate schema and review rules]
+    J --> K[Accepted JSON or review candidate]
+    K --> L[Optional local GLiNER2 suggestions]
+```
+
+## Runtime
+
+One FastAPI process accepts two concurrent jobs. Each starts a fresh Python child with a five-minute wall timeout. Linux workers also have CPU-time and output-file limits. Temporary uploads/results are removed after the request. No durable queue or database: a restart interrupts in-flight work; callers retry.
+
+Compose supplies 4 GB RAM, 4 CPU cores, 128 processes, a non-root user, read-only filesystem, bounded temporary storage, dropped capabilities and no-new-privileges. The published port binds to `127.0.0.1` on a normal Docker bridge. Offline CLI tests use `--network none`; the interactive profile does not enforce an egress firewall. These controls bound the experiment; they are not a hardened multi-tenant parser sandbox.
+
+| Module | Responsibility |
+|---|---|
+| `schema.py` | Schema subset and admission bounds |
+| `recognition.py` | Native PDF/OCR, canonical text and positions |
+| `extraction.py` | Label/table matching, types, evidence and final validation |
+| `pipeline.py` | Shared orchestration, hashes and timing |
+| `worker.py` | Process lifecycle and temporary files |
+| `api.py` / `cli.py` | HTTP/CLI input, optional bearer auth and output |
+| `gliner.py` | Optional local model, token budget and span grounding; suggestions only |
+
+One response envelope serves API and CLI: `status`, `payload`, `candidate`, `issues`, `evidence`, `pages`, `metadata`. `payload` is null unless all implemented acceptance checks pass. A review candidate is unapproved.
+
+## Extraction boundaries
+
+Labels come from property names, titles and `x-labels`. Scalars follow an explicit `:` or `#` separator on the same recognized line. Nested fields use qualified labels. Tables need all requested column headers and aligned cells. Repeated headers support multi-page tables; repeated values remain separate rows. Wrapped/complex tables are outside the reliable baseline.
+
+When a schema requests an array, every page must have its complete table header. Otherwise a table-coverage issue blocks publication. This also sends cover pages to review; it prevents silently omitting headerless continuation rows.
+
+Any raster image, even a logo, triggers full-page OCR. This conservative choice prevents native headers from hiding scanned tables, at the cost of more work and mandatory review. Word boxes are approximations within OCR regions. Evidence proves where recognized text came from, not whether OCR read the pixels correctly.
+
+The baseline uses ISO dates, explicit booleans and bounded numeric parsing. It does not calculate totals, infer currencies, or interpret arbitrary semantic descriptions. GLiNER2 explores the semantic gap separately without weakening publication rules.
+
+No durable queue, tenants, SSO, immutable review edits, audit database, packet segmentation, ERP posting, handwriting support or calibrated accuracy. See the [roadmap](docs/roadmap.md) and longer-term [enterprise design](docs/self-hosted-document-extraction-design.md).

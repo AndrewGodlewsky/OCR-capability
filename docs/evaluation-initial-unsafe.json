@@ -1,0 +1,117 @@
+{
+  "scope": "Development-only synthetic corpus; templates are not held out. Not a production accuracy estimate.",
+  "runtime": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.13",
+  "documents": 9,
+  "accepted": 8,
+  "exact_payload_matches": 6,
+  "false_acceptances": 2,
+  "median_pipeline_seconds": 3.301,
+  "cases": [
+    {
+      "document": "pdfs/invoice-native.pdf",
+      "variant": "native",
+      "status": "accepted",
+      "exact_payload_match": true,
+      "correct_candidate_fields": 20,
+      "expected_fields": 20,
+      "candidate_fields": 20,
+      "seconds": 0.01,
+      "issues": []
+    },
+    {
+      "document": "pdfs/invoice-scanned.pdf",
+      "variant": "scanned",
+      "status": "accepted",
+      "exact_payload_match": true,
+      "correct_candidate_fields": 20,
+      "expected_fields": 20,
+      "candidate_fields": 20,
+      "seconds": 3.486,
+      "issues": []
+    },
+    {
+      "document": "pdfs/invoice-mixed.pdf",
+      "variant": "mixed",
+      "status": "accepted",
+      "exact_payload_match": true,
+      "correct_candidate_fields": 20,
+      "expected_fields": 20,
+      "candidate_fields": 20,
+      "seconds": 3.682,
+      "issues": []
+    },
+    {
+      "document": "pdfs/packing-list-native.pdf",
+      "variant": "native",
+      "status": "accepted",
+      "exact_payload_match": true,
+      "correct_candidate_fields": 18,
+      "expected_fields": 18,
+      "candidate_fields": 18,
+      "seconds": 0.009,
+      "issues": []
+    },
+    {
+      "document": "pdfs/packing-list-scanned.pdf",
+      "variant": "scanned",
+      "status": "accepted",
+      "exact_payload_match": true,
+      "correct_candidate_fields": 18,
+      "expected_fields": 18,
+      "candidate_fields": 18,
+      "seconds": 3.184,
+      "issues": []
+    },
+    {
+      "document": "pdfs/packing-list-mixed.pdf",
+      "variant": "mixed",
+      "status": "needs_review",
+      "exact_payload_match": false,
+      "correct_candidate_fields": 17,
+      "expected_fields": 18,
+      "candidate_fields": 18,
+      "seconds": 3.301,
+      "issues": [
+        {
+          "path": "",
+          "code": "low_ocr_score",
+          "message": "Page 1 contains uncertain OCR"
+        }
+      ]
+    },
+    {
+      "document": "pdfs/shipping-document-native.pdf",
+      "variant": "native",
+      "status": "accepted",
+      "exact_payload_match": true,
+      "correct_candidate_fields": 19,
+      "expected_fields": 19,
+      "candidate_fields": 19,
+      "seconds": 0.009,
+      "issues": []
+    },
+    {
+      "document": "pdfs/shipping-document-scanned.pdf",
+      "variant": "scanned",
+      "status": "accepted",
+      "exact_payload_match": false,
+      "correct_candidate_fields": 18,
+      "expected_fields": 19,
+      "candidate_fields": 19,
+      "seconds": 3.632,
+      "issues": []
+    },
+    {
+      "document": "pdfs/shipping-document-mixed.pdf",
+      "variant": "mixed",
+      "status": "accepted",
+      "exact_payload_match": false,
+      "correct_candidate_fields": 18,
+      "expected_fields": 19,
+      "candidate_fields": 19,
+      "seconds": 3.406,
+      "issues": []
+    }
+  ]
+}

@@ -1,9 +1,73 @@
-# OCR-capability
+# Self-hosted document extraction spike
 
-Planning documents for a fully self-hosted PDF and JSON Schema extraction service:
+Upload a PDF and a JSON Schema; get a JSON result with source evidence. Runs locally on CPU, including OCR. No Azure account, hosted inference, or GPU is required.
 
-- [Architecture, API contract, licensing, and evaluation design](docs/self-hosted-document-extraction-design.md)
-- [Implementation backlog and verification gates](docs/superpowers/plans/2026-12-02-document-extraction.md)
-- [GLiNER2 source and model assessment](docs/research/gliner2-assessment.md)
+**This is a working spike, not an enterprise-ready product.** Native PDFs with explicit labels and regular tables can produce accepted payloads. Scanned/mixed documents produce review candidates because the experiment found high-scoring OCR mistakes. GLiNER2 is a separate local experiment; it does not silently override the baseline.
 
-The service is not implemented yet. The proposed baseline uses CPU inference, with optional local GPU acceleration.
+## Try it
+
+Install/start Docker, then from this repository:
+
+```sh
+docker compose up --build -d
+```
+
+Open **http://localhost:8000** in your browser. Select **Invoice → Digital PDF → Load example → Extract document**. Then try **Scanned PDF** to see the review outcome. The page shows JSON, issues, recognized text, and evidence for each field. Download the full result or an accepted payload.
+
+The service binds to loopback and uses a read-only container. The build needs internet access; extraction is tested with networking disabled. The interactive Compose profile uses a normal bridge so the local browser can reach it; enforce egress restrictions at your firewall for deployment. Allow 4 GB RAM and 4 CPU cores. These are spike resource limits, not production sizing guarantees.
+
+```sh
+docker compose logs --tail 30
+docker compose down
+```
+
+## Run without Docker
+
+Install [uv](https://docs.astral.sh/uv/), then:
+
+```sh
+uv sync --frozen --python 3.12
+uv run docjson serve
+uv run docjson extract --pdf examples/pdfs/invoice-native.pdf --schema examples/schemas/invoice.json --out artifacts/result.json --payload-out artifacts/payload.json
+```
+
+CLI exit codes: `0` accepted, `2` needs review, `1` failed. `--out` writes the full extraction result. `--payload-out` writes only accepted JSON; on review it does not change an existing file at that path. Always check the exit code or use a fresh output path.
+
+## Reading guide
+
+| Audience | Start here |
+|---|---|
+| Senior management | [Plain-language brief](docs/management-brief.md) |
+| Project owner | [Intent](intent.md), [decisions](decisions.md), [remaining work](docs/roadmap.md) |
+| Developer / future agent | [AGENTS.md](AGENTS.md), [architecture](architecture.md), [API and schema](docs/api.md) |
+| Evaluator | [Results and limitations](docs/evaluation.md), [examples](examples/manifest.json) |
+| Operator | [Deployment](docs/deployment.md) |
+| License reviewer | [Inventory](docs/licenses/README.md), [GLiNER2 assessment](docs/research/gliner2-assessment.md) |
+
+The [enterprise design](docs/self-hosted-document-extraction-design.md) is the longer-term direction. The [spike plan and ledger](docs/superpowers/plans/2026-12-02-working-spike.md) track this delivery. Proposed enterprise features are not implemented features.
+
+## Tests and evaluation
+
+```sh
+uv run pytest -m "not model" -q
+uv run ruff check .
+uv run ruff format --check .
+uv run python -m evals.run
+docker build --target test -t docjson-test .
+docker run --rm --network none --memory 4g --cpus 4 docjson-test
+```
+
+Synthetic examples and truth are committed. Regenerate with `uv run python -m evals.generate`. Evaluation reports exact matches, candidate field accuracy, review outcomes and false acceptances. These templates are development fixtures, not a held-out production benchmark.
+
+## Optional local GLiNER2 experiment
+
+```sh
+uv sync --frozen --extra gliner
+uv run --extra gliner python scripts/download_model.py
+uv run --extra gliner pytest -m model -q
+uv run --extra gliner docjson suggest --result artifacts/result.json --schema examples/schemas/invoice.json --out artifacts/suggestions.json
+```
+
+Setup downloads approximately 845 MB into ignored `models/`. Inference checks file hashes and uses local CPU weights. Suggestions include exact page text offsets and model scores, but always require review. Arrays use the separate table baseline. See [model findings](docs/evaluation.md).
+
+Keep real customer documents, extracted payloads, credentials, and model weights out of Git. Private outputs belong in ignored `artifacts/` or controlled external storage.

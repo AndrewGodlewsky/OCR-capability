@@ -1,0 +1,118 @@
+{
+  "status": "experimental_suggestions",
+  "payload": null,
+  "suggestions": [
+    {
+      "path": "/invoiceNumber",
+      "page": 1,
+      "start": 87,
+      "end": 96,
+      "text": "INV-00042",
+      "model_score": 0.9978631138801575,
+      "requires_review": true
+    },
+    {
+      "path": "/invoiceDate",
+      "page": 1,
+      "start": 111,
+      "end": 121,
+      "text": "2026-11-18",
+      "model_score": 0.9994175434112549,
+      "requires_review": true
+    },
+    {
+      "path": "/supplier/name",
+      "page": 1,
+      "start": 137,
+      "end": 153,
+      "text": "Harbor Parts Co.",
+      "model_score": 0.9943763017654419,
+      "requires_review": true
+    },
+    {
+      "path": "/currency",
+      "page": 1,
+      "start": 231,
+      "end": 235,
+      "text": "A-00",
+      "model_score": 0.982667863368988,
+      "requires_review": true
+    },
+    {
+      "path": "/currency",
+      "page": 1,
+      "start": 299,
+      "end": 303,
+      "text": "A-02",
+      "model_score": 0.9685719609260559,
+      "requires_review": true
+    },
+    {
+      "path": "/currency",
+      "page": 1,
+      "start": 265,
+      "end": 269,
+      "text": "A-01",
+      "model_score": 0.956916093826294,
+      "requires_review": true
+    },
+    {
+      "path": "/currency",
+      "page": 1,
+      "start": 164,
+      "end": 167,
+      "text": "USD",
+      "model_score": 0.8846830725669861,
+      "requires_review": true
+    },
+    {
+      "path": "/totalAmount",
+      "page": 1,
+      "start": 181,
+      "end": 183,
+      "text": "90",
+      "model_score": 0.9876137971878052,
+      "requires_review": true
+    },
+    {
+      "path": "/totalAmount",
+      "page": 1,
+      "start": 293,
+      "end": 298,
+      "text": "15 30",
+      "model_score": 0.944063663482666,
+      "requires_review": true
+    },
+    {
+      "path": "/totalAmount",
+      "page": 1,
+      "start": 327,
+      "end": 332,
+      "text": "15 30",
+      "model_score": 0.9245730638504028,
+      "requires_review": true
+    },
+    {
+      "path": "/totalAmount",
+      "page": 1,
+      "start": 259,
+      "end": 264,
+      "text": "15 30",
+      "model_score": 0.8947928547859192,
+      "requires_review": true
+    }
+  ],
+  "skipped": [
+    {
+      "path": "/lineItems",
+      "reason": "Repeated records use the separate table baseline"
+    }
+  ],
+  "window_failures": [],
+  "seconds": 7.575,
+  "model_repo": "fastino/gliner2-base-v1",
+  "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+  "device": "cpu",
+  "score_is_calibrated_probability": false,
+  "limitations": "Scalar candidates only; bounded windows do not prove full field or document coverage."
+}

@@ -117,3 +117,59 @@ def test_malformed_pdf_fails_explicitly(tmp_path):
     pdf.write_bytes(b"this is not PDF")
     with pytest.raises(DocumentError):
         run_pipeline(pdf, example()[0])
+
+
+def test_table_continuation_without_header_is_not_silently_omitted(tmp_path):
+    from reportlab.pdfgen import canvas
+
+    from docjson.pipeline import run_pipeline
+    from evals.generate import closed, field
+
+    schema = closed(
+        {
+            "items": {
+                "type": "array",
+                "maxItems": 10,
+                "items": closed({"sku": field("SKU"), "quantity": field("Quantity", "integer")}),
+            }
+        }
+    )
+    pdf = tmp_path / "continuation.pdf"
+    c = canvas.Canvas(str(pdf))
+    c.drawString(50, 700, "SKU")
+    c.drawString(250, 700, "Quantity")
+    c.drawString(50, 670, "A-01")
+    c.drawString(250, 670, "2")
+    c.showPage()
+    c.drawString(50, 740, "Invoice continuation page")
+    c.drawString(50, 700, "A-02")
+    c.drawString(250, 700, "3")
+    c.save()
+    result = run_pipeline(pdf, schema)
+    assert result["status"] == "needs_review"
+    assert result["payload"] is None
+    assert any(i["code"] == "table_coverage" for i in result["issues"])
+
+
+def test_unknown_optional_property_is_not_silently_omitted(tmp_path):
+    from docjson.pipeline import run_pipeline
+
+    schema, truth = example()
+    schema["properties"]["customCode"] = {"type": "string", "title": "Custom Code"}
+    pdf = tmp_path / "source.pdf"
+    make_pdf(pdf, schema, truth)
+    result = run_pipeline(pdf, schema)
+    assert result["status"] == "needs_review"
+
+
+def test_input_schema_depth_and_leaf_budgets():
+    from docjson.schema import SchemaError, compile_schema
+    from evals.generate import closed, field
+
+    with pytest.raises(SchemaError):
+        compile_schema(closed({str(i): field(str(i)) for i in range(101)}))
+    nested = field("Deep")
+    for _ in range(6):
+        nested = closed({"child": nested})
+    with pytest.raises(SchemaError):
+        compile_schema(nested)

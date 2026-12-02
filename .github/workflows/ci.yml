@@ -1,0 +1,25 @@
+name: Spike checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  cpu-spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.6"
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: docker build --target test -t docjson-test .
+      - name: Test CPU extraction without networking
+        run: docker run --rm --network none --memory 4g --cpus 4 --pids-limit 128 docjson-test
+      - name: Evaluate the synthetic corpus without networking
+        run: docker run --rm --network none --memory 4g --cpus 4 docjson-test python -m evals.run --out /tmp/evaluation.json

@@ -1,0 +1,45 @@
+# Agent handoff
+
+Read `intent.md`, `decisions.md`, `architecture.md`, then `docs/superpowers/plans/2026-12-02-working-spike.md` for progress. This is a **spike**; the enterprise plan is future work, not the implemented contract.
+
+## Working rules
+
+- The owner requested commits and pushes to `main`. No force pushes or history rewrites. Check current instructions before publishing additional work.
+- Record tradeoffs in `decisions.md`; keep `docs/management-brief.md` nontechnical and the roadmap/issues current.
+- No hosted document/inference APIs. Downloads happen only during explicit setup/build. Runtime must work offline. GPU is optional future work.
+- No browser/UI automation unless explicitly requested. HTTP tests are available. Record manual UI checks as unverified if not performed.
+- Use Python 3.12 and `uv.lock`. `uv run` without `--extra gliner` may remove optional packages; retain the extra during model work.
+- No generic agent frameworks, vector databases, or production persistence without demonstrated need.
+
+## Invariants and code map
+
+- `schema.py`: validate supported subset before parsing; reject unknown assertions/references. Never fetch references.
+- `recognition.py`: PDF/OCR and geometry; PDFium calls stay inside child processes, never shared across threads.
+- `extraction.py`: label/column association, normalization, evidence, original-schema validation.
+- `pipeline.py`: common API/CLI orchestration. `worker.py`: subprocess lifecycle and timeout. Uploads/results are ephemeral.
+- Every accepted scalar has evidence. Missing/conflicting/unknown values block publication. Defaults, constants, optionality and nullability do not authorize invention or unverified absence.
+- All OCR/mixed results require review until calibration supports revisiting D007. Model suggestions never become accepted payloads.
+- Repeated rows stay distinct and ordered; never merge by SKU/equal text. Uncertain layouts need review.
+- Canonical page text is recognized text, not ground truth. Evidence offsets are half-open Unicode indices; boxes normalized top-left. OCR word boxes are approximations within text regions.
+- UI displays document text through `textContent`, never raw HTML.
+
+## Verification
+
+```sh
+uv sync --frozen --python 3.12
+uv run pytest -m "not model" -q
+uv run ruff check .
+uv run ruff format --check .
+uv run python -m evals.run
+docker build --target test -t docjson-test .
+docker run --rm --network none --memory 4g --cpus 4 docjson-test
+docker compose up --build -d
+```
+
+Model tests require `uv sync --frozen --extra gliner`, the explicit download script, then `uv run --extra gliner pytest -m model -q`. Default CI skips the model test. Do not report skips as passes.
+
+Write regression tests before functional fixes. Run targeted checks while developing and the full applicable suite at completion. Re-run container/offline checks after dependency, isolation, OCR, or deployment changes. Preserve failed evaluations; never change truth to match output.
+
+`examples/` contains fictional PDFs, schemas and truth; `evals/generate.py` creates them. `evals/run.py` measures the corpus. `scripts/` provides setup/inventory utilities, never invoked by runtime requests. `models/` and `artifacts/` are ignored local state; do not clean up user data. Never commit private documents, credentials, weights or environments.
+
+Before declaring completion, check pushed HEAD against `origin/main`, inspect CI, and distinguish measured results from unverified limits.

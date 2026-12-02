@@ -80,3 +80,11 @@ Files: `README.md`, `AGENTS.md`, `architecture.md`, `decisions.md`, `intent.md`,
 Tasks 1 -> 2: API and CLI use the same pipeline result contract; no separate extraction logic. Task 1 -> 3: model candidates must map to existing page-local source spans and do not bypass validation. Tasks 1-3 -> 4: Docker must contain OCR artifacts; optional model volume is explicit. Task 4 -> 5: documentation reports measured results, not design targets.
 
 No conflicting interfaces identified. Progress updates and material deviations go below and in decisions.md.
+
+### Execution ledger
+
+- Task 1 complete: commit `7044461` pushed to main. 18 tests passed, including real scanned/mixed OCR and 27 repeated table rows. Fictional PDF render visually inspected. Mixed OCR dropped spaces in a label; flexible label whitespace fixed this without changing recognized values.
+- Task 2 complete: API/CLI/UI implemented and exercised through real subprocesses and HTTP. Native invoice accepted; scanned/mixed candidates match truth but require review under D007. Streamed and declared upload bounds, authentication, busy/timeout/error paths have explicit handling. Browser UI interaction remains a manual check.
+- Task 3 complete: pinned GLiNER2 2.2.0 and base-v1 snapshot; 845,067,152-byte bundle downloaded and hashed. Actual CPU inference passed with socket connections blocked and in a Linux model container using network none. Five correct scalar suggestions on one invoice after semantic-label adjustment; initial wrong suggestions preserved. No calibrated accuracy claim.
+- Task 4 verification: Windows suite 34 passed (including optional model), Linux offline baseline 33 passed / 1 optional-model skip. Nine-document Windows/Linux evaluations: 3 accepted exact matches, 6 review, 0 false acceptances after D007. Initial 2 false acceptances preserved in a separate report. Compose HTTP native/scanned/mixed checks passed. D011 records the interactive bridge/egress distinction.
+- Task 5 in progress: root intent/architecture/decisions/agent instructions, management brief, API/deployment/evaluation/license notes and GitHub issues #1-#5 created. Final independent review and CI remain.
