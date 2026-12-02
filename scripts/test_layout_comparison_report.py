@@ -1,3 +1,5 @@
+import os
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -9,6 +11,25 @@ from build_comparison import architecture, make_slides
 
 
 class NoAnswersReportingTests(unittest.TestCase):
+    def test_report_is_reproducible_across_python_hash_seeds(self):
+        root = Path(__file__).resolve().parents[1]
+        code = (
+            "import hashlib,json,sys;sys.path.insert(0,'scripts');"
+            "from layout_comparison_report import render;"
+            "from pathlib import Path;"
+            "report=json.loads(Path('docs/benchmarks/layout-semantic-v2.json').read_text());"
+            "print(hashlib.sha256(render(report).encode()).hexdigest())"
+        )
+        outputs = [
+            subprocess.check_output(
+                [sys.executable, "-c", code],
+                cwd=root,
+                env={**os.environ, "PYTHONHASHSEED": seed, "PYTHONUTF8": "1"},
+            )
+            for seed in ("1", "2", "3")
+        ]
+        self.assertEqual(len(set(outputs)), 1)
+
     def test_precision_is_undefined_without_predictions(self):
         self.assertEqual(percent(None), "not defined")
         self.assertEqual(percent(0), "0.0%")

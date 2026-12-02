@@ -108,15 +108,15 @@ Zero non-null grounded values: 6/34. Cases: `complex-gvsu-import`, `complex-epa-
 
 | Recorded issue (documents) | Count |
 | --- | --- |
-| packet_and_row_continuation_not_implemented | 31 |
-| confidence_not_calibrated | 31 |
-| ocr_native_origin_not_resolved | 31 |
-| coverage_not_certified | 31 |
 | business_roles_not_verified | 31 |
+| confidence_not_calibrated | 31 |
+| coverage_not_certified | 31 |
+| ocr_native_origin_not_resolved | 31 |
+| packet_and_row_continuation_not_implemented | 31 |
 | row_completeness_unknown | 22 |
 | shared_source_roles | 4 |
-| invalid_model_json | 3 |
 | conflicting_values | 3 |
+| invalid_model_json | 3 |
 | spanning_or_inconsistent_rows | 1 |
 
 | Typed row rejection | Count |

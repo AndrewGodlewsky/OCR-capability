@@ -190,7 +190,12 @@ def render(report):
         + ".",
     ]
     issues = Counter(issue for c in cases for issue in set(c["issues"]))
-    parts += [table(["Recorded issue (documents)", "Count"], issues.most_common())]
+    parts += [
+        table(
+            ["Recorded issue (documents)", "Count"],
+            sorted(issues.items(), key=lambda item: (-item[1], item[0])),
+        )
+    ]
     rejection = Counter()
     for c in cases:
         rejection.update(c["proposal_rejections"])
