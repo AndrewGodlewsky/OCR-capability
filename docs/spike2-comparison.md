@@ -23,7 +23,7 @@ Header coverage also trades off against reliability. Correct header values rise 
 
 The separately scored typed-proposal view contains 222/486 correct values (45.7%) and one exact candidate before evidence checks. This view already applies type, row-identity and reconciliation rules; it is **not raw model accuracy**. Its sole exact candidate is the weight declaration. No approval payload or calibrated probability is produced.
 
-One timeout is the 46-page EPA packet. The FedEx failure is an integration defect: a parser warning preceded JSON and the next worker failed before model inference. The frozen result retains that failure. A transport correction and separately labeled retest will be recorded without replacing the original comparison result.
+One timeout is the 46-page EPA packet. The FedEx failure is an integration defect: a parser warning preceded JSON and the next worker failed before model inference. The frozen result retains that failure. The transport correction and [completed separate retest](spike2-transport-retest.md) leave the original comparison result unchanged.
 
 ## Ten correlated variants
 
