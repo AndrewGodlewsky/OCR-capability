@@ -5,15 +5,15 @@ import vm from 'node:vm';
 import test from 'node:test';
 
 const html = await readFile(new URL('../docs/presentation/index.html', import.meta.url), 'utf8');
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-function setup(hash = '') {
+function setup(hash = '', content = html) {
+  const script = content.match(/<script>([\s\S]*?)<\/script>/)[1];
   function element() {
     const classes = new Set();
     return {style:{},hidden:true,attrs:{},handlers:{},tagName:'DIV',
       classList:{toggle(k,v){if(v === undefined) v = !classes.has(k);v ? classes.add(k) : classes.delete(k);},contains:k=>classes.has(k)},
       setAttribute(k,v){this.attrs[k]=v;},addEventListener(k,v){this.handlers[k]=v;}};
   }
-  const slides = Array.from({length:(html.match(/<section class="slide/g)||[]).length}, (_,i)=>{
+  const slides = Array.from({length:(content.match(/<section class="slide/g)||[]).length}, (_,i)=>{
     const el=element();el.querySelector=()=>({content:{textContent:`Note ${i+1}`}});return el;
   });
   const elements=new Map();
@@ -58,4 +58,29 @@ test('swipes work and denied local-file history does not break navigation',()=>{
   p.get('deckStage').handlers.touchstart({touches:[{clientX:200}]});
   p.get('deckStage').handlers.touchend({changedTouches:[{clientX:80}]});
   assert.equal(p.get('count').textContent,'2 / 16');
+});
+
+const comparison = await readFile(new URL('../docs/presentation/comparison.html', import.meta.url), 'utf8');
+const measured = JSON.parse(await readFile(new URL('../docs/benchmarks/layout-semantic-v2.json', import.meta.url), 'utf8'));
+test('comparison deck contains complete measured results and offline resources',()=>{
+  assert.equal(measured.complete,true);
+  assert.equal(measured.cases.length,34);
+  assert.equal((comparison.match(/<section class="slide/g)||[]).length,8);
+  assert.ok(comparison.includes('data:font/ttf;base64,'));
+  assert.ok(!/<(?:script|link|img)[^>]+(?:src|href)=["']https?:/i.test(comparison));
+  for(const group of ['originals','variants']) {
+    const s=measured.summary[group].grounded;
+    assert.ok(comparison.includes(`${s.correct_fields} / ${s.expected_fields}`));
+  }
+  const ids=[...comparison.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids.length,new Set(ids).size);
+  assert.equal(comparison.match(/<script>([\s\S]*?)<\/script>/)[1],html.match(/<script>([\s\S]*?)<\/script>/)[1]);
+});
+test('comparison controller uses eight-slide boundaries and its own notes',()=>{
+  const p=setup('#8',comparison);
+  assert.equal(p.get('count').textContent,'8 / 8');
+  assert.equal(p.get('next').disabled,true);
+  p.key('Home');assert.equal(p.get('count').textContent,'1 / 8');
+  p.get('next').onclick();assert.equal(p.get('noteText').textContent,'Note 2');
+  assert.ok(p.slides[0].inert);
 });

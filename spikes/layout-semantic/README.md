@@ -1,6 +1,6 @@
 ﻿# Layout and semantic extraction
 
-Status: **full-schema batch extraction implemented; comparison in progress**. The runnable path supports typed fields, nested objects and ordered line items. The registry remains `planned` because the uniform model-backed CI commands and broader experiment gates are not registered. A separate foundation CI job tests the implementation.
+Status: **full-schema batch extraction implemented; all 34 comparison cases attempted**. The runnable path supports typed fields, nested objects and ordered line items. The registry remains `planned` because the uniform model-backed CI commands and broader experiment gates are not registered. A separate foundation CI job tests the implementation.
 
 Read the [recommendation](../../docs/next-spike.md), [design](../../docs/superpowers/specs/2026-12-02-layout-semantic-spike-design.md), [task plan](../../docs/superpowers/plans/2026-12-02-layout-semantic-spike.md) and [implementation report](../../docs/spike2-first-build.md). Track implementation in [issue 7](https://github.com/AndrewGodlewsky/OCR-capability/issues/7).
 
@@ -31,7 +31,7 @@ Use the [comparison protocol and results](../../docs/spike2-comparison.md). Prov
 uv run --project spikes/layout-semantic python -m spike2.benchmark --out artifacts/spike2/my-comparison
 ```
 
-The runner verifies all 24 original and ten variant PDFs, their frozen schemas/truth, the archived historical candidates, and source hashes inside both immutable images. It refuses stale images and existing output directories. All 34 cases run sequentially, including long packets; timeouts/failures remain in the denominator. A checkpoint report is saved after every case. The baseline side re-scores preserved historical outputs; it does not run a new baseline model. Historical native-Windows timings and fresh Linux-container timings are not a controlled speed comparison.
+The runner verifies all 24 original and ten variant PDFs, their frozen schemas/truth, the archived historical candidates, and source hashes inside both immutable images. It refuses stale images and existing output directories. All 34 cases run sequentially, including long packets; timeouts/failures remain in the denominator. A checkpoint report is saved after every case. The baseline side re-scores preserved historical outputs; it does not run a new baseline model. The completed v2 comparison predates a parser JSON-channel correction; the two affected cases are retested separately without changing its aggregate. Historical native-Windows timings and fresh Linux-container timings are not a controlled speed comparison.
 
 The coordinator runs separate, sequential containers with no network interface except loopback, no published ports, read-only inputs/models/root filesystem, UID 10001, no capabilities, four CPUs, bounded processes/tmpfs, no swap/core dumps and a shared 600-second processing deadline. Default memory is 6 GiB; `--memory 4g` measures the smaller profile separately. `16g` is an exploratory ceiling, not a measured requirement. The model endpoint is fixed at unpublished `127.0.0.1:18081` inside its isolated namespace. There is no web UI/API in this increment; root Compose still runs baseline.
 

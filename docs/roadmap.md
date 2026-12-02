@@ -4,7 +4,7 @@ The spike is a way to make the next investment decision with evidence. Work in t
 
 The [monorepo structure](monorepo.md) isolates spikes with independent locks/builds/tests and automatic discovery for registered CI commands. The [baseline](../spikes/baseline/README.md) remains runnable; [layout-semantic](../spikes/layout-semantic/README.md) now has a full-schema batch path and a [versioned comparison](spike2-comparison.md). The broader challenger, unseen-layout evaluation and service roadmap remains open.
 
-The immediate technical work is now specified in the [next-spike recommendation](next-spike.md), [design](superpowers/specs/2026-12-02-layout-semantic-spike-design.md) and [implementation plan](superpowers/plans/2026-12-02-layout-semantic-spike.md). Compare Docling/NuExtract, reduced Paddle with the same mapper, and direct-image Qwen under explicit CPU and privacy gates. Begin with public/fictional data; the authorized customer pilot below remains a separate gate. Docling/NuExtract now have a limited runnable path; Qwen has a two-image input-use control. Paddle, complete rows, packets, the public comparison and calibration/holdout remain pending.
+The immediate technical work is now specified in the [next-spike recommendation](next-spike.md), [design](superpowers/specs/2026-12-02-layout-semantic-spike-design.md) and [implementation plan](superpowers/plans/2026-12-02-layout-semantic-spike.md). Compare Docling/NuExtract, reduced Paddle with the same mapper, and direct-image Qwen under explicit CPU and privacy gates. Begin with public/fictional data; the authorized customer pilot below remains a separate gate. The Docling/NuExtract full-schema batch path and complete frozen comparison now run. Qwen has only a two-image input-use control. Paddle, reliable complete tables, packet scope, confidence calibration, unseen-supplier validation and the interactive service remain pending.
 
 | Priority | Work | Completion evidence |
 |---|---|---|
@@ -48,3 +48,9 @@ The [original implementation backlog](superpowers/plans/2026-12-02-document-extr
 Caller-shaped schema/template responses, raw field scores, conflicts/alternatives and direct image input are now implemented. Calibrated probabilities are not. Next collect labeled predictions on a separate calibration split, define critical-field costs, measure precision/coverage by field family and provider, and test once on supplier/layout holdouts. Preserve score version/provenance and monitor drift. Array completeness still requires the layout/table work; a high scalar score cannot approve a transaction.
 
 Tracking: [Per-field calibration and caller thresholds](https://github.com/AndrewGodlewsky/OCR-capability/issues/6).
+
+## Priorities after the full-schema comparison
+
+The [completed comparison](spike2-comparison.md) doubles correct values and rows on originals, yet returns no exact table or document. Preserve the baseline: ten documents improve and six regress. Next measure coherent source grouping/valid evidence references, relevant-table and row selection, and packet scope as separate changes. Add a fallback for pages with missing parser text. Test any row/correctness classifier on separate labels; it is not a substitute for obtaining the missing text.
+
+The parser JSON-channel defect is a transport correction, with an isolated retest rather than a rewritten benchmark. An engineering fix to that failure does not establish extraction quality or resolve the dropped table cells in the warning. Uniform model-backed CI command registration remains separate from the working batch path and measured result.

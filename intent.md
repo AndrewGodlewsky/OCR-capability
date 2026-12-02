@@ -43,3 +43,8 @@ The owner requires sensitive documents to remain on the local computer. Enforce 
 ## Next-spike research
 
 The owner requested deep research into alternative GitHub repositories and methods, followed by a plan. The [recommendation](docs/next-spike.md) compares layout-preserving parsers plus semantic extraction against direct-image extraction, retaining CPU operation, dynamic caller fields, evidence and containment. This research delivery does not implement the proposed stack or establish new accuracy results. The linked design and task plan define the next bounded experiment and its decision gates.
+
+
+## Completed full-schema comparison
+
+The second batch path and its complete 24-original/ten-variant comparison are implemented. It improves partial recovery but does not establish production viability: 153/486 original values correct, ten of 58 rows correct, zero exact tables/documents. The [measured comparison](docs/spike2-comparison.md), [management slides](docs/presentation/comparison.html) and [recorded failures](docs/benchmarks/layout-semantic-v2-analysis.md) are the completion evidence for this bounded goal. Post-benchmark transport repairs have separately labeled retests; frozen results are never replaced. The broader challenger/holdout/service roadmap remains open.

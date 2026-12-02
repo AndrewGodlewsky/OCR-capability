@@ -11,7 +11,9 @@ Upload a PDF and a JSON Schema; get a JSON result with source evidence. Runs loc
 
 **This is a working spike, not an enterprise-ready product.** Native PDFs with explicit labels and regular tables can produce accepted payloads. Scanned/mixed documents produce review candidates because the experiment found high-scoring OCR mistakes. GLiNER2 is a separate local experiment; it does not silently override the baseline.
 
-**Public benchmark:** 24 originals plus 10 controlled variants exposed major layout/table gaps. No original produced a complete correct candidate. See the [feasibility findings](docs/public-benchmark.md) and [management brief](docs/management-brief.md).
+**Completed comparison:** On the same 24 originals, the layout/semantic spike recovered 153/486 values versus baseline 77/486, but neither produced a fully correct document. The ten correlated variants improved from 20/199 to 47/199. [Full results and limitations](docs/spike2-comparison.md).
+
+**Historical baseline benchmark:** 24 originals plus 10 controlled variants exposed major layout/table gaps. No original produced a complete correct candidate. See the [feasibility findings](docs/public-benchmark.md) and [management brief](docs/management-brief.md).
 
 ## Try it
 
@@ -59,7 +61,7 @@ CLI exit codes: `0` accepted, `2` needs review, `1` failed. `--out` writes the f
 
 | Audience | Start here |
 |---|---|
-| Senior management | [HTML slides](docs/presentation/index.html), [architecture gallery](docs/diagrams/index.html), [plain-language brief](docs/management-brief.md) |
+| Senior management | [Comparison slides](docs/presentation/comparison.html), [new process diagram](docs/diagrams/07-layout-semantic.html), [baseline gallery](docs/diagrams/index.html), [plain-language brief](docs/management-brief.md) |
 | Project owner | [Intent](intent.md), [decisions](decisions.md), [remaining work](docs/roadmap.md) |
 | Developer / future agent | [AGENTS.md](AGENTS.md), [architecture](architecture.md), [API and schema](docs/api.md) |
 | Evaluator | [Results and limitations](docs/evaluation.md), [examples](examples/manifest.json) |

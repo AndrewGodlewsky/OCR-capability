@@ -38,12 +38,10 @@ def render(report):
         summary = report["summary"][group]
         paired = [c for c in cases if c["set"] == group]
         wins = sum(
-            c["grounded"]["correct_fields"] > c["baseline"]["correct_fields"]
-            for c in paired
+            c["grounded"]["correct_fields"] > c["baseline"]["correct_fields"] for c in paired
         )
         losses = sum(
-            c["grounded"]["correct_fields"] < c["baseline"]["correct_fields"]
-            for c in paired
+            c["grounded"]["correct_fields"] < c["baseline"]["correct_fields"] for c in paired
         )
         rows = []
         for view, label in (
@@ -99,6 +97,7 @@ def render(report):
                 [
                     "View",
                     "Header values",
+                    "Header precision",
                     "Mean per-document recall",
                     "Median seconds",
                     "Observed p95 seconds",
@@ -107,6 +106,7 @@ def render(report):
                     [
                         label,
                         f"{summary[v]['scalar_correct']}/{summary[v]['scalar_expected']}",
+                        percent(summary[v]["scalar_precision"]),
                         percent(
                             mean(
                                 c[v]["correct_fields"] / c[v]["expected_fields"]
@@ -219,7 +219,7 @@ def render(report):
             ],
             resources,
         ),
-        f"Total new elapsed case time: {sum(c['grounded']['wall_seconds'] for c in cases) / 60:.1f} minutes. Captured successful-result model calls: {sum(c['model_calls'] for c in cases)}; evaluated tokens: {sum(c['tokens_evaluated'] for c in cases)}; predicted tokens: {sum(c['tokens_predicted'] for c in cases)}. Killed jobs may have consumed unreported calls/tokens and peak memory; these are lower-bound observations, not complete metering.",
+        f"Total new elapsed case time: {sum(c['grounded']['wall_seconds'] for c in cases) / 60:.1f} minutes. Model calls retained in completed-worker results: {sum(c['model_calls'] for c in cases)}; evaluated tokens: {sum(c['tokens_evaluated'] for c in cases)}; predicted tokens: {sum(c['tokens_predicted'] for c in cases)}. Killed jobs may have consumed unreported calls/tokens and peak memory; these are lower-bound observations, not complete metering.",
         "Containers run sequentially with four CPUs, 6 GiB memory/no swap and one 600-second document deadline. Cold startup is included. Historical baseline native-Windows timing is not a matched performance control. See the environment JSON for host/VM details.",
         "Source-span checks verify retained canonical evidence. They do not independently prove OCR correctness, field meaning, or complete tables. All approval payloads remain null; zero automatic acceptance is not proof of safe automation.",
     ]

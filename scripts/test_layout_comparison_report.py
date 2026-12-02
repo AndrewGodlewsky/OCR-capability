@@ -21,6 +21,8 @@ class NoAnswersReportingTests(unittest.TestCase):
             "scalar_expected": 156,
             "correct_ordered_rows": 0,
             "expected_rows": 58,
+            "exact_tables": 0,
+            "table_count": 14,
             "exact_candidates": 0,
             "statuses": {"timeout": 24},
             "field_precision": None,

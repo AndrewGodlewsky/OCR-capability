@@ -1,8 +1,28 @@
 # Can we turn business PDFs into trustworthy data locally?
 
-Presentation material: [16-slide HTML briefing](presentation/index.html), [six architecture diagrams](diagrams/index.html), and [presenter guide with evidence sources](presentation/README.md). Open the HTML files locally; GitHub displays their source.
+Presentation material: [current eight-slide comparison](presentation/comparison.html), [new process diagram](diagrams/07-layout-semantic.html), [historical baseline briefing](presentation/index.html), and [presenter guide](presentation/README.md). Open the HTML files locally; GitHub displays their source.
 
-**Local processing works. Reliable extraction across varied business documents needs more work.** The spike provides a working Docker service, upload page and structured JSON output on CPU hardware. The broader benchmark shows that the current extraction method is too limited for unattended invoice or shipping automation.
+**Local processing works. Reliable extraction across varied business documents needs more work.** The baseline provides a working Docker service and upload page; the second spike provides a separate batch tool. Both produce structured JSON on CPU hardware. The broader benchmark shows that the current extraction method is too limited for unattended invoice or shipping automation.
+
+## What the second spike changed
+
+The layout-aware reader and local extraction model recover more correct values, but still do not produce dependable complete documents. Both approaches were tested against the same frozen requests and answers.
+
+| On the 24 originals | Baseline | New approach |
+|---|---:|---:|
+| Correct requested values | 77 of 486 | 153 of 486 |
+| Correctness among returned values | 33.8% | 67.4% |
+| Correct complete item rows | 5 of 58 | 10 of 58 |
+| Fully correct tables | 1 of 14 | 0 of 14 |
+| Fully correct documents | 0 of 24 | 0 of 24 |
+
+Ten documents improve, six regress and eight tie. Much of the aggregate gain comes from one large invoice. The new approach also recovers more header fields, but the proportion of correct returned headers falls. The separate ten scan/rotation variants improve from 20 to 47 correct values out of 199; they reuse four originals and are not a new supplier holdout.
+
+New processing takes about 142 seconds per original at the median, with a four-CPU, 6 GiB ceiling and ten-minute deadline. Historical baseline timings used a different execution setup, so they are not a controlled speed comparison. Human review effort and business savings have not been measured.
+
+The practical recommendation is to keep both experiments, improve source linking, table selection and packet handling, then test unseen supplier layouts. A classifier may help identify line items versus totals, but that has not been demonstrated. Better OCR alone cannot fix every failure: some pages lose text, while others contain the right words but assign them to the wrong fields.
+
+The [full comparison](spike2-comparison.md) preserves all 34 attempts, including one timeout and two parser-output integration failures. The integration correction is verified separately; its retests do not replace the frozen failures. Every new candidate remains subject to review, with no calibrated field confidence.
 
 ## What we tested
 
@@ -10,7 +30,7 @@ Researchers collected 24 public PDFs from 22 publishers, covering invoices, pack
 
 We also made ten controlled scan, blur, rotation and isolated-page tests. These reuse four source documents; they are not ten additional independent samples. Most public originals are publisher demonstrations, with one actual redacted public packet. Customer documents remain a necessary next test.
 
-## What the evidence says
+## Original baseline evidence
 
 | Question | Answer from this experiment |
 |---|---|
@@ -26,9 +46,9 @@ The important distinction is between reading words and knowing which business fi
 
 GLiNER2 may help propose answers for a reviewer. On the same 61 header fields, it selected 25 correct values versus seven for the simple method. That improvement came with many more wrong answers, and this experiment did not use it to reconstruct tables. It remains an optional component, not a complete document-processing solution.
 
-## New option: caller-defined fields and review candidates
+## Baseline option: caller-defined fields and review candidates
 
-The spike now accepts either a JSON Schema or an example JSON template, including custom names and nested objects within its supported limits. It returns the best available values alongside field scores, alternatives and source evidence. Application developers can set their own thresholds. Missing values and uncertain table completeness remain visible.
+The baseline accepts either a JSON Schema or an example JSON template, including custom names and nested objects within its supported limits. It returns the best available values alongside field scores, alternatives and source evidence. Application developers can set their own thresholds. Missing values and uncertain table completeness remain visible.
 
 These are raw model scores, not measured probabilities. In a replay of the known public examples, a 0.99 cutoff still selected 19 wrong values out of 40. Excluding detected conflicts left one wrong out of 15, at much lower coverage. The new response gives consumers control and better review information; it does not repair the extraction weaknesses or establish an automatic-approval threshold. [Details and examples](best-effort.md).
 
@@ -56,8 +76,6 @@ Start the service with `docker compose up --build -d`, then open `http://localho
 
 Supporting material: [full benchmark and per-document results](public-benchmark.md), [architecture](../architecture.md), [recorded decisions](../decisions.md), [remaining work](roadmap.md), and [verification](verification.md).
 
-## Second approach: full-schema batch build
+## Trying the second approach
 
-The second spike reads PDFs with a layout-aware parser and asks a small local extraction model for caller-named fields. It now handles nested information, numbers and physical item rows. The complete fictional invoice test recovered all 20 requested values and three rows after source checks. The public comparison, rather than that easy example, determines where this approach is useful.
-
-The [first-build report](spike2-first-build.md) preserves earlier scalar-only tests and failures. The [full comparison](spike2-comparison.md) records the new scope and measured outcomes. Reliable table completeness, packet selection, unseen supplier evaluation and calibrated confidence remain unfinished. Baseline stays available as a separate working service.
+The second spike is a local batch process that accepts caller-defined JSON Schema, including nested information, numbers and item rows. The [runbook](../spikes/layout-semantic/README.md) explains setup and a fictional invoice test. The baseline web demo remains separate. The [first-build report](spike2-first-build.md) preserves earlier scalar-only experiments; it is not the full comparison. Reliable completeness, unseen supplier testing, confidence calibration and an interactive review service remain unfinished.

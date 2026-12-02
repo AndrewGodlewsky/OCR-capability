@@ -1,6 +1,7 @@
 """Single local parser job. Container ownership supplies the hard deadline."""
 
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -32,22 +33,26 @@ def run(job: dict, manifest: Path, asset_root: Path) -> dict:
 
 
 def main():
-    import resource
+    # Reserve the non-inheritable result descriptor before importing provider libraries.
+    # Leave fd 1 on stderr through shutdown, including cached loggers and native buffers.
+    with os.fdopen(os.dup(1), "w", encoding="utf-8", newline="\n") as output:
+        os.dup2(2, 1)
+        import resource
 
-    raw = sys.stdin.buffer.read(4097)
-    if len(raw) > 4096:
-        raise ValueError("job exceeds 4 KiB")
-    result = run(json.loads(raw), Path("/app/trusted-assets.json"), Path("/models"))
-    result["measurement"]["process_peak_rss_kib"] = resource.getrusage(
-        resource.RUSAGE_SELF
-    ).ru_maxrss
-    try:
-        result["measurement"]["cgroup_peak_bytes"] = int(
-            Path("/sys/fs/cgroup/memory.peak").read_text()
-        )
-    except (OSError, ValueError):
-        result["measurement"]["cgroup_peak_bytes"] = None
-    print(json.dumps(result, ensure_ascii=False, allow_nan=False))
+        raw = sys.stdin.buffer.read(4097)
+        if len(raw) > 4096:
+            raise ValueError("job exceeds 4 KiB")
+        result = run(json.loads(raw), Path("/app/trusted-assets.json"), Path("/models"))
+        result["measurement"]["process_peak_rss_kib"] = resource.getrusage(
+            resource.RUSAGE_SELF
+        ).ru_maxrss
+        try:
+            result["measurement"]["cgroup_peak_bytes"] = int(
+                Path("/sys/fs/cgroup/memory.peak").read_text()
+            )
+        except (OSError, ValueError):
+            result["measurement"]["cgroup_peak_bytes"] = None
+        output.write(json.dumps(result, ensure_ascii=False, allow_nan=False) + "\n")
 
 
 if __name__ == "__main__":

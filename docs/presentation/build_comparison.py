@@ -200,14 +200,14 @@ def make_slides(report, art):
                     f"{new['correct_fields']} / {new['expected_fields']}",
                 ),
                 (
-                    "Correct header fields",
-                    f"{old['scalar_correct']} / {old['scalar_expected']}",
-                    f"{new['scalar_correct']} / {new['scalar_expected']}",
-                ),
-                (
                     "Complete, correctly ordered rows",
                     f"{old['correct_ordered_rows']} / {old['expected_rows']}",
                     f"{new['correct_ordered_rows']} / {new['expected_rows']}",
+                ),
+                (
+                    "Fully correct tables",
+                    f"{old['exact_tables']} / {old['table_count']}",
+                    f"{new['exact_tables']} / {new['table_count']}",
                 ),
                 (
                     "Fully correct document candidates",
@@ -231,7 +231,7 @@ def make_slides(report, art):
     )
     precision = new["field_precision"]
     add(
-        "More output needs evidence, not blind trust.",
+        "Source evidence still leaves wrong answers.",
         text(
             96,
             446,

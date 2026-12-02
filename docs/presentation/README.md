@@ -1,18 +1,18 @@
-# Presenting the document-to-JSON spike
+# Presenting the document-to-JSON experiments
 
-Open [the 16-slide presentation](index.html) in Brave. It works from a local file and includes its fonts, artwork, styles and navigation. The [six-view architecture gallery](../diagrams/index.html) provides individually readable diagrams. GitHub displays HTML source rather than running the presentation: use the local checkout or download the HTML file.
+Start with the [eight-slide comparison](comparison.html) and its [speaker notes](comparison-notes.md). It presents the completed 24-original / ten-variant experiment, the new process, costs, failure modes and remaining gates. Open the HTML locally in Brave; GitHub shows its source. Allow about eight minutes. The message is: **the second approach recovers more correct information, but neither approach delivers reliable complete documents.**
 
-Allow roughly 12–15 minutes for the presentation and a separate live demonstration. The main message is: **local CPU processing works; the tested extraction method is not ready for unattended automation.** The recommended next step is a bounded layout/table experiment and authorized customer testing.
+The [16-slide baseline briefing](index.html) and [six-view baseline architecture gallery](../diagrams/index.html) remain historical context. The [new batch architecture](../diagrams/07-layout-semantic.html) explains the second implementation. Neither deck claims production readiness or calibrated confidence. The comparison deliberately retains two integration failures; separate transport retests do not replace its scores.
 
 ## Present and edit
 
-- Arrow keys, Space, Page Up/Down, swipe or the arrow buttons move between slides. Home/End jump to the beginning/end. A URL fragment such as `#9` selects a slide.
+- Arrow keys, Space, Page Up/Down, swipe or the arrow buttons move between slides. Home/End jump to the beginning/end. A URL fragment such as `#3` selects a slide.
 - Press **N** for speaker notes. A separate [speaker-notes document](speaker-notes.md) is available for rehearsal and printing.
 - Press **E**, then click a text line to edit a local copy. Keep lines short; editing does not automatically reflow artwork. Press Escape to leave editing or close notes.
 - **Save HTML** or Ctrl/Cmd+S downloads the current presentation. This does not overwrite repository sources. A downloaded standalone file retains its artwork, notes and font licenses; relative companion-document links require the original folder structure.
 - Use **Full screen**, or the browser's own full-screen command. Hover or focus the bottom controls to reveal them fully. Print styling provides one slide per landscape page; browser print output has not been manually checked.
 
-## Suggested demonstration
+## Suggested baseline demonstration
 
 1. Start the baseline with `docker compose up --build -d`. Open `http://127.0.0.1:8000` manually.
 2. Load a fictional native invoice example; inspect the JSON and its source evidence.
@@ -34,7 +34,7 @@ For model scores, use the already documented [model setup and Compose overlay](.
 
 These are complementary architecture views, not six separate services. Dashed future components are proposals. The runtime boundary is a container boundary, not an assertion of complete network isolation or tenant security.
 
-## Evidence behind the slides
+## Evidence behind the historical baseline slides
 
 | Slides | Authoritative source / qualification |
 |---|---|
@@ -47,13 +47,15 @@ These are complementary architecture views, not six separate services. Dashed fu
 
 ## Maintain the artifacts
 
-`build.py` is the source of slide text, diagram geometry and speaker notes. `deck.css`, `deck.js` and `viewport-base.css` supply the presentation shell. Generated files are committed for immediate use; edit sources and regenerate rather than changing their embedded copies independently.
+`build.py` supplies the historical baseline material; `build_comparison.py` supplies the new eight-slide comparison and diagram 07 from the completed report. `deck.css`, `deck.js` and `viewport-base.css` supply the presentation shell. Generated files are committed for immediate use; edit sources and regenerate rather than changing their embedded copies independently.
 
 ```sh
-uv run --extra gliner python docs/presentation/build.py
+python docs/presentation/build.py
+python docs/presentation/build_comparison.py
+python scripts/layout_comparison_report.py docs/benchmarks/layout-semantic-v2.json docs/benchmarks/layout-semantic-v2-tables.md
 node --test scripts/test_presentation.mjs
-uv run --extra gliner ruff check docs/presentation/build.py
-uv run --extra gliner ruff format --check docs/presentation/build.py
+uv run --project spikes/layout-semantic ruff check docs/presentation/build.py
+uv run --project spikes/layout-semantic ruff format --check docs/presentation/build.py docs/presentation/build_comparison.py
 ```
 
 Building uses only the Python standard library, requires no network and also writes ignored SVG preview artifacts under `artifacts/presentation-preview/`. No document-processing behavior or dependency was changed for this presentation.
@@ -63,3 +65,5 @@ Visual direction: the existing application's navy and teal, warm paper, one rest
 Validation: SVG artwork was rendered offline with resvg and visually inspected; actual bundled-font text extents, including bold weights, and diagram geometry were checked. Navigation was exercised through the actual embedded script using Node, including narrow-screen uniform scaling. The diagram skill's safety checker rejects embedded font data URLs. Copies with only font-face rules removed were checked for the remaining accessibility and SVG constraints; its conservative character-width estimates also flag some labels that fit when measured with the actual fonts. Local checks separately verified font bytes, links, IDs, encoding and actual text fit; the geometry checker reported no findings. These documented exceptions do not constitute a full pass of the upstream safety checker on the deliverables. No browser UI automation or manual browser/print check was performed.
 
 Fonts are redistributed unmodified under their bundled SIL Open Font Licenses. [Font provenance](fonts/README.md) records sources and hashes; complete notices are also embedded in each standalone HTML artifact.
+
+The current comparison is sourced from [the complete report](../benchmarks/layout-semantic-v2.json), [generated tables](../benchmarks/layout-semantic-v2-tables.md), [diagnostics](../benchmarks/layout-semantic-v2-analysis.md) and [privacy scope](../security/spike2-full-privacy.md). All eight new SVG slides were rendered and visually inspected offline; bundled-font text measurements found no overflow. Node tests cover the actual eight-slide controller, notes and boundaries. Browser appearance and printing remain unverified.

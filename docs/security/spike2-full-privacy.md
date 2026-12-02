@@ -26,3 +26,7 @@ The full benchmark uses the same no-network runtime for each case. The two trace
 The host orchestrator and Docker Desktop are outside the worker namespace. Browser extensions, Codex tools, GitHub operations, operating-system telemetry, endpoint agents, crash reporting, backups and cloud-synchronized folders require their own controls. Explicit package/model/PDF setup downloads occur before processing. The CLI has no interactive HTTP service; an eventual service needs its own authenticated ingress and egress audit.
 
 Model correctness, field confidence, table completeness, dependency vulnerability assessment and full distribution/license readiness are separate questions. This experiment supplies local containment evidence, not an enterprise security certification or an assurance about the entire PC.
+
+## Transport correction verification
+
+After the full comparison, the parser result channel was isolated from provider stdout diagnostics. [Separate fresh audit receipts](spike2-transport-runtime-audit-v1.json) identify the corrected parser/model/audit images and verify their source inventories. Both real workloads completed with zero forbidden initiation calls, loopback-only interfaces, blocked external probes and confirmed teardown. The exact fictional invoice still returned 20 requested values and three ordered rows in 87.4 seconds. The earlier v2 audit and full benchmark remain unchanged. These observations retain the same invoked-path and whole-host limits above.

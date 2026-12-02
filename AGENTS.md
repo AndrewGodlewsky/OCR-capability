@@ -27,6 +27,6 @@ Root `compose.yaml`/`compose.model.yaml` still launch baseline. `models/`, `arti
 
 Write regression tests before functional fixes. Run affected spike tests, meaningful integration/evaluation checks and lint/format. Build/run offline containers after path/dependency/deployment/OCR changes. Baseline privacy changes require the real-model audit when local weights exist; the exact commands and invariants are in its handoff. Never report model skips as inference passes or change truth to match output.
 
-Repository checks: `python -m unittest discover -s scripts -p test_spikes.py`, `python scripts/spikes.py check`, and `node --test scripts/test_ui.mjs scripts/test_presentation.mjs`.
+Repository checks: `python -m unittest discover -s scripts -p 'test_*.py'`, `python scripts/spikes.py check`, and `node --test scripts/test_ui.mjs scripts/test_presentation.mjs`. Shared Python checks include comparison reporting and undefined-precision behavior.
 
 The owner requests commits/pushes to `main`; no force pushes or history rewrites. Check clean/known changes, pushed HEAD against origin/main and final CI. State measured results separately from planned capabilities and unverified limits.

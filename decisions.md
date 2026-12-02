@@ -161,3 +161,13 @@ Four CPU cores, 6 GiB, 16 generation calls, 6,144 input tokens, 2,048 output tok
 The first full-schema experiment was stopped after eight completed cases because merged Docling text was copied into every provenance region, sometimes across pages. This could make an apparently grounded answer cite the wrong source. Docling's installed serializer uses `orig[start:end]`; v2 now validates and retains those original spans, withholding invalid/missing associations. Same-page and cross-page regressions failed before the fix and pass after it. A fresh reviewer confirmed the contract.
 
 Keep the incomplete v1 receipts as failed engineering evidence and restart all 34 unchanged frozen cases as `docling-nuextract-full-v2`. Rebuild and verify image inventories, rerun fictional full-schema extraction and native-call audits before measuring. This is a correctness repair, not a new scoring policy or tuning to improve observed accuracy. The cost is repeating work; trusting incorrect evidence would invalidate the comparison.
+
+## D033 - Preserve failed benchmark attempts and repair the JSON transport separately
+
+The complete v2 comparison exposed two parser-to-model failures: an upstream TableFormer logger wrote a warning before the parser JSON. Reserve a dedicated non-inheritable result descriptor before provider imports and redirect ordinary stdout to stderr through shutdown. This also contains cached Python loggers, native writes and child-process diagnostics without guessing which lines to strip. Regression tests failed before the correction and pass after it.
+
+Keep all 34 frozen results, including the two failures. Retest only those affected cases under a separate transport experiment, alongside a fresh exact fictional extraction and native-call audits. The extraction algorithm, prompt, scorer, labels and input bytes do not change. Do not merge the retest into the old aggregate or call the latest code a new full 34-case run. The upstream warning also reports dropped cells; repairing its output channel does not restore those cells.
+
+The completed comparison improves requested-value recovery but produces no exact grounded documents or tables. Proceed only with targeted source-linking, reading-unit, table-selection and packet experiments, then an unseen supplier holdout. Keep classifiers as a separate measured hypothesis; no confidence-calibration or production-readiness claim follows from this spike.
+
+Both affected-case retests completed after D033: FedEx recovered 1/8 grounded values and the rotated bill 0/24. The exact fictional check and both fresh native-call audits passed. Keep this as integration verification and failure evidence, not an improved full-corpus score.

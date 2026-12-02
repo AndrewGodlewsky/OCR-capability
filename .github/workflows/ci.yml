@@ -34,7 +34,8 @@ jobs:
         run: |
           python docs/presentation/build.py
           python docs/presentation/build_comparison.py
-          git diff --exit-code -- docs/diagrams docs/presentation
+          python scripts/layout_comparison_report.py docs/benchmarks/layout-semantic-v2.json docs/benchmarks/layout-semantic-v2-tables.md
+          git diff --exit-code -- docs/diagrams docs/presentation docs/benchmarks/layout-semantic-v2-tables.md
   cpu-spike:
     needs: repository
     strategy:
@@ -59,7 +60,7 @@ jobs:
       - run: python scripts/spikes.py run ${{ matrix.id }} build-audit
       - run: python scripts/spikes.py run ${{ matrix.id }} privacy
   layout-semantic-foundation:
-    # This is an implementation increment, not registration as a fully benchmarked spike.
+    # Public comparison is complete; this job does not provision or benchmark model weights.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
