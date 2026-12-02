@@ -116,27 +116,7 @@ def recognize(path: Path) -> Document:
                         image = np.array(bitmap.to_pil().convert("RGB"))
                         bitmap.close()
                         page.close()
-                    result, _ = ocr(image)
-                    words = []
-                    for box, text, score in result or []:
-                        # OCR gives text regions. Preserve region evidence; split on whitespace for table association.
-                        x0, y0 = min(p[0] for p in box) / 3, min(p[1] for p in box) / 3
-                        x1, y1 = max(p[0] for p in box) / 3, max(p[1] for p in box) / 3
-                        import re
-
-                        for match in re.finditer(r"\S+", text):
-                            words.append(
-                                Word(
-                                    match.group(),
-                                    (
-                                        x0 + (x1 - x0) * match.start() / len(text),
-                                        y0,
-                                        x0 + (x1 - x0) * match.end() / len(text),
-                                        y1,
-                                    ),
-                                    float(score),
-                                )
-                            )
+                    words = ocr_words(image, ocr)
                     engine = "rapidocr"
                 else:
                     words = [
@@ -173,3 +153,70 @@ def recognize(path: Path) -> Document:
     except Exception as exc:
         raise DocumentError(f"PDF recognition failed ({type(exc).__name__})") from exc
     return Document(pages, issues)
+
+
+def ocr_words(image, ocr):
+    result, _ = ocr(image)
+    words = []
+    for box, text, score in result or []:
+        # OCR gives text regions. Preserve region evidence; split on whitespace for table association.
+        x0, y0 = min(p[0] for p in box) / 3, min(p[1] for p in box) / 3
+        x1, y1 = max(p[0] for p in box) / 3, max(p[1] for p in box) / 3
+        import re
+
+        for match in re.finditer(r"\S+", text):
+            words.append(
+                Word(
+                    match.group(),
+                    (
+                        x0 + (x1 - x0) * match.start() / len(text),
+                        y0,
+                        x0 + (x1 - x0) * match.end() / len(text),
+                        y1,
+                    ),
+                    float(score),
+                )
+            )
+    return words
+
+
+def recognize_image(path: Path) -> Document:
+    """Read a single image directly: no converted private file can outlive a killed worker."""
+    import numpy as np
+    from PIL import Image, ImageOps
+    from rapidocr_onnxruntime import RapidOCR
+
+    path = Path(path)
+    if path.stat().st_size > MAX_PDF_BYTES:
+        raise DocumentError("Document exceeds 25 MiB")
+    try:
+        with Image.open(path) as image:
+            if image.format not in {"PNG", "JPEG"} or getattr(image, "n_frames", 1) != 1:
+                raise DocumentError("Only single-frame PNG/JPEG images or PDFs are supported")
+            if image.width * image.height > MAX_PIXELS:
+                raise DocumentError("Image exceeds 20 megapixels")
+            oriented = ImageOps.exif_transpose(image).convert("RGBA")
+            background = Image.new("RGB", oriented.size, "white")
+            background.paste(oriented, mask=oriented.getchannel("A"))
+            width, height = background.width / 3, background.height / 3
+            words = ocr_words(
+                np.array(background), RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
+            )
+        page = Page(1, width, height, "rapidocr", group_words(words))
+        canonicalize(page)
+        if len(page.text) > 100_000:
+            raise DocumentError("Recognized text exceeds the image budget")
+        issues = []
+        if not words:
+            issues.append(
+                {"path": "", "code": "unreadable_page", "message": "Image has no readable text"}
+            )
+        if any(w.confidence < 0.80 for w in words):
+            issues.append(
+                {"path": "", "code": "low_ocr_score", "message": "Image contains uncertain OCR"}
+            )
+        return Document([page], issues)
+    except DocumentError:
+        raise
+    except Exception as exc:
+        raise DocumentError(f"Image recognition failed ({type(exc).__name__})") from exc

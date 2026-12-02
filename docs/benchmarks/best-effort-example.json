@@ -1,0 +1,163 @@
+{
+  "status": "best_effort",
+  "payload": null,
+  "data": {
+    "billing": {
+      "reference": "INV-00042",
+      "amount_due": 90.0
+    },
+    "currency": "USD"
+  },
+  "fields": {
+    "/billing/reference": {
+      "value": "INV-00042",
+      "method": "gliner2",
+      "confidence": {
+        "score": 1.0,
+        "kind": "model_score",
+        "calibrated": false,
+        "probability_correct": null
+      },
+      "evidence": {
+        "page": 1,
+        "start": 94,
+        "end": 103,
+        "text": "INV-00042",
+        "engine": "pdfplumber",
+        "method": "gliner2"
+      },
+      "signals": {
+        "ocr_score": null
+      },
+      "status": "found",
+      "ambiguity_reasons": [],
+      "related_fields": [],
+      "alternatives": [],
+      "alternative_count": 0,
+      "alternatives_truncated": false,
+      "discarded_candidates": 0
+    },
+    "/billing/amount_due": {
+      "value": 90.0,
+      "method": "gliner2",
+      "confidence": {
+        "score": 0.948989748954773,
+        "kind": "model_score",
+        "calibrated": false,
+        "probability_correct": null
+      },
+      "evidence": {
+        "page": 1,
+        "start": 188,
+        "end": 190,
+        "text": "90",
+        "engine": "pdfplumber",
+        "method": "gliner2"
+      },
+      "signals": {
+        "ocr_score": null
+      },
+      "status": "found",
+      "ambiguity_reasons": [],
+      "related_fields": [],
+      "alternatives": [],
+      "alternative_count": 0,
+      "alternatives_truncated": false,
+      "discarded_candidates": 0
+    },
+    "/currency": {
+      "value": "USD",
+      "method": "gliner2",
+      "confidence": {
+        "score": 1.0,
+        "kind": "model_score",
+        "calibrated": false,
+        "probability_correct": null
+      },
+      "evidence": {
+        "page": 1,
+        "start": 171,
+        "end": 174,
+        "text": "USD",
+        "engine": "pdfplumber",
+        "method": "gliner2"
+      },
+      "signals": {
+        "ocr_score": null
+      },
+      "status": "found",
+      "ambiguity_reasons": [],
+      "related_fields": [],
+      "alternatives": [],
+      "alternative_count": 0,
+      "alternatives_truncated": false,
+      "discarded_candidates": 0
+    }
+  },
+  "containers": {
+    "": {
+      "type": "object",
+      "status": "unverified_structure",
+      "confidence": {
+        "score": null,
+        "kind": "unavailable",
+        "calibrated": false,
+        "probability_correct": null
+      }
+    },
+    "/billing": {
+      "type": "object",
+      "status": "unverified_structure",
+      "confidence": {
+        "score": null,
+        "kind": "unavailable",
+        "calibrated": false,
+        "probability_correct": null
+      }
+    }
+  },
+  "validation": {
+    "valid": true,
+    "issues": []
+  },
+  "baseline_status": "accepted",
+  "issues": [],
+  "pages": [
+    {
+      "number": 1,
+      "text": "HARBOR / document laboratory\nSYNTHETIC TEST DOCUMENT - NOT A REAL TRANSACTION\nInvoice Number: INV-00042\nInvoice Date: 2026-11-18\nSupplier Name: Harbor Parts Co.\nCurrency: USD\nGrand Total: 90\nSKU Description Quantity Unit Price Line Total\nA-00 Steel bracket type 1 2 15 30\nA-01 Steel bracket type 2 2 15 30\nA-02 Steel bracket type 3 2 15 30",
+      "engine": "pdfplumber",
+      "width": 612.0,
+      "height": 792.0
+    }
+  ],
+  "metadata": {
+    "pipeline_version": "0.1.0",
+    "extractor": "labels-and-tables",
+    "device": "cpu",
+    "document_sha256": "d4520327af3efb5731d1b7ca0040fc8fd483dcafd6df227b32a5fab2cd83a84b",
+    "schema_sha256": "ce8f5a32be7cc4350a758bc312afe1f1c4c26be2a2e02c64f1ac38376a422e7b",
+    "page_count": 1,
+    "seconds": 6.992,
+    "scope": "synthetic spike; acceptance is not a guarantee of factual correctness",
+    "response_version": "best-effort-v1",
+    "selection_policy": "highest_valid_model_score_then_unscored_baseline",
+    "confidence_is_probability": false,
+    "input_kind": "pdf",
+    "input_sha256": "d4520327af3efb5731d1b7ca0040fc8fd483dcafd6df227b32a5fab2cd83a84b"
+  },
+  "model": {
+    "status": "experimental_suggestions",
+    "payload": null,
+    "skipped": [],
+    "window_failures": [],
+    "seconds": 6.921,
+    "model_repo": "fastino/gliner2-base-v1",
+    "revision": "f9634218e53580c56edf0de97ca1a7d3f1c2354e",
+    "device": "cpu",
+    "score_is_calibrated_probability": false,
+    "proposal_threshold": 0.5,
+    "overlap_score_policy": "maximum",
+    "limitations": "Scalar candidates only; bounded windows do not prove full field or document coverage."
+  }
+}

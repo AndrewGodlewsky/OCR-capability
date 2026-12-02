@@ -4,15 +4,15 @@ import time
 from pathlib import Path
 
 from .extraction import extract
-from .recognition import recognize
+from .recognition import recognize, recognize_image
 from .schema import compile_schema
 
 
-def run_pipeline(pdf: Path, schema: dict) -> dict:
+def run_pipeline(pdf: Path, schema: dict, *, input_image=False, collect_candidates=False) -> dict:
     start = time.perf_counter()
     schema = compile_schema(schema)
-    document = recognize(pdf)
-    result = extract(document, schema)
+    document = recognize_image(pdf) if input_image else recognize(pdf)
+    result = extract(document, schema, collect_candidates=collect_candidates)
     result["pages"] = [
         {
             "number": p.number,

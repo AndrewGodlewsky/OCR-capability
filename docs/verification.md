@@ -49,3 +49,17 @@ Conservative rejection is not general document understanding. Cover pages, heade
 Published evidence: [public report](public-benchmark.md), [baseline](benchmarks/public-baseline.json), [variants](benchmarks/variants-baseline.json), [model comparison](benchmarks/model-comparison.json). Raw recognized text/PDFs are intentionally ignored local files. No browser automation or visual UI check was performed.
 
 A final independent report audit recomputed the published cohort, field, row, model and timing denominators. It found no material report errors; a supporting adjudication note had the wrong case ID for the micro-sign ambiguity, corrected with an explicit editorial record and no label/score changes. Local Markdown links were checked successfully.
+
+
+## Best-effort extension verification (2026-12-02)
+
+- Windows Python suite: **80 passed**, including actual local model inference and real image OCR; existing PyTorch deprecation warning only.
+- Rebuilt offline Docker suite (four CPUs/4 GB): **79 passed, one optional-model skip**.
+- **Five Node UI handler tests passed**, including deferred async-load races and unapproved-data download separation. No browser control or manual visual check.
+- Real HTTP against the optional CPU model Compose profile: template/PDF, custom nested schema/local model/PDF, and direct PNG each returned best-effort data; original input hashes verified. Legacy strict invoice still matched full truth. [HTTP smoke results](benchmarks/best-effort-http-smoke.json).
+- Actual local model best-effort job completed inside `--network none --memory 6g --cpus 4 --pids-limit 128`, returning custom nested invoice fields, raw score metadata and null approved payload.
+- The [synthetic example response](benchmarks/best-effort-example.json) records a real CPU model run. The [61-field public replay](benchmarks/best-effort-v1.json) is explicitly descriptive and cannot recover discarded legacy candidates/scores; no calibrated accuracy claim.
+- Independent review findings were reproduced and fixed. [Disposition and regression coverage](best-effort-review.md). Direct image OCR eliminates the intermediate-file expansion and killed-child conversion leak.
+- Original benchmark source/schema/truth/results remain frozen. Later source changes require the historical revision for original runs or a new experiment; the hash guard remains enforced.
+
+The optional model profile is left running locally on port 8000 with a read-only model mount. Probability calibration, unrestricted JSON Schema, reliable arbitrary tables, production authorization and manual visual UI checks remain unverified/out of scope.

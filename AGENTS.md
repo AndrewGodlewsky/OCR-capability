@@ -51,3 +51,9 @@ Before declaring completion, check pushed HEAD against `origin/main`, inspect CI
 Read `docs/public-benchmark.md` and `docs/benchmark-protocol.md` before evaluation changes. `bench/frozen.json` is the original audited gold set; `bench/variants-v2-frozen.json` is the scored derivative set (v1 is retained unscored history). Never edit frozen truth to match predictions. Create a new version and document source-backed corrections. Public PDF bytes/raw outputs are ignored; `bench.fetch` refuses URL drift. Some dynamic sources may no longer reproduce. Do not silently substitute downloads.
 
 Baseline code is hash-checked; changing `src/docjson` requires a separately versioned experiment. Once viewed, these samples are regression/development data, not an untouched holdout. Keep originals, publisher groups, packets and controlled variants separate. Tests of benchmark metadata/scoring run without downloading third-party PDFs. Run commands and limitations are in the public benchmark report.
+
+## Best-effort work
+
+For response/threshold changes, read `docs/best-effort.md` and the best-effort plan/spec. `best_effort.py` owns template compilation/selection; `recognition.recognize_image` performs direct image OCR. Preserve strict default behavior. `payload` is always null for best effort; raw model score is never a calibrated probability. Null scores are unknown. Preserve alternatives, shared-span conflicts, missing fields and unverified row completeness.
+
+Historical public benchmarks belong to commit `0247487`; current source intentionally fails their frozen-code guard. Use that revision in a separate checkout for original runs, or a new versioned experiment. `bench.best_effort` replays saved observed outputs, not a new holdout. The model overlay is `compose.model.yaml`; base Docker does not include model dependencies.

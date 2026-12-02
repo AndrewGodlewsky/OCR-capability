@@ -69,3 +69,17 @@ GLiNER2 is compared on a ten-case subset declared before baseline outputs, using
 ## D016 - Prioritize layout and row reconstruction after external measurements
 
 The public baseline matched 77/486 values, five of 58 ordered rows, and no complete candidate across 24 originals. One regular native invoice recovered its full four-row table; wrapped and stacked layouts failed even with readable native text. GLiNER2 top scalar suggestions improved recall (25/61 versus 7/61) but supplied 36 wrong answers. This evidence triggers the D003 revisit: compare a local layout/table parser and spatial role association next, retain strict publication/review controls, and test improvements on new supplier/layout holdouts. Do not invest in GPU acceleration as the presumed fix for structural errors. This extension intentionally leaves the production extractor frozen so these failure measurements stay reviewable.
+
+## D017 - Expose caller-shaped best-effort data separately from approval
+
+Add `/v1/extract-best-effort`, CLI and UI support for a JSON Schema or example template. Keep strict acceptance available. Metadata uses JSON Pointers beside data so the user's shape stays intact. Template values describe types, never answers; unknown scalars/arrays are null placeholders with explicit status/validation. Preserve the bounded schema subset instead of promising arbitrary JSON Schema support. The owner delegated implementation choices and requested this intent be incorporated.
+
+## D018 - Expose raw scores, not invented confidence probabilities
+
+Use the highest eligible local model score; fallback label/table candidates have unavailable semantic confidence. OCR scores stay separate. `calibrated` is false and `probability_correct` null. A score cutoff is caller policy, not server approval. Preserve alternatives, baseline conflicts and shared-span peer fields. Do not synthesize row/document confidence from child scores. Replay of 61 observed scalar fields found 19 wrong selections among 40 at 0.99; excluding known conflicts left 1 wrong among 15. This is not calibration, and calibration/supplier holdouts remain future work.
+
+## D019 - Fix candidate loss and image/UI lifecycle failures found in review
+
+The strict extractor discarded conflicting labels before the new mode could expose them. Add opt-in collection of all grounded label candidates while leaving strict abstention unchanged. Best-effort model calls retain the maximum score per span across overlapping windows; legacy suggestion mode keeps first-window behavior for historical comparison. Disclose the provider's 0.5 proposal floor. Tie scores use page/start/end order.
+
+Image-to-PDF conversion inflated valid JPEGs beyond the upload cap and created child-owned temporary files that could survive a hard kill. Use direct, bounded image OCR and shared canonicalization instead. Guard asynchronous example/schema loading with input versions and block extraction while inputs are loading, preventing stale data downloads. Regression tests reproduce each material review finding. Hard timeout still returns an error, with no partial-result promise.

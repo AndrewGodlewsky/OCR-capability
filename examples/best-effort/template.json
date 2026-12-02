@@ -1,0 +1,16 @@
+{
+  "invoice_number": "",
+  "supplier": {
+    "name": ""
+  },
+  "currency": "",
+  "line_items": [
+    {
+      "sku": "",
+      "description": "",
+      "quantity": 0,
+      "unit_price": 0.0,
+      "amount": 0.0
+    }
+  ]
+}

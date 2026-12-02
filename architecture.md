@@ -54,3 +54,9 @@ No durable queue, tenants, SSO, immutable review edits, audit database, packet s
 `bench/cases/` records external source metadata, requested schemas, factual truth and page-level annotations; `bench/audits/` records independent review and adjudication. `bench/frozen.json` seals the 24 originals and baseline extractor hash. `bench/fetch.py` is explicit setup-only downloading with checksum enforcement. Public PDFs and full text remain in ignored `artifacts/`.
 
 `bench/run.py` runs each case in an isolated worker, preserving failures and unique raw results. `bench/metrics.py` scores typed fields, complete ordered rows, acceptance and recognized-text span integrity. `bench/variants.py` creates separately grouped scan/blur/rotation/page variants. `bench/model.py` compares scalar GLiNER2 suggestions on a preregistered subset. None of these tools changes runtime acceptance policy. See [benchmark protocol](docs/benchmark-protocol.md) and [public benchmark](docs/public-benchmark.md).
+
+## Best-effort response path
+
+`best_effort.py` compiles example templates and projects grounded, scalar-schema-valid candidates into caller-shaped data. `fields` holds scores/evidence/alternatives by JSON Pointer; `containers` records missing or unverified structure. Label conflicts are collected through an opt-in extraction flag without changing strict defaults. Shared selected spans mark all participating fields ambiguous. Optional model inference preserves maximum overlapping-window scores; ties use physical source order. Scores remain uncalibrated.
+
+The isolated worker accepts PDF or direct PNG/JPEG OCR in this mode. Images share OCR/canonicalization with scanned PDFs; there is no intermediate converted PDF. API model paths are server-configured. The optional Compose overlay supplies local weights and a 6 GB CPU container. Hard worker termination has no partial response. See [best-effort contract](docs/best-effort.md).

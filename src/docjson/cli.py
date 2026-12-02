@@ -16,6 +16,15 @@ def main():
     extraction.add_argument("--schema", type=Path, required=True)
     extraction.add_argument("--out", type=Path)
     extraction.add_argument("--payload-out", type=Path, help="Write only a fully accepted payload")
+    best = commands.add_parser(
+        "best-effort", help="Caller-shaped review data with per-field scores"
+    )
+    best.add_argument("--document", type=Path, required=True, help="PDF or single PNG/JPEG")
+    contract = best.add_mutually_exclusive_group(required=True)
+    contract.add_argument("--schema", type=Path)
+    contract.add_argument("--template", type=Path)
+    best.add_argument("--model-dir", type=Path, help="Enable optional local GLiNER2")
+    best.add_argument("--out", type=Path, required=True)
     suggestion = commands.add_parser("suggest", help="Experimental local GLiNER2 scalar candidates")
     suggestion.add_argument(
         "--result", type=Path, required=True, help="Existing extraction result JSON"
@@ -33,6 +42,20 @@ def main():
         uvicorn.run("docjson.api:app", host=args.host, port=args.port, access_log=False)
         return
     try:
+        if args.command == "best-effort":
+            from .best_effort import request_schema
+
+            path = args.schema or args.template
+            if path.stat().st_size > MAX_SCHEMA_BYTES:
+                raise SchemaError("Schema/template exceeds 128 KiB")
+            value = json.loads(path.read_text(encoding="utf-8-sig"))
+            schema = request_schema(**{"schema" if args.schema else "template": value})
+            result = run_isolated(args.document, schema, best_effort=True, model_dir=args.model_dir)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(
+                json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+            )
+            return  # Command success means a completed candidate response, never approval.
         if args.schema.stat().st_size > MAX_SCHEMA_BYTES:
             raise SchemaError("Schema exceeds 128 KiB")
         schema = compile_schema(json.loads(args.schema.read_text(encoding="utf-8")))

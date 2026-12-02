@@ -35,3 +35,9 @@ The [original implementation backlog](superpowers/plans/2026-12-02-document-extr
 - [Benchmark GLiNER2 semantic extraction against the label baseline](https://github.com/AndrewGodlewsky/OCR-capability/issues/3)
 - [Build a source-linked human review and correction workflow](https://github.com/AndrewGodlewsky/OCR-capability/issues/4)
 - [Production readiness: durable jobs, isolation, operations and distribution review](https://github.com/AndrewGodlewsky/OCR-capability/issues/5)
+
+## Best-effort and calibration follow-on
+
+Caller-shaped schema/template responses, raw field scores, conflicts/alternatives and direct image input are now implemented. Calibrated probabilities are not. Next collect labeled predictions on a separate calibration split, define critical-field costs, measure precision/coverage by field family and provider, and test once on supplier/layout holdouts. Preserve score version/provenance and monitor drift. Array completeness still requires the layout/table work; a high scalar score cannot approve a transaction.
+
+Tracking: [Per-field calibration and caller thresholds](https://github.com/AndrewGodlewsky/OCR-capability/issues/6).

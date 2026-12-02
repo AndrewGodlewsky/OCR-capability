@@ -72,7 +72,7 @@ def evidence(page, start, end, method):
     }
 
 
-def extract(document, schema):
+def extract(document, schema, *, collect_candidates=False):
     issues = list(document.issues)
     if any(page.engine == "rapidocr" for page in document.pages):
         issues.append(
@@ -83,6 +83,7 @@ def extract(document, schema):
             }
         )
     sources = {}
+    field_candidates = []
 
     def issue(path, code, message):
         issues.append({"path": path, "code": code, "message": message})
@@ -122,6 +123,8 @@ def extract(document, schema):
                             )
                         )
                         break
+        if collect_candidates:
+            field_candidates.extend({"path": path, "evidence": ev} for _, ev in matches)
         if not matches:
             issue(path, "unresolved", "No explicit labeled value found")
             return None
@@ -239,10 +242,13 @@ def extract(document, schema):
         for part in err.absolute_path:
             path = pointer(path, part)
         issue(path, "schema_validation", err.message)
-    return {
+    result = {
         "status": "needs_review" if issues else "accepted",
         "payload": None if issues else candidate,
         "candidate": candidate,
         "evidence": sources,
         "issues": issues,
     }
+    if collect_candidates:
+        result["field_candidates"] = field_candidates
+    return result

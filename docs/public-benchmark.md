@@ -123,6 +123,8 @@ The original `D003` decision deferred stronger layout processing until evidence 
 
 ## Reproduce
 
+This report measures historical extraction code. Later best-effort work intentionally changes the source hash. Use commit `0247487` in a separate checkout for the original commands below; do not disable or rewrite the frozen-code guard. For example: `git worktree add --detach ../docjson-baseline 0247487`, then run from that checkout. Source assets/model weights are not shared automatically with a new checkout. The [best-effort extension](best-effort.md) has a separate response and a descriptive replay, not a replacement of this baseline.
+
 Source PDFs and raw recognized text are stored locally under ignored `artifacts/`; summaries, factual labels, source URLs and hashes are committed. Public access does not grant redistribution rights. One FileDone source declares CC0; other PDFs are not redistributed. Review the source-specific notes in [invoice research](research/public-invoices.md), [logistics research](research/public-logistics.md), and [complex-source research](research/public-complex.md).
 
 ```sh

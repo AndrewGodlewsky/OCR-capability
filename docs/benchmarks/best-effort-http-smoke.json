@@ -1,0 +1,31 @@
+{
+  "transport": "real HTTP against loopback Docker model profile",
+  "cases": [
+    {
+      "case": "template-pdf",
+      "status": "best_effort",
+      "model": "disabled",
+      "seconds": 0.008,
+      "schema_valid": true
+    },
+    {
+      "case": "model-pdf",
+      "status": "best_effort",
+      "model": "experimental_suggestions",
+      "seconds": 11.962,
+      "schema_valid": true
+    },
+    {
+      "case": "image",
+      "status": "best_effort",
+      "model": "disabled",
+      "seconds": 1.444,
+      "schema_valid": true
+    },
+    {
+      "case": "legacy-strict-pdf",
+      "status": "accepted",
+      "exact_truth": true
+    }
+  ]
+}

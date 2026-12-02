@@ -10,36 +10,90 @@
 <body>
 <header><h1>Seabird / Document extraction lab</h1><p>A self-hosted experiment in turning business documents into usable data.</p></header>
 <main>
-<p class="intro">Choose a PDF and describe the fields you need. The service reads it locally, builds a JSON candidate, and shows the source behind each value. Start with a fictional example, then try your own document.</p>
+<p class="intro">Choose a PDF or image and describe the fields you need. The service reads it locally, builds a JSON candidate, and shows the source behind each value. Start with a fictional example, then try your own document.</p>
 <div class="workspace">
 <section aria-labelledby="input-heading"><h2 id="input-heading">Document &amp; requested fields</h2>
 <div class="row"><select id="sample" aria-label="Example document"><option value="invoice">Invoice</option><option value="packing-list">Packing list</option><option value="shipping-document">Shipping document</option></select><select id="variant" aria-label="PDF type"><option value="native">Digital PDF</option><option value="scanned">Scanned PDF</option><option value="mixed">Mixed PDF</option></select><button id="load" class="secondary" type="button">Load example</button></div>
 <p id="sample-note" class="muted">Examples contain fictional data only.</p>
-<label for="pdf">PDF document</label><input id="pdf" type="file" accept="application/pdf,.pdf">
-<label for="schema-file">Load a schema file <span class="muted">(optional)</span></label><input id="schema-file" type="file" accept="application/json,.json">
-<label for="schema">JSON Schema</label><textarea id="schema" spellcheck="false" aria-describedby="schema-help"></textarea>
-<p id="schema-help" class="muted">Use clear field titles matching printed labels, or supply <code>x-labels</code> aliases. Complex layouts and missing values may need review.</p>
+<label for="mode">Response mode</label><select id="mode"><option value="strict">Strict acceptance checks</option><option value="best-effort">Best effort with field scores</option></select>
+<label for="pdf">PDF or image document</label><input id="pdf" type="file" accept="application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg">
+<label for="contract-kind">Input format</label><select id="contract-kind"><option value="schema">JSON Schema</option><option value="template">Example JSON template (best effort)</option></select>
+<label><input id="use-model" type="checkbox"> Include local model suggestions (best effort)</label><p class="muted">Model use requires server setup. Scores are uncalibrated, not probabilities of correctness.</p>
+<label for="schema-file">Load a JSON file <span class="muted">(optional)</span></label><input id="schema-file" type="file" accept="application/json,.json">
+<label for="schema">Requested JSON</label><textarea id="schema" spellcheck="false" aria-describedby="schema-help"></textarea>
+<p id="schema-help" class="muted">Use clear field titles matching printed labels, or supply <code>x-labels</code> aliases. Templates use example values only to define types; use one object as an array prototype. Null means an unknown string. Complex layouts and missing values may need review.</p>
 <details><summary>Connection settings</summary><label for="token">API token, if configured</label><input id="token" type="password" autocomplete="off"><p class="muted">Used for this page only; not saved in browser storage.</p></details>
 <p><button id="run" type="button">Extract document</button></p>
 </section>
 <section aria-labelledby="output-heading"><h2 id="output-heading">Result &amp; source evidence</h2><p id="status" class="status" role="status" aria-live="polite">Ready for a document</p><p id="meta" class="muted">Nothing is uploaded until you select Extract document.</p><ul id="issues"></ul><pre id="payload">Your result will appear here.</pre>
-<div class="row"><button id="download" class="secondary" disabled>Download full result</button><button id="payload-download" class="secondary" hidden>Download accepted JSON</button></div>
+<div class="row"><button id="download" class="secondary" disabled>Download full result</button><button id="data-download" class="secondary" hidden>Download unapproved data</button><button id="payload-download" class="secondary" hidden>Download accepted JSON</button></div>
+<details><summary>Field scores, alternatives and structure</summary><p class="muted">Best-effort mode preserves your data shape. Missing scores mean unknown confidence. Table completeness is unverified even when individual values have high scores.</p><pre id="field-metadata">Available in best-effort mode.</pre></details>
 <details><summary>Evidence for each field</summary><p class="muted">Page numbers refer to the uploaded PDF. Coordinates and exact text offsets are included in the full result.</p><div style="overflow:auto"><table class="evidence"><thead><tr><th>Field</th><th>Page</th><th>Source text</th></tr></thead><tbody id="evidence"></tbody></table></div></details>
 <details><summary>Recognized page text</summary><pre id="pages">No document processed.</pre></details>
 </section></div>
 <footer>This is a spike, not a production approval system. “Accepted” means the implemented checks passed; it does not certify every fact. Documents are processed in temporary storage. Review results before using them for business decisions.</footer>
 </main>
 <script>
-const byId=id=>document.getElementById(id);let sampleFile=null,lastResult=null,inputVersion=0;
+const byId=id=>document.getElementById(id);let sampleFile=null,lastResult=null,inputVersion=0,pendingLoad=false;
 const headers=()=>byId('token').value?{'Authorization':'Bearer '+byId('token').value}:{};
 function status(text,kind=''){byId('status').textContent=text;byId('status').className='status '+kind;}
-function resetResult(){inputVersion++;lastResult=null;byId('download').disabled=true;byId('payload-download').hidden=true;byId('issues').replaceChildren();byId('evidence').replaceChildren();byId('payload').textContent='Extract the current inputs to see a result.';byId('pages').textContent='';byId('meta').textContent='Previous results cleared because inputs changed.';}
+function resetResult(){inputVersion++;pendingLoad=false;byId('data-download').hidden=true;byId('field-metadata').textContent='Available in best-effort mode.';lastResult=null;byId('download').disabled=true;byId('payload-download').hidden=true;byId('issues').replaceChildren();byId('evidence').replaceChildren();byId('payload').textContent='Extract the current inputs to see a result.';byId('pages').textContent='';byId('meta').textContent='Previous results cleared because inputs changed.';}
 async function checkedFetch(url,options={}){const res=await fetch(url,{...options,headers:{...headers(),...options.headers}});if(!res.ok){let message='Request failed ('+res.status+')';try{message=JSON.stringify((await res.json()).detail);}catch{}throw new Error(message);}return res;}
-byId('load').onclick=async()=>{resetResult();try{const name=byId('sample').value,v=byId('variant').value;const [schema,pdf]=await Promise.all([checkedFetch('/v1/examples/'+name+'/schema'),checkedFetch('/v1/examples/'+name+'/'+v)]);byId('schema').value=JSON.stringify(await schema.json(),null,2);sampleFile=new File([await pdf.blob()],name+'-'+v+'.pdf',{type:'application/pdf'});byId('pdf').value='';byId('sample-note').textContent='Selected: '+sampleFile.name;status('Example loaded');}catch(e){status(e.message,'review');}};
+byId('load').onclick=async()=>{
+  resetResult();const loadVersion=inputVersion;pendingLoad=true;
+  try{
+    const name=byId('sample').value,v=byId('variant').value;
+    const [schema,pdf]=await Promise.all([checkedFetch('/v1/examples/'+name+'/schema'),checkedFetch('/v1/examples/'+name+'/'+v)]);
+    const [value,blob]=await Promise.all([schema.json(),pdf.blob()]);
+    if(loadVersion!==inputVersion)return;
+    resetResult();byId('contract-kind').value='schema';byId('schema').value=JSON.stringify(value,null,2);
+    sampleFile=new File([blob],name+'-'+v+'.pdf',{type:'application/pdf'});byId('pdf').value='';
+    byId('sample-note').textContent='Selected: '+sampleFile.name;status('Example loaded');
+  }catch(e){if(loadVersion===inputVersion)status(e.message,'review');}
+  finally{if(loadVersion===inputVersion)pendingLoad=false;}
+};
 byId('pdf').onchange=()=>{resetResult();status('Document changed; extract again');sampleFile=null;byId('sample-note').textContent=byId('pdf').files[0]?.name||'Choose a PDF.';};
 byId('schema').oninput=()=>{resetResult();status('Schema changed; extract again');};
-byId('schema-file').onchange=async()=>{resetResult();status('Schema changed; extract again');const file=byId('schema-file').files[0];if(file)byId('schema').value=await file.text();};
-byId('run').onclick=async()=>{resetResult();const runVersion=inputVersion;byId('run').disabled=true;byId('download').disabled=true;byId('payload-download').hidden=true;byId('issues').replaceChildren();byId('evidence').replaceChildren();byId('payload').textContent='';byId('pages').textContent='';try{const pdf=byId('pdf').files[0]||sampleFile;if(!pdf)throw new Error('Choose a PDF or load an example first.');JSON.parse(byId('schema').value);const body=new FormData();body.append('pdf',pdf);body.append('schema',byId('schema').value);status('Reading document locally…');byId('meta').textContent='Scanned documents can take longer. Maximum processing time is five minutes.';const result=await (await checkedFetch('/v1/extract',{method:'POST',body})).json();if(runVersion!==inputVersion)return;lastResult=result;const accepted=lastResult.status==='accepted';status(accepted?'Accepted by spike checks':'Needs review',accepted?'accepted':'review');byId('meta').textContent=lastResult.metadata.page_count+' page(s) · '+lastResult.metadata.seconds+' seconds · CPU · '+(accepted?'Schema-valid payload below.':'Candidate below; no accepted payload was published.');byId('payload').textContent=JSON.stringify(accepted?lastResult.payload:lastResult.candidate,null,2);for(const issue of lastResult.issues){const li=document.createElement('li');li.textContent=(issue.path||'Document')+': '+issue.message;byId('issues').append(li);}for(const [path,ev] of Object.entries(lastResult.evidence)){const tr=document.createElement('tr');for(const value of [path,ev.page,ev.text]){const td=document.createElement('td');td.textContent=value;tr.append(td);}byId('evidence').append(tr);}byId('pages').textContent=lastResult.pages.map(p=>'Page '+p.number+' ('+p.engine+')\n'+p.text).join('\n\n');byId('download').disabled=false;byId('payload-download').hidden=!accepted;}catch(e){status(e.message,'review');byId('meta').textContent='No result was published.';}finally{byId('run').disabled=false;}};
+byId('schema-file').onchange=async()=>{
+  resetResult();const loadVersion=inputVersion,file=byId('schema-file').files[0];
+  if(!file)return;
+  pendingLoad=true;status('Loading requested fields...');
+  try{const text=await file.text();if(loadVersion!==inputVersion)return;resetResult();byId('schema').value=text;status('Requested fields loaded');}
+  catch(e){if(loadVersion===inputVersion)status(e.message,'review');}
+  finally{if(loadVersion===inputVersion)pendingLoad=false;}
+};
+byId('mode').onchange=()=>{resetResult();status('Mode changed; extract again');};
+byId('contract-kind').onchange=()=>{if(byId('contract-kind').value==='template')byId('mode').value='best-effort';resetResult();status('Input format changed; extract again');};
+byId('use-model').onchange=()=>{if(byId('use-model').checked)byId('mode').value='best-effort';resetResult();status('Model setting changed; extract again');};
+byId('run').onclick=async()=>{
+  if(pendingLoad){status('Inputs are still loading; wait before extracting','review');return;}
+  resetResult();const runVersion=inputVersion;byId('run').disabled=true;
+  try{
+    const upload=byId('pdf').files[0]||sampleFile;
+    if(!upload)throw new Error('Choose a document or load an example first.');
+    const best=byId('mode').value==='best-effort';
+    const contract=byId('contract-kind').value||'schema';
+    if(!best&&contract==='template')throw new Error('Example templates require best-effort mode.');
+    if(!best&&byId('use-model').checked)throw new Error('Model suggestions require best-effort mode.');
+    JSON.parse(byId('schema').value);
+    const body=new FormData();body.append(best?'document':'pdf',upload);body.append(best?contract:'schema',byId('schema').value);
+    if(best)body.append('use_model',byId('use-model').checked?'true':'false');
+    status('Reading document locally...');byId('meta').textContent='Maximum processing time is five minutes.';
+    const result=await (await checkedFetch(best?'/v1/extract-best-effort':'/v1/extract',{method:'POST',body})).json();
+    if(runVersion!==inputVersion)return;
+    lastResult=result;const accepted=result.status==='accepted',isBest=result.status==='best_effort';
+    status(isBest?'Best effort: unapproved values':accepted?'Accepted by spike checks':'Needs review',accepted?'accepted':'review');
+    byId('meta').textContent=result.metadata.page_count+' page(s) / '+result.metadata.seconds+' seconds / CPU / '+(isBest?'Model: '+result.model.status+'. Schema valid: '+result.validation.valid+'. Scores are not probabilities.':accepted?'Schema-valid payload below.':'Candidate below; no accepted payload was published.');
+    byId('payload').textContent=JSON.stringify(isBest?result.data:accepted?result.payload:result.candidate,null,2);
+    for(const issue of result.issues){const li=document.createElement('li');li.textContent=(issue.path||'Document')+': '+issue.message;byId('issues').append(li);}
+    const evidence=isBest?Object.fromEntries(Object.entries(result.fields).filter(([,v])=>v.evidence).map(([p,v])=>[p,v.evidence])):result.evidence;
+    for(const [path,ev] of Object.entries(evidence)){const tr=document.createElement('tr');for(const value of [path,ev.page,ev.text]){const td=document.createElement('td');td.textContent=value;tr.append(td);}byId('evidence').append(tr);}
+    if(isBest)byId('field-metadata').textContent=JSON.stringify({fields:result.fields,containers:result.containers,validation:result.validation},null,2);
+    byId('pages').textContent=result.pages.map(p=>'Page '+p.number+' ('+p.engine+')\n'+p.text).join('\n\n');
+    byId('download').disabled=false;byId('payload-download').hidden=!accepted;byId('data-download').hidden=!isBest;
+  }catch(e){status(e.message,'review');byId('meta').textContent='No result was published.';}finally{byId('run').disabled=false;}
+};
 function download(value,name){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+byId('data-download').onclick=()=>download(lastResult.data,'unapproved-data.json');
 byId('download').onclick=()=>download(lastResult,'extraction-result.json');byId('payload-download').onclick=()=>download(lastResult.payload,'accepted-payload.json');
 </script></body></html>

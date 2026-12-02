@@ -24,6 +24,12 @@ The important distinction is between reading words and knowing which business fi
 
 GLiNER2 may help propose answers for a reviewer. On the same 61 header fields, it selected 25 correct values versus seven for the simple method. That improvement came with many more wrong answers, and this experiment did not use it to reconstruct tables. It remains an optional component, not a complete document-processing solution.
 
+## New option: caller-defined fields and review candidates
+
+The spike now accepts either a JSON Schema or an example JSON template, including custom names and nested objects within its supported limits. It returns the best available values alongside field scores, alternatives and source evidence. Application developers can set their own thresholds. Missing values and uncertain table completeness remain visible.
+
+These are raw model scores, not measured probabilities. In a replay of the known public examples, a 0.99 cutoff still selected 19 wrong values out of 40. Excluding detected conflicts left one wrong out of 15, at much lower coverage. The new response gives consumers control and better review information; it does not repair the extraction weaknesses or establish an automatic-approval threshold. [Details and examples](best-effort.md).
+
 ## Recommended next investment
 
 Continue with a bounded second experiment focused on document layout and complete table rows. Compare a locally hosted layout/table tool, improve the association between labels and values, and add a practical source-page review/correction workflow. Keep the current benchmark as a regression check and record every failure.

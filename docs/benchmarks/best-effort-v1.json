@@ -1,0 +1,797 @@
+{
+  "experiment": "best-effort-v1 replay of previously observed outputs",
+  "is_calibration": false,
+  "new_model_inference": false,
+  "proposal_threshold": 0.5,
+  "saved_overlap_score_policy": "first",
+  "replay_limits": "Saved outputs cannot recover higher overlap scores or conflicting label alternatives discarded by the old adapter; fresh best-effort jobs preserve them.",
+  "projection_code_sha256": "913a2618930aa6138337a295f4f8cbf55c0aa8bc3550778e00eed93fb7ffe4a4",
+  "inputs": [
+    {
+      "path": "bench/frozen.json",
+      "sha256": "7580914767df94ac35298376e479e612f7e53fdac08a73e914b8981838a5ba43"
+    },
+    {
+      "path": "bench/variants-v2-frozen.json",
+      "sha256": "534188085af158a9512030efb4ea3c36c16873256af8c7a56f053c5434cf45a0"
+    },
+    {
+      "path": "docs/benchmarks/public-baseline.json",
+      "sha256": "fea639d0e1dcc7cd5fa7ba2239d8af1afb2c464d1e9c5aeb02bcb42e1e06628e"
+    },
+    {
+      "path": "docs/benchmarks/variants-baseline.json",
+      "sha256": "b2a34e91f0a43a4aa2b09f20fc941046a5988dba8a4a2613a24b46cef54c9bee"
+    },
+    {
+      "path": "docs/benchmarks/model-comparison.json",
+      "sha256": "a3746f788207ba78c6234d3bc800f33fda61e1207ac810f4040a321cf36c538a"
+    }
+  ],
+  "raw_inputs": [
+    {
+      "path": "artifacts/benchmark/results/8c449941f4054fd38895c734d095346b/invoice-examplepdf.json",
+      "sha256": "0dce8efe124564d662c65afefe950f4f4f9b832132a7c5698c7e298156aba4ff"
+    },
+    {
+      "path": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/invoice-examplepdf.json",
+      "sha256": "7bd56c6a2d3501db59b3a775d3b83a563fe69c6709fb067f8c915330a312df5e"
+    },
+    {
+      "path": "artifacts/benchmark/results/8c449941f4054fd38895c734d095346b/invoice-sliced.json",
+      "sha256": "dc7869053c948a51b97a2e34e59bb02eaf517311f5ce7eebad449f2146ccc24d"
+    },
+    {
+      "path": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/invoice-sliced.json",
+      "sha256": "be581946654d39c08a1219f8d38cbc9e0ba0e9a02b35f798de5165fc6783f6bc"
+    },
+    {
+      "path": "artifacts/benchmark/results/8c449941f4054fd38895c734d095346b/invoice-tcpdf.json",
+      "sha256": "68c16498d587b4e9d0fa267bf4e8a6dc856d0fc9ee77596a5a5eeebc40543871"
+    },
+    {
+      "path": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/invoice-tcpdf.json",
+      "sha256": "2e80da121b2f4a64570fdc5096a69f20973ec869d8576a2e738096f2db9474ab"
+    },
+    {
+      "path": "artifacts/benchmark/results/8c449941f4054fd38895c734d095346b/invoice-sectiontotal.json",
+      "sha256": "2ece44965711c7466e4b5f1c83aaf9d1b4c9360e4e48f45cd0ed4a997879a604"
+    },
+    {
+      "path": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/invoice-sectiontotal.json",
+      "sha256": "94daf96c79f3d554582842b30f41c07998ea705155daf829e01467eaadacb080"
+    },
+    {
+      "path": "artifacts/benchmark/results/8c449941f4054fd38895c734d095346b/logistics-ovrseas-bill.json",
+      "sha256": "2289fc6ed8ceaf0a09f405e65b4f32154c97f35d1e6dbb63a7525b985366b32b"
+    },
+    {
+      "path": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/logistics-ovrseas-bill.json",
+      "sha256": "790c61f4a1bd9b475881a2d284505ec0bf01e52d297c22c91d00b28e6f3d9302"
+    },
+    {
+      "path": "artifacts/benchmark/results/8c449941f4054fd38895c734d095346b/logistics-exportdoc-packing.json",
+      "sha256": "8a12b7df48432b0322739cfc262fdd93cdb479708daba7560abf1f49c3fb4f4c"
+    },
+    {
+      "path": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/logistics-exportdoc-packing.json",
+      "sha256": "794627c4b8aa395a44207c27d76b73d80d5148e7c2496a11392e7d6d6d7dc18f"
+    },
+    {
+      "path": "artifacts/benchmark/results/8c449941f4054fd38895c734d095346b/complex-filedone-scan.json",
+      "sha256": "960a4bca4cd532a1c00f77595be6897bb802bd7c231d0804da28868a1640b534"
+    },
+    {
+      "path": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/complex-filedone-scan.json",
+      "sha256": "572f8a27d6f255edc14666fdf40a1001f6502a37296a7a1a65dead7d376198af"
+    },
+    {
+      "path": "artifacts/benchmark/results/8c449941f4054fd38895c734d095346b/complex-parseur-stamped.json",
+      "sha256": "a194051d397c4f8af88b4e74a8c7ac1fb8f6dc7d8c5f425a2aca0fa99732ffd8"
+    },
+    {
+      "path": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/complex-parseur-stamped.json",
+      "sha256": "4107911a2a3558dafce1a9197329cf4b162bebc4db7ab5a0773ad16d1808955f"
+    },
+    {
+      "path": "artifacts/benchmark/results/8c449941f4054fd38895c734d095346b/complex-german-duplicate.json",
+      "sha256": "2d3027ddc1e95e7abc0b83950638ae5bd9b829dbf04bab6e1ea7acf5c34af1c9"
+    },
+    {
+      "path": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/complex-german-duplicate.json",
+      "sha256": "7d5e23a8b3ec62cc5a84737d213ae9f46eff59ccf473c19d403137401e94b14e"
+    },
+    {
+      "path": "artifacts/benchmark/results/cef1c8f2e2004d0ca0409ee8c8856545/complex-epa-redacted--page2.json",
+      "sha256": "f268c0b0516c0576358996649df47638c54f80b5baf0da696d39fdd86d67ae67"
+    },
+    {
+      "path": "artifacts/benchmark/model/89c90fb77d274d8fab586d011c5b334d/complex-epa-redacted--page2.json",
+      "sha256": "b5501b380bfce05c017ea4cc75983f793d0500270c5683ce16b346ec3d7ec5db"
+    }
+  ],
+  "scalar_fields": 61,
+  "approved_documents": 0,
+  "thresholds": [
+    {
+      "threshold": 0,
+      "require_unambiguous": false,
+      "requested": 61,
+      "selected": 59,
+      "correct": 25,
+      "wrong": 34,
+      "coverage": 0.9672131147540983,
+      "precision": 0.423728813559322
+    },
+    {
+      "threshold": 0.5,
+      "require_unambiguous": false,
+      "requested": 61,
+      "selected": 59,
+      "correct": 25,
+      "wrong": 34,
+      "coverage": 0.9672131147540983,
+      "precision": 0.423728813559322
+    },
+    {
+      "threshold": 0.8,
+      "require_unambiguous": false,
+      "requested": 61,
+      "selected": 56,
+      "correct": 24,
+      "wrong": 32,
+      "coverage": 0.9180327868852459,
+      "precision": 0.42857142857142855
+    },
+    {
+      "threshold": 0.9,
+      "require_unambiguous": false,
+      "requested": 61,
+      "selected": 54,
+      "correct": 23,
+      "wrong": 31,
+      "coverage": 0.8852459016393442,
+      "precision": 0.42592592592592593
+    },
+    {
+      "threshold": 0.95,
+      "require_unambiguous": false,
+      "requested": 61,
+      "selected": 51,
+      "correct": 22,
+      "wrong": 29,
+      "coverage": 0.8360655737704918,
+      "precision": 0.43137254901960786
+    },
+    {
+      "threshold": 0.99,
+      "require_unambiguous": false,
+      "requested": 61,
+      "selected": 40,
+      "correct": 21,
+      "wrong": 19,
+      "coverage": 0.6557377049180327,
+      "precision": 0.525
+    },
+    {
+      "threshold": 0,
+      "require_unambiguous": true,
+      "requested": 61,
+      "selected": 20,
+      "correct": 17,
+      "wrong": 3,
+      "coverage": 0.32786885245901637,
+      "precision": 0.85
+    },
+    {
+      "threshold": 0.5,
+      "require_unambiguous": true,
+      "requested": 61,
+      "selected": 20,
+      "correct": 17,
+      "wrong": 3,
+      "coverage": 0.32786885245901637,
+      "precision": 0.85
+    },
+    {
+      "threshold": 0.8,
+      "require_unambiguous": true,
+      "requested": 61,
+      "selected": 18,
+      "correct": 16,
+      "wrong": 2,
+      "coverage": 0.29508196721311475,
+      "precision": 0.8888888888888888
+    },
+    {
+      "threshold": 0.9,
+      "require_unambiguous": true,
+      "requested": 61,
+      "selected": 18,
+      "correct": 16,
+      "wrong": 2,
+      "coverage": 0.29508196721311475,
+      "precision": 0.8888888888888888
+    },
+    {
+      "threshold": 0.95,
+      "require_unambiguous": true,
+      "requested": 61,
+      "selected": 17,
+      "correct": 15,
+      "wrong": 2,
+      "coverage": 0.2786885245901639,
+      "precision": 0.8823529411764706
+    },
+    {
+      "threshold": 0.99,
+      "require_unambiguous": true,
+      "requested": 61,
+      "selected": 15,
+      "correct": 14,
+      "wrong": 1,
+      "coverage": 0.2459016393442623,
+      "precision": 0.9333333333333333
+    }
+  ],
+  "cases": [
+    {
+      "id": "invoice-examplepdf",
+      "schema_valid": true,
+      "fields": [
+        {
+          "id": "invoice-examplepdf",
+          "path": "/due_date",
+          "score": 0.9999741315841675,
+          "status": "ambiguous",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-examplepdf",
+          "path": "/invoice_date",
+          "score": 0.9844796061515808,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 1
+        },
+        {
+          "id": "invoice-examplepdf",
+          "path": "/invoice_number",
+          "score": 1.0,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-examplepdf",
+          "path": "/subtotal",
+          "score": 0.9999973773956299,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-examplepdf",
+          "path": "/tax",
+          "score": 0.7684577703475952,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-examplepdf",
+          "path": "/terms",
+          "score": 0.9883190393447876,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-examplepdf",
+          "path": "/total_due",
+          "score": 0.9974274039268494,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        }
+      ],
+      "approved": false
+    },
+    {
+      "id": "invoice-sliced",
+      "schema_valid": false,
+      "fields": [
+        {
+          "id": "invoice-sliced",
+          "path": "/due_date",
+          "score": 1.0,
+          "status": "found",
+          "correct": false,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-sliced",
+          "path": "/invoice_date",
+          "score": 0.9999948740005493,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 1
+        },
+        {
+          "id": "invoice-sliced",
+          "path": "/invoice_number",
+          "score": 0.9999983310699463,
+          "status": "ambiguous",
+          "correct": true,
+          "alternatives": 1
+        },
+        {
+          "id": "invoice-sliced",
+          "path": "/order_number",
+          "score": 0.9936925172805786,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-sliced",
+          "path": "/tax",
+          "score": 0.9458532333374023,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-sliced",
+          "path": "/total_due",
+          "score": 0.9999992847442627,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        }
+      ],
+      "approved": false
+    },
+    {
+      "id": "invoice-tcpdf",
+      "schema_valid": false,
+      "fields": [
+        {
+          "id": "invoice-tcpdf",
+          "path": "/delivery_date",
+          "score": 1.0,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-tcpdf",
+          "path": "/grand_total",
+          "score": 1.0,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-tcpdf",
+          "path": "/invoice_date",
+          "score": 0.9935471415519714,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-tcpdf",
+          "path": "/invoice_number",
+          "score": 1.0,
+          "status": "ambiguous",
+          "correct": true,
+          "alternatives": 3
+        },
+        {
+          "id": "invoice-tcpdf",
+          "path": "/order_reference",
+          "score": 0.8333622217178345,
+          "status": "ambiguous",
+          "correct": true,
+          "alternatives": 2
+        },
+        {
+          "id": "invoice-tcpdf",
+          "path": "/project",
+          "score": 0.9999998807907104,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 2
+        }
+      ],
+      "approved": false
+    },
+    {
+      "id": "invoice-sectiontotal",
+      "schema_valid": false,
+      "fields": [
+        {
+          "id": "invoice-sectiontotal",
+          "path": "/company_registration",
+          "score": 0.9994713664054871,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-sectiontotal",
+          "path": "/due_date",
+          "score": 0.9999997615814209,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-sectiontotal",
+          "path": "/invoice_date",
+          "score": 0.9863392114639282,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 1
+        },
+        {
+          "id": "invoice-sectiontotal",
+          "path": "/invoice_number",
+          "score": 1.0,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 1
+        },
+        {
+          "id": "invoice-sectiontotal",
+          "path": "/total",
+          "score": null,
+          "status": "missing",
+          "correct": false,
+          "alternatives": 0
+        },
+        {
+          "id": "invoice-sectiontotal",
+          "path": "/vat_total",
+          "score": 0.9932112097740173,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        }
+      ],
+      "approved": false
+    },
+    {
+      "id": "logistics-ovrseas-bill",
+      "schema_valid": false,
+      "fields": [
+        {
+          "id": "logistics-ovrseas-bill",
+          "path": "/bill_number",
+          "score": 0.9836351871490479,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 3
+        },
+        {
+          "id": "logistics-ovrseas-bill",
+          "path": "/consignee",
+          "score": 0.9998406171798706,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 3
+        },
+        {
+          "id": "logistics-ovrseas-bill",
+          "path": "/freight_charges",
+          "score": 0.9997195601463318,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 0
+        },
+        {
+          "id": "logistics-ovrseas-bill",
+          "path": "/port_of_loading",
+          "score": 0.9993939399719238,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 4
+        },
+        {
+          "id": "logistics-ovrseas-bill",
+          "path": "/shipper",
+          "score": 0.9998307228088379,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 5
+        },
+        {
+          "id": "logistics-ovrseas-bill",
+          "path": "/vessel",
+          "score": 0.9997814297676086,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 2
+        }
+      ],
+      "approved": false
+    },
+    {
+      "id": "logistics-exportdoc-packing",
+      "schema_valid": false,
+      "fields": [
+        {
+          "id": "logistics-exportdoc-packing",
+          "path": "/buyer",
+          "score": 0.9261435270309448,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 0
+        },
+        {
+          "id": "logistics-exportdoc-packing",
+          "path": "/date",
+          "score": 1.0,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "logistics-exportdoc-packing",
+          "path": "/document_number",
+          "score": 0.9999998807907104,
+          "status": "ambiguous",
+          "correct": true,
+          "alternatives": 1
+        },
+        {
+          "id": "logistics-exportdoc-packing",
+          "path": "/incoterm",
+          "score": 0.7034666538238525,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 3
+        },
+        {
+          "id": "logistics-exportdoc-packing",
+          "path": "/port_of_destination",
+          "score": 0.8785658478736877,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 3
+        },
+        {
+          "id": "logistics-exportdoc-packing",
+          "path": "/seller",
+          "score": 0.971718430519104,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 0
+        }
+      ],
+      "approved": false
+    },
+    {
+      "id": "complex-filedone-scan",
+      "schema_valid": false,
+      "fields": [
+        {
+          "id": "complex-filedone-scan",
+          "path": "/due_date",
+          "score": 0.9973002076148987,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 1
+        },
+        {
+          "id": "complex-filedone-scan",
+          "path": "/invoice_date",
+          "score": 0.9781866669654846,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 1
+        },
+        {
+          "id": "complex-filedone-scan",
+          "path": "/invoice_number",
+          "score": 0.9657283425331116,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 2
+        },
+        {
+          "id": "complex-filedone-scan",
+          "path": "/order_reference",
+          "score": 0.9945361614227295,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "complex-filedone-scan",
+          "path": "/subtotal",
+          "score": 0.9348925948143005,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 2
+        },
+        {
+          "id": "complex-filedone-scan",
+          "path": "/total_due",
+          "score": 0.9999436140060425,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 0
+        }
+      ],
+      "approved": false
+    },
+    {
+      "id": "complex-parseur-stamped",
+      "schema_valid": false,
+      "fields": [
+        {
+          "id": "complex-parseur-stamped",
+          "path": "/customer_number",
+          "score": 0.9946152567863464,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 5
+        },
+        {
+          "id": "complex-parseur-stamped",
+          "path": "/delivery_date",
+          "score": 0.9991831183433533,
+          "status": "ambiguous",
+          "correct": true,
+          "alternatives": 3
+        },
+        {
+          "id": "complex-parseur-stamped",
+          "path": "/delivery_note",
+          "score": 0.9984642267227173,
+          "status": "ambiguous",
+          "correct": true,
+          "alternatives": 8
+        },
+        {
+          "id": "complex-parseur-stamped",
+          "path": "/invoice_date",
+          "score": 1.0,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 7
+        },
+        {
+          "id": "complex-parseur-stamped",
+          "path": "/invoice_number",
+          "score": 0.957290768623352,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 8
+        },
+        {
+          "id": "complex-parseur-stamped",
+          "path": "/order_number",
+          "score": 0.9959449172019958,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 13
+        },
+        {
+          "id": "complex-parseur-stamped",
+          "path": "/total_amount",
+          "score": 0.9907367825508118,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 14
+        }
+      ],
+      "approved": false
+    },
+    {
+      "id": "complex-german-duplicate",
+      "schema_valid": true,
+      "fields": [
+        {
+          "id": "complex-german-duplicate",
+          "path": "/buyer",
+          "score": 0.9999765157699585,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 2
+        },
+        {
+          "id": "complex-german-duplicate",
+          "path": "/due_date",
+          "score": 0.9999984502792358,
+          "status": "ambiguous",
+          "correct": true,
+          "alternatives": 1
+        },
+        {
+          "id": "complex-german-duplicate",
+          "path": "/invoice_date",
+          "score": 0.9859539866447449,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 1
+        },
+        {
+          "id": "complex-german-duplicate",
+          "path": "/invoice_number",
+          "score": 0.9999502897262573,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 4
+        },
+        {
+          "id": "complex-german-duplicate",
+          "path": "/invoice_total",
+          "score": 0.9917142987251282,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 4
+        },
+        {
+          "id": "complex-german-duplicate",
+          "path": "/seller",
+          "score": 0.960594892501831,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 4
+        },
+        {
+          "id": "complex-german-duplicate",
+          "path": "/subtotal",
+          "score": 0.9857542514801025,
+          "status": "found",
+          "correct": false,
+          "alternatives": 0
+        }
+      ],
+      "approved": false
+    },
+    {
+      "id": "complex-epa-redacted--page2",
+      "schema_valid": false,
+      "fields": [
+        {
+          "id": "complex-epa-redacted--page2",
+          "path": "/city",
+          "score": 0.9999998807907104,
+          "status": "found",
+          "correct": true,
+          "alternatives": 0
+        },
+        {
+          "id": "complex-epa-redacted--page2",
+          "path": "/commercial",
+          "score": null,
+          "status": "missing",
+          "correct": false,
+          "alternatives": 0
+        },
+        {
+          "id": "complex-epa-redacted--page2",
+          "path": "/service_date",
+          "score": 1.0,
+          "status": "ambiguous",
+          "correct": false,
+          "alternatives": 1
+        },
+        {
+          "id": "complex-epa-redacted--page2",
+          "path": "/state",
+          "score": 0.7212803959846497,
+          "status": "found",
+          "correct": false,
+          "alternatives": 0
+        }
+      ],
+      "approved": false
+    }
+  ]
+}

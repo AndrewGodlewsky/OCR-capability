@@ -49,3 +49,9 @@ Access logs are disabled and subprocess stdout/stderr are discarded to avoid doc
 | Model hash mismatch | Re-provision the pinned bundle explicitly; never fetch weights during a request |
 
 Browser UI has not been manually verified through UI automation. HTTP routes and application behavior are tested; perform the README walkthrough in your own browser before presenting.
+
+## Best-effort model-enabled service
+
+After explicit model provisioning, run `docker compose -f compose.yaml -f compose.model.yaml up --build -d`. The overlay builds the CPU model stage, mounts the local bundle read-only at `/models`, sets `DOCJSON_MODEL_DIR`, and allows 6 GB RAM. It retains the base loopback port, process/resource limits and temporary-storage policy. `use_model=true` is per request; absent server configuration returns 503. Default Compose remains the 4 GB baseline profile.
+
+Best-effort supports direct PNG/JPEG OCR as well as PDFs; uploaded files stay under parent-owned request/job cleanup. No converted image file survives a killed child because no image-to-PDF file is created. Caught model exceptions/budget checks can return baseline candidates; a killed/timed-out whole job cannot. [Full contract and score limitations](best-effort.md).

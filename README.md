@@ -23,6 +23,19 @@ docker compose logs --tail 30
 docker compose down
 ```
 
+## Try caller-shaped best-effort results
+
+Select **Best effort with field scores** on the upload page. Supply a JSON Schema or choose **Example JSON template**. PDFs and single PNG/JPEG images are supported. The response preserves your requested fields and adds separate scores, alternatives and evidence. Missing values are null; table completeness remains unverified.
+
+For local model scores, provision weights and start the optional profile:
+
+```sh
+uv run --extra gliner python scripts/download_model.py
+docker compose -f compose.yaml -f compose.model.yaml up --build -d
+```
+
+Then check **Include local model suggestions**. Without model inference, valid baseline values remain available with unknown numerical confidence. Scores are uncalibrated: `0.99` does not mean 99% correctness. See [contract, client thresholds and examples](docs/best-effort.md).
+
 ## Run without Docker
 
 Install [uv](https://docs.astral.sh/uv/), then:

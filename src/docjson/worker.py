@@ -35,16 +35,25 @@ def execute(command, timeout=300):
             raise WorkerError("Extraction worker failed")
 
 
-def run_isolated(pdf: Path, schema: dict, timeout=300):
+def run_isolated(pdf: Path, schema: dict, timeout=300, *, best_effort=False, model_dir=None):
     with tempfile.TemporaryDirectory(prefix="docjson-job-") as folder:
         root = Path(folder)
         request = root / "schema.json"
         output = root / "result.json"
         request.write_text(json.dumps(schema), encoding="utf-8")
-        execute(
-            [sys.executable, "-m", "docjson.worker", str(pdf.resolve()), str(request), str(output)],
-            timeout,
-        )
+        command = [
+            sys.executable,
+            "-m",
+            "docjson.worker",
+            str(pdf.resolve()),
+            str(request),
+            str(output),
+        ]
+        if best_effort:
+            command.append("--best-effort")
+            if model_dir is not None:
+                command.append(str(Path(model_dir).resolve()))
+        execute(command, timeout)
         if not output.exists():
             raise WorkerError("Extraction worker produced no result")
         result = json.loads(output.read_text(encoding="utf-8"))
@@ -65,9 +74,15 @@ def main():
     from .recognition import DocumentError
     from .schema import SchemaError
 
-    pdf, schema_path, out = map(Path, sys.argv[1:])
+    pdf, schema_path, out = map(Path, sys.argv[1:4])
     try:
-        result = run_pipeline(pdf, json.loads(schema_path.read_text(encoding="utf-8")))
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        if sys.argv[4:5] == ["--best-effort"]:
+            from .best_effort import run_best_effort
+
+            result = run_best_effort(pdf, schema, sys.argv[5] if len(sys.argv) > 5 else None)
+        else:
+            result = run_pipeline(pdf, schema)
     except (DocumentError, SchemaError) as exc:
         result = {"error": str(exc)}
     out.write_text(json.dumps(result, allow_nan=False), encoding="utf-8")

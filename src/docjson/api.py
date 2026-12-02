@@ -12,6 +12,7 @@ from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadF
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.concurrency import run_in_threadpool
 
+from .best_effort import request_schema
 from .recognition import MAX_PDF_BYTES, DocumentError
 from .schema import MAX_SCHEMA_BYTES, SchemaError, compile_schema
 from .worker import WorkerError, run_isolated
@@ -108,6 +109,40 @@ async def extract(
         raise HTTPException(
             422, str(exc) if not isinstance(exc, RecursionError) else "Schema nesting too deep"
         ) from exc
+    return await uploaded_result(pdf, parsed)
+
+
+@app.post("/v1/extract-best-effort", dependencies=[Depends(authorize)])
+async def best_effort(
+    document: Annotated[UploadFile, File()],
+    schema_text: Annotated[str | None, Form(alias="schema")] = None,
+    template: Annotated[str | None, Form()] = None,
+    use_model: Annotated[bool, Form()] = False,
+):
+    try:
+        if any(
+            v is not None and len(v.encode()) > MAX_SCHEMA_BYTES for v in (schema_text, template)
+        ):
+            raise SchemaError("Schema/template exceeds 128 KiB")
+        if (schema_text is None) == (template is None):
+            raise SchemaError("Supply exactly one schema or template")
+        parsed = request_schema(
+            schema=json.loads(schema_text) if schema_text is not None else None,
+            template=json.loads(template) if template is not None else None,
+        )
+    except (ValueError, RecursionError) as exc:
+        await document.close()
+        raise HTTPException(422, "Invalid schema/template: " + str(exc)) from exc
+    model_dir = os.environ.get("DOCJSON_MODEL_DIR") if use_model else None
+    if use_model and not model_dir:
+        await document.close()
+        raise HTTPException(
+            503, "Local model is not configured; set DOCJSON_MODEL_DIR on the server"
+        )
+    return await uploaded_result(document, parsed, best_effort=True, model_dir=model_dir)
+
+
+async def uploaded_result(pdf, parsed, **worker_options):
     if not slots.acquire(blocking=False):
         await pdf.close()
         raise HTTPException(
@@ -121,9 +156,9 @@ async def extract(
                 while chunk := await pdf.read(1024 * 1024):
                     size += len(chunk)
                     if size > MAX_PDF_BYTES:
-                        raise HTTPException(413, "PDF exceeds 25 MiB")
+                        raise HTTPException(413, "Document exceeds 25 MiB")
                     stream.write(chunk)
-            return await run_in_threadpool(run_isolated, path, parsed)
+            return await run_in_threadpool(run_isolated, path, parsed, **worker_options)
     except DocumentError as exc:
         raise HTTPException(422, str(exc)) from exc
     except WorkerError as exc:

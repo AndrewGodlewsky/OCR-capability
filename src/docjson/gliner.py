@@ -73,12 +73,17 @@ class LocalGLiNER:
         if len(encoded.input_ids) > 512:
             raise ValueError("GLiNER2 input exceeds 512 encoded tokens; split the source window")
         result = self.model.extract_entities(
-            text, {label: description}, include_spans=True, include_confidence=True, max_len=None
+            text,
+            {label: description},
+            include_spans=True,
+            include_confidence=True,
+            max_len=None,
+            threshold=0.5,
         )
         return grounded_spans(text, result)
 
 
-def suggest(pages, schema, model_dir):
+def suggest(pages, schema, model_dir, *, prefer_highest_score=False):
     """Return scalar suggestions over bounded overlapping windows, with exact source offsets."""
     compile_schema(schema)
     fields = []
@@ -108,7 +113,7 @@ def suggest(pages, schema, model_dir):
     model = LocalGLiNER(model_dir)
     suggestions = []
     failures = []
-    seen = set()
+    seen = {}
     for page in pages:
         text = page["text"]
         for start in range(0, len(text), 600):
@@ -131,8 +136,11 @@ def suggest(pages, schema, model_dir):
                     a, b = start + value["start"], start + value["end"]
                     key = (path, page["number"], a, b)
                     if key in seen:
+                        prior = suggestions[seen[key]]
+                        if prefer_highest_score and value["confidence"] > prior["model_score"]:
+                            prior["model_score"] = value["confidence"]
                         continue
-                    seen.add(key)
+                    seen[key] = len(suggestions)
                     suggestions.append(
                         {
                             "path": path,
@@ -155,5 +163,7 @@ def suggest(pages, schema, model_dir):
         "revision": model.manifest["revision"],
         "device": "cpu",
         "score_is_calibrated_probability": False,
+        "proposal_threshold": 0.5,
+        "overlap_score_policy": "maximum" if prefer_highest_score else "first",
         "limitations": "Scalar candidates only; bounded windows do not prove full field or document coverage.",
     }

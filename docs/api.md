@@ -56,3 +56,10 @@ Strings preserve identifiers and leading zeros, trimming outer whitespace. Numbe
 Rendering is capped at 20 megapixels/page at 216 DPI; recognized text at 100,000 characters/page and 1,000,000/document. Every scanned/mixed result and model suggestion requires review. Native acceptance is a heuristic spike result, not certification of business facts.
 
 Additional conservative gates: one source span cannot resolve multiple requested roles; side-by-side scalar labels require review; requested table schemas must account for all physical header columns; uncertain summary/footer boundaries require review. Colons within normal aligned data cells are preserved. Numbers must also round-trip to the emitted JSON number without loss. These constraints reduce automatic coverage on otherwise legitimate documents rather than silently misassigning data.
+
+
+## Best-effort schema/template endpoint
+
+`POST /v1/extract-best-effort` accepts multipart `document` (PDF or single PNG/JPEG), exactly one `schema` or `template`, and optional `use_model=true`. Authentication, body bounds, concurrency and timeout controls are shared with the strict route. A completed request returns 200 with `status: best_effort`, `data`, `fields`, `containers`, validation, issues and recognized pages; `payload` is always null. Model use without server `DOCJSON_MODEL_DIR` returns 503.
+
+The [best-effort contract](best-effort.md) defines template inference, field scores, alternatives, missing values, shared-evidence conflicts, proposal limits, caller threshold examples and CLI commands. Existing `/v1/extract` callers keep the strict contract above.

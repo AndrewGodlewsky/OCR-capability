@@ -25,3 +25,7 @@ Production SLA, high availability, ERP integration, handwriting, arbitrary JSON 
 ## External benchmark extension
 
 The owner requested diverse public PDFs and delegated research to expose where this approach fails. The extension delivers source-tracked, independently audited labels; frozen CPU measurements; controlled scan/rotation variants; a matched scalar model comparison; and a plain-language feasibility assessment. Public examples supplement, but do not replace, an authorized customer/supplier holdout. A low score is a useful result; do not tune annotations or weaken acceptance to make the spike look successful.
+
+## Best-effort contract extension
+
+The owner requested caller-defined JSON and per-element uncertainty so consumers can choose their own acceptance thresholds. Best-effort mode returns a schema/template-shaped data object with per-field raw model scores, alternatives and source evidence. It does not turn model scores into probabilities or approved payloads. Dynamic names/nested objects and bounded flat-object arrays are supported; arbitrary JSON Schema remains outside the spike. [Contract and examples](docs/best-effort.md).
