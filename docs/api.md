@@ -8,6 +8,8 @@ curl -F "pdf=@examples/pdfs/invoice-native.pdf" -F "schema=<examples/schemas/inv
 
 Use `curl.exe` in PowerShell. With authentication, add `-H "Authorization: Bearer YOUR_TOKEN"`. The UI token field keeps the token only in page memory.
 
+Use a local Host (`localhost`, `127.0.0.1`, or `[::1]`, with optional port). Browser requests must have the same Origin; untrusted hosts, cross-origin and cross-site requests return 403 before document parsing. Originless local CLI clients are supported. Bearer-token rejection also precedes multipart parsing/storage. Responses carry `Cache-Control: no-store` and a restrictive script/style policy. The supplied Compose service publishes only IPv4 loopback; this is not a remote/reverse-proxy API configuration. See [privacy controls and their limits](security/privacy-audit.md).
+
 Both completed extraction outcomes return HTTP 200. `accepted` includes a schema-valid `payload`; `needs_review` has `payload: null`. Both include `candidate`, `issues`, `evidence`, `pages` and `metadata`. Do not treat a review candidate as approved JSON. Issue records have `path`, `code`, `message`.
 
 Evidence keys are concrete JSON Pointers. `page` is 1-based; half-open `start`/`end` Unicode offsets reference that page's canonical text. `bbox` is normalized `[left, top, right, bottom]`, origin top-left. `text`, `engine`, `method` and optional `ocr_score` accompany each value. OCR word boxes are approximate. The result contains document text and needs the same protection as the source.

@@ -39,7 +39,9 @@ def main():
     if args.command == "serve":
         import uvicorn
 
-        uvicorn.run("docjson.api:app", host=args.host, port=args.port, access_log=False)
+        uvicorn.run(
+            "docjson.api:app", host=args.host, port=args.port, access_log=False, proxy_headers=False
+        )
         return
     try:
         if args.command == "best-effort":
@@ -60,10 +62,7 @@ def main():
             raise SchemaError("Schema exceeds 128 KiB")
         schema = compile_schema(json.loads(args.schema.read_text(encoding="utf-8")))
         if args.command == "suggest":
-            from .gliner import suggest
-
-            prior = json.loads(args.result.read_text(encoding="utf-8"))
-            result = suggest(prior["pages"], schema, args.model_dir)
+            result = run_isolated(args.result, schema, model_dir=args.model_dir, suggestions=True)
             args.out.parent.mkdir(parents=True, exist_ok=True)
             args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
             return

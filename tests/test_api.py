@@ -11,7 +11,7 @@ from evals.generate import example, make_pdf
 def client():
     from docjson.api import app
 
-    with TestClient(app) as client:
+    with TestClient(app, base_url="http://127.0.0.1:8000") as client:
         yield client
 
 

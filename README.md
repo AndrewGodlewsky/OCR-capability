@@ -16,7 +16,7 @@ docker compose up --build -d
 
 Open **http://localhost:8000** in your browser. Select **Invoice → Digital PDF → Load example → Extract document**. Then try **Scanned PDF** to see the review outcome. The page shows JSON, issues, recognized text, and evidence for each field. Download the full result or an accepted payload.
 
-The service binds to loopback and uses a read-only container. The build needs internet access; extraction is tested with networking disabled. The interactive Compose profile uses a normal bridge so the local browser can reach it; enforce egress restrictions at your firewall for deployment. Allow 4 GB RAM and 4 CPU cores. These are spike resource limits, not production sizing guarantees.
+The service binds to loopback and uses a read-only container. Build/setup downloads dependencies; runtime Compose installs a kernel firewall before loading application code, then drops all privileges. New outbound connections, including DNS, are blocked; local API responses remain allowed. Allow 4 GB RAM and 4 CPU cores. These are spike resource limits, not production sizing guarantees. Read the [privacy audit and operating boundaries](docs/security/privacy-audit.md) before sensitive testing; native Python, browser extensions, host telemetry and synchronized output folders are separate risks.
 
 ```sh
 docker compose logs --tail 30

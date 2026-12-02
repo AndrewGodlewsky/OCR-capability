@@ -1,0 +1,570 @@
+{
+  "run_id": "2bc40b1945d1",
+  "synthetic_only": true,
+  "checks": [
+    {
+      "case": "missing_net_admin",
+      "exit_code": 1,
+      "application_started": false
+    },
+    {
+      "case": "invalid_firewall_rules",
+      "exit_code": 1,
+      "application_started": false
+    },
+    {
+      "case": "UI",
+      "http_status": 200
+    },
+    {
+      "case": "untrusted_host",
+      "http_status": 403
+    },
+    {
+      "case": "cross_origin",
+      "http_status": 403
+    },
+    {
+      "case": "auth_required",
+      "http_status": 401
+    },
+    {
+      "case": "missing_route",
+      "http_status": 404
+    },
+    {
+      "case": "example_invoice",
+      "http_status": 200
+    },
+    {
+      "case": "strict_invoice_native",
+      "http_status": 200,
+      "status": "accepted"
+    },
+    {
+      "case": "strict_invoice_scanned",
+      "http_status": 200,
+      "status": "needs_review"
+    },
+    {
+      "case": "strict_invoice_mixed",
+      "http_status": 200,
+      "status": "needs_review"
+    },
+    {
+      "case": "example_packing-list",
+      "http_status": 200
+    },
+    {
+      "case": "strict_packing-list_native",
+      "http_status": 200,
+      "status": "accepted"
+    },
+    {
+      "case": "strict_packing-list_scanned",
+      "http_status": 200,
+      "status": "needs_review"
+    },
+    {
+      "case": "strict_packing-list_mixed",
+      "http_status": 200,
+      "status": "needs_review"
+    },
+    {
+      "case": "example_shipping-document",
+      "http_status": 200
+    },
+    {
+      "case": "strict_shipping-document_native",
+      "http_status": 200,
+      "status": "accepted"
+    },
+    {
+      "case": "strict_shipping-document_scanned",
+      "http_status": 200,
+      "status": "needs_review"
+    },
+    {
+      "case": "strict_shipping-document_mixed",
+      "http_status": 200,
+      "status": "needs_review"
+    },
+    {
+      "case": "best_.pdf_baseline",
+      "http_status": 200,
+      "model_status": "disabled"
+    },
+    {
+      "case": "best_.png_baseline",
+      "http_status": 200,
+      "model_status": "disabled"
+    },
+    {
+      "case": "best_.jpg_baseline",
+      "http_status": 200,
+      "model_status": "disabled"
+    },
+    {
+      "case": "best_.pdf_model",
+      "http_status": 200,
+      "model_status": "experimental_suggestions"
+    },
+    {
+      "case": "best_.png_model",
+      "http_status": 200,
+      "model_status": "experimental_suggestions"
+    },
+    {
+      "case": "remote_schema_reference",
+      "http_status": 422
+    },
+    {
+      "case": "malformed_pdf",
+      "http_status": 422
+    },
+    {
+      "case": "pdf_uri_and_javascript_are_not_executed",
+      "http_status": 200
+    },
+    {
+      "case": "cli_strict",
+      "exit_code": 0
+    },
+    {
+      "case": "cli_best",
+      "exit_code": 0
+    },
+    {
+      "case": "cli_missing_model",
+      "exit_code": 0,
+      "model_status": "unavailable_no_cloud_fallback"
+    },
+    {
+      "case": "cli_suggest",
+      "exit_code": 0
+    }
+  ],
+  "status": "passed",
+  "scope": {
+    "network": "Temporary user-defined Docker bridge; embedded DNS at 127.0.0.11",
+    "packet_capture": "API positive control, UDP and non-API TCP SYN negative filter; not every packet type",
+    "syscalls": "strace network calls from server startup, inherited API workers and CLI workloads",
+    "syscall_classifier": "connect/sendto/sendmsg/sendmmsg with explicit IPv4/IPv6 destination; kernel drop counters also checked",
+    "privileges": "Direct server/tracer snapshot and live model worker when --model-dir is supplied",
+    "ipv6": "No IPv6 route is a connectivity limit, not a measured firewall block",
+    "trusted_components": "Host/Docker operator, audit observer and startup scripts; API responses intentionally allowed",
+    "fixtures": "Synthetic documents only; results are exercised paths, not proof for every possible input",
+    "capture_start": "Packet capture starts after API readiness; syscall tracing starts before application imports",
+    "audit_changes": "Model image plus tracing packages, writable synthetic artifact mount and separate privileged capture helper"
+  },
+  "image_id": "sha256:4bb97e009638ec63ff2166067c7939997c191c73ad7bd11e32ee8a3873526c88",
+  "source_hashes": {
+    "src/docjson/__init__.py": "e6ea8a3df0ee8e83a6ca30ab3e4920d7d4b8308da517607b43b7fa7fe05cf1ab",
+    "src/docjson/api.py": "30818ed005776c363bb28bfb410a4d6b3a80afbf42e3b3164e5b685b22dd507b",
+    "src/docjson/best_effort.py": "7f124860933bc3bff05c7b0c6163750a01f96dd4fc8be8d8c957ca74d813b3b5",
+    "src/docjson/cli.py": "a8752a5f40dcb5cf93f2b23b86c818f1ceb90c0baf7639d8b34c4eb2180acefb",
+    "src/docjson/extraction.py": "8989db685bdd3cde60442a2c1f735df1972b024538d202d2cdf9ddf695e628d5",
+    "src/docjson/gliner.py": "6c4e60d1853b0d581fb92b8eb668da2b48a7cf3caeca6e4ad4b51d48ef74b877",
+    "src/docjson/pipeline.py": "fd337b6b7b15efd35e37ff27e71e3f26401c592accf3dcbf2808d56819de9785",
+    "src/docjson/privacy.py": "ca5145666e08426030d9c279ab87fd0bb5686d8d8ede823e4174485b904c75e2",
+    "src/docjson/recognition.py": "a26075f7772eccca68b65790ba1e0deb266f946afab565b6ca7780993919f39b",
+    "src/docjson/schema.py": "67a3908d82d924b18a83a1ef0cb0d15b09c27edd51309cad2a17eb543d62c312",
+    "src/docjson/static/index.html": "08de05b2df5a34da739c8415916303e4a6bda0c0cac5b65242f0152e275776a9",
+    "src/docjson/trusted-model.json": "be3bf819a3442f4863ca0c40d725ce9b04431e3b1ce8374f20c6766fff0c23fd",
+    "src/docjson/worker.py": "32e77f395091d3b78ff35ef059f2d853098a34f101e18355aaba1049cf6b7abb",
+    "deploy/egress.nft": "f0fcd7d0df69d157fe416de612db01c2b2b1abaf9c4b3088753de105ee842baa",
+    "deploy/entrypoint.sh": "11e8a1acef32d3fb336008ada29ab785539c576aaaa22383cdf7a196ebcfeba5"
+  },
+  "host_configuration_hashes": {
+    "Dockerfile": "3a0ae25d7211f9654b0d5693d9784ef73b1a0b02bdc8ac74f6e8b32083fee04d",
+    "compose.yaml": "3c189c31c3ce92c7d6d7b269cf6629fe594f2e74064a59a592e5302209fc9322",
+    "compose.model.yaml": "2d6a2f7a4181a08a6180905f4644706d0d24b8561e171787c668a84d162e2cc9",
+    "scripts/audit_privacy.py": "2e36a72d1d2c2c584dfc9c355d26718aa97d6e6e9a0760c8a02ff3bc539fb561"
+  },
+  "image_source_matches_working_tree": true,
+  "startup_dropped_packets": 0,
+  "live_worker_privileges": [
+    {
+      "case": "best_.pdf_model",
+      "processes": [
+        {
+          "Name": "python",
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "CapInh": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapEff": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapAmb": "0000000000000000",
+          "NoNewPrivs": "1"
+        }
+      ]
+    },
+    {
+      "case": "best_.png_model",
+      "processes": [
+        {
+          "Name": "python",
+          "Uid": "10001\t10001\t10001\t10001",
+          "Gid": "10001\t10001\t10001\t10001",
+          "CapInh": "0000000000000000",
+          "CapPrm": "0000000000000000",
+          "CapEff": "0000000000000000",
+          "CapBnd": "0000000000000000",
+          "CapAmb": "0000000000000000",
+          "NoNewPrivs": "1"
+        }
+      ]
+    }
+  ],
+  "app_privileges": [
+    {
+      "Name": "docjson",
+      "Uid": "10001\t10001\t10001\t10001",
+      "Gid": "10001\t10001\t10001\t10001",
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapBnd": "0000000000000000",
+      "CapAmb": "0000000000000000",
+      "NoNewPrivs": "1"
+    },
+    {
+      "Name": "strace",
+      "Uid": "10001\t10001\t10001\t10001",
+      "Gid": "10001\t10001\t10001\t10001",
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapBnd": "0000000000000000",
+      "CapAmb": "0000000000000000",
+      "NoNewPrivs": "1"
+    }
+  ],
+  "live_worker_privileges_measured": true,
+  "workload_dropped_packets": 0,
+  "negative_probes": [
+    {
+      "protocol": "tcp",
+      "host": "1.1.1.1",
+      "port": 443,
+      "family": 2,
+      "errno": 11,
+      "errno_name": "EAGAIN"
+    },
+    {
+      "protocol": "tcp",
+      "host": "127.0.0.11",
+      "port": 53,
+      "family": 2,
+      "errno": 11,
+      "errno_name": "EAGAIN"
+    },
+    {
+      "protocol": "tcp",
+      "host": "2606:4700:4700::1111",
+      "port": 443,
+      "family": 10,
+      "errno": 101,
+      "errno_name": "ENETUNREACH"
+    },
+    {
+      "protocol": "udp",
+      "host": "127.0.0.11",
+      "port": 53,
+      "family": 2,
+      "errno": 1,
+      "errno_name": "EPERM"
+    },
+    {
+      "protocol": "udp",
+      "host": "1.1.1.1",
+      "port": 53,
+      "family": 2,
+      "errno": 1,
+      "errno_name": "EPERM"
+    },
+    {
+      "protocol": "udp",
+      "host": "1.1.1.1",
+      "port": 443,
+      "family": 2,
+      "errno": 1,
+      "errno_name": "EPERM"
+    }
+  ],
+  "ipv6_probe_result": "unavailable_address_family_or_route; firewall enforcement not measured by this probe",
+  "udp_probe_interpretation": "sendto success only queues bytes; drop counters and capture establish non-delivery",
+  "probe_dropped_packets": 5,
+  "unprivileged_firewall_change_denied": true,
+  "packets_captured": 553,
+  "udp_or_non_api_syn_packets": 0,
+  "workload_inet_initiation_calls": [],
+  "canary_absent_from_service_logs": true,
+  "api_temp_directories_remaining": [],
+  "runtime_packages": [
+    {
+      "name": "accelerate",
+      "version": "1.16.0"
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0"
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0"
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1"
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.0"
+    },
+    {
+      "name": "docjson-spike",
+      "version": "0.1.0"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.165.0"
+    },
+    {
+      "name": "filelock",
+      "version": "4.3.2"
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.12.19"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0"
+    },
+    {
+      "name": "gliner2",
+      "version": "2.2.0"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0"
+    },
+    {
+      "name": "hf-xet",
+      "version": "1.8.0"
+    },
+    {
+      "name": "huggingface_hub",
+      "version": "0.36.2"
+    },
+    {
+      "name": "idna",
+      "version": "3.20"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    },
+    {
+      "name": "networkx",
+      "version": "3.7"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5"
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.32.0"
+    },
+    {
+      "name": "opencv-python",
+      "version": "5.1.0.95"
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.3"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4"
+    },
+    {
+      "name": "pdfminer.six",
+      "version": "20260107"
+    },
+    {
+      "name": "pdfplumber",
+      "version": "0.11.11"
+    },
+    {
+      "name": "peft",
+      "version": "0.22.0"
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0"
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2"
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2"
+    },
+    {
+      "name": "pyclipper",
+      "version": "1.4.0"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5"
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.15.2"
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.4"
+    },
+    {
+      "name": "rapidocr-onnxruntime",
+      "version": "1.4.4"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0"
+    },
+    {
+      "name": "regex",
+      "version": "2026.11.30"
+    },
+    {
+      "name": "reportlab",
+      "version": "5.1.3"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2"
+    },
+    {
+      "name": "rfc3339-validator",
+      "version": "0.1.4"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1"
+    },
+    {
+      "name": "safetensors",
+      "version": "0.8.0"
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1"
+    },
+    {
+      "name": "shapely",
+      "version": "2.2.0"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0"
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0"
+    },
+    {
+      "name": "sympy",
+      "version": "1.14.0"
+    },
+    {
+      "name": "tokenizers",
+      "version": "0.22.2"
+    },
+    {
+      "name": "torch",
+      "version": "2.15.0+cpu"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1"
+    },
+    {
+      "name": "transformers",
+      "version": "4.57.6"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.55.0"
+    }
+  ],
+  "seconds": 107.06,
+  "recorded_date": "2026-12-02",
+  "publication_note": "Compact synthetic-only evidence; raw packets, resolver details and process arguments remain ignored local artifacts. Source hashes are file bytes from this Windows checkout; line-ending normalization can change hashes across checkouts."
+}

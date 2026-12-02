@@ -228,7 +228,7 @@ def make_diagrams():
         focal=True,
     )
     b += node(
-        464, 524, 336, "Temporary files", ["Removed after request", "No durable queue"], h=136
+        464, 524, 336, "Temporary files", ["Cleanup on normal exit", "No durable queue"], h=136
     )
     b += node(
         936,
@@ -243,7 +243,7 @@ def make_diagrams():
         "One local service, bounded worker processes.",
         "Compose: 4 CPU cores / 4 GB RAM; optional model overlay: 4 CPU cores / 6 GB RAM.",
         b,
-        "Runtime works offline. Interactive Compose does not enforce egress blocking; offline tests used --network none.",
+        "Kernel firewall blocks new external connections. Local API replies are allowed; host/browser controls remain separate.",
     )
 
     s = "05-confidence-and-evidence"
@@ -472,7 +472,7 @@ def make_slides(d):
     )
     add_diagram(
         "04-runtime",
-        "This diagram is the current deployment, not the future platform. One API parent admits at most two concurrent jobs; each runs in a fresh subprocess. The model profile mounts verified weights read-only and raises memory to 6 GB. Temporary job files are removed. A restart loses in-flight work. Offline tests used network none; normal interactive Compose is not an egress firewall. CLI uses the same core without HTTP.",
+        "This diagram is the current deployment, not the future platform. One API parent admits at most two concurrent jobs; each runs in a fresh subprocess. The model profile mounts verified weights read-only and raises memory to 6 GB. A bootstrap installs the kernel output firewall before Python starts, then drops root and all capabilities. API replies and an exact local healthcheck are allowed; other outbound traffic is denied. Temporary job files normally clean up; container tmpfs limits crash retention. Host/browser telemetry and user downloads remain separate. See the privacy audit for measured scope. Native Python does not inherit the container boundary.",
     )
 
     add(
@@ -756,7 +756,7 @@ def main():
             f'<header><h1 class="sr-only">{escape(title)}</h1><nav><a href="index.html">All diagrams</a>'
             '<a href="../presentation/index.html">Management slides</a></nav></header>'
             f'<main><article><div class="diagram-container">{art}</div></article></main>'
-            "<footer>Implemented state: 3101de3. Dashed future architecture is explicitly proposed. "
+            "<footer>December 2026 spike with local-only privacy hardening. Dashed future architecture is proposed. "
             '<a href="../../architecture.md">Architecture details</a></footer>'
         )
         (DIAGRAMS / f"{slug}.html").write_text(

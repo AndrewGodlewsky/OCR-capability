@@ -26,7 +26,7 @@ The invoice example and 0.97 score are illustrative, not a measured result. Fiel
 
 ## 7. One local service, bounded worker processes.
 
-This diagram is the current deployment, not the future platform. One API parent admits at most two concurrent jobs; each runs in a fresh subprocess. The model profile mounts verified weights read-only and raises memory to 6 GB. Temporary job files are removed. A restart loses in-flight work. Offline tests used network none; normal interactive Compose is not an egress firewall. CLI uses the same core without HTTP.
+This diagram is the current deployment, not the future platform. One API parent admits at most two concurrent jobs; each runs in a fresh subprocess. The model profile mounts verified weights read-only and raises memory to 6 GB. A bootstrap installs the kernel output firewall before Python starts, then drops root and all capabilities. API replies and an exact local healthcheck are allowed; other outbound traffic is denied. Temporary job files normally clean up; container tmpfs limits crash retention. Host/browser telemetry and user downloads remain separate. See the privacy audit for measured scope. Native Python does not inherit the container boundary.
 
 ## 8. We tested beyond the easy demonstration.
 

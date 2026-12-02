@@ -31,3 +31,7 @@ jobs:
         run: docker run --rm --network none --memory 4g --cpus 4 --pids-limit 128 docjson-test
       - name: Evaluate the synthetic corpus without networking
         run: docker run --rm --network none --memory 4g --cpus 4 docjson-test python -m evals.run --out /tmp/evaluation.json
+      - name: Build instrumented privacy audit image
+        run: docker build --target audit -t docjson-audit .
+      - name: Verify firewall and baseline workload under native-call and packet monitoring
+        run: uv run python scripts/audit_privacy.py

@@ -1,0 +1,13 @@
+# Only this container namespace is changed. The complete update is atomic.
+add table inet docjson
+flush table inet docjson
+table inet docjson {
+    chain output {
+        type filter hook output priority 0; policy drop;
+        # Responses to incoming API requests. No NEW external connection is allowed.
+        tcp sport 8000 ct state established ct direction reply counter accept
+        # The exact local healthcheck destination; never allow Docker's DNS proxy.
+        ip daddr 127.0.0.1 tcp dport 8000 ct direction original counter accept
+        counter drop
+    }
+}

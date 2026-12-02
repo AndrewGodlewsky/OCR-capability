@@ -73,4 +73,16 @@ Added six architecture views, a 16-slide offline HTML deck, speaker notes and a 
 - The diagram skill safety checker does not fully pass these artifacts: it rejects embedded font data URLs, and its conservative character-width heuristic overestimates several labels. Font-stripped scratch copies exposed no other findings; actual font measurements and rendered artwork were used to assess those labels. These exceptions are recorded rather than presented as a clean upstream safety-check result.
 - Browser UI appearance, fullscreen/download behavior in a real browser, and printed pagination remain manually unverified. The owner's no-browser-automation preference was honored. Font notices travel inside each self-contained HTML file.
 
-See the [presenter guide](presentation/README.md) for the source map and maintenance commands. Existing extraction verification below remains tied to its original implementation and runs.
+See the [presenter guide](presentation/README.md) for the source map and maintenance commands. Earlier extraction verification remains tied to its original implementation and runs.
+
+## Confidentiality hardening verification (2026-12-02)
+
+- Windows Python suite: **88 passed**, including real local model inference; one upstream PyTorch deprecation warning.
+- Rebuilt Linux test image under `--network none`, four CPUs, 4 GB RAM/no container swap, core dumps disabled: **87 passed, one optional-model skip**.
+- Offline nine-document synthetic evaluation: three accepted/exact payloads, six exact candidates, zero false acceptances; median 2.193 seconds. This is a development regression check, not a new public holdout benchmark.
+- **Ten Node tests passed**; Ruff lint/format passed. No browser UI automation or manual browser verification.
+- Instrumented model image: **31 cases passed**, zero traced outbound initiation calls, zero workload firewall drops, 553 captured local API packets and no UDP/non-API initial SYNs. Five deliberate IPv4 probe drops, two failed-closed startup cases, unprivileged firewall modification denied. IPv6 had no route, so that probe is not evidence of the IPv6 rule being exercised. [Versioned evidence](security/runtime-audit.json).
+- The ordinary model Compose service was rebuilt and replaced locally. [Deployment smoke evidence](security/deployed-smoke.json) checks current source bytes, health, loopback publication, UID/capabilities, strict/model extraction and blocked TCP probes. A local API token is stored only in ignored `.env`.
+- Detailed [application-function](research/privacy-surface-audit.md), [installed-library](research/privacy-dependencies-audit.md) and [boundary/evidence](security/privacy-audit.md) reports distinguish original findings, fixes and unproved limits. Native binaries and the whole host/browser were not exhaustively audited. CI now runs the repeatable baseline network audit without model weights.
+
+Accuracy code/labels and historical public benchmark results were not retuned. Dependency/model/deployment changes require a fresh privacy run; bounded observations are not an absolute guarantee against every future input or host compromise.

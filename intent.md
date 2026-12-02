@@ -33,3 +33,7 @@ The owner requested caller-defined JSON and per-element uncertainty so consumers
 ## Management presentation
 
 The owner requested polished architectural diagrams and HTML slides explaining the spike's pros and cons. The [presentation](docs/presentation/index.html) and [diagram gallery](docs/diagrams/index.html) explain implemented behavior, measured limitations and the separate proposed enterprise direction. Preserve benchmark denominators and distinguish observed replays from fresh holdouts when updating these artifacts.
+
+## Confidentiality requirement
+
+The owner requires sensitive documents to remain on the local computer. Enforce no new outbound network connections in the supported Docker runtime, audit the invoked application/library paths and test synthetic extraction under packet/native-call monitoring. Separate setup downloads and explicit local result delivery from runtime egress. Never claim that an application audit proves the entire host, browser, every native dependency or future inputs cannot leak. The [privacy report](docs/security/privacy-audit.md) is the evidence and boundary record.

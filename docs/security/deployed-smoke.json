@@ -1,0 +1,83 @@
+{
+  "synthetic_only": true,
+  "image_id": "sha256:353e85cb065e67e547741bfc22d676d8ef30fda133db47d52895b0c7dbed5774",
+  "health": "healthy",
+  "publication": {
+    "8000/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "8000"
+      }
+    ]
+  },
+  "server_privileges": [
+    {
+      "Name": "docjson",
+      "Uid": "10001\t10001\t10001\t10001",
+      "Gid": "10001\t10001\t10001\t10001",
+      "CapInh": "0000000000000000",
+      "CapPrm": "0000000000000000",
+      "CapEff": "0000000000000000",
+      "CapBnd": "0000000000000000",
+      "CapAmb": "0000000000000000",
+      "NoNewPrivs": "1"
+    }
+  ],
+  "source_matches_audited_image": true,
+  "token_configured": true,
+  "strict_status": "accepted",
+  "model_status": "experimental_suggestions",
+  "negative_probes": [
+    {
+      "protocol": "tcp",
+      "host": "1.1.1.1",
+      "port": 443,
+      "family": 2,
+      "errno": 11,
+      "errno_name": "EAGAIN"
+    },
+    {
+      "protocol": "tcp",
+      "host": "127.0.0.11",
+      "port": 53,
+      "family": 2,
+      "errno": 11,
+      "errno_name": "EAGAIN"
+    },
+    {
+      "protocol": "tcp",
+      "host": "2606:4700:4700::1111",
+      "port": 443,
+      "family": 10,
+      "errno": 101,
+      "errno_name": "ENETUNREACH"
+    },
+    {
+      "protocol": "udp",
+      "host": "127.0.0.11",
+      "port": 53,
+      "family": 2,
+      "errno": 1,
+      "errno_name": "EPERM"
+    },
+    {
+      "protocol": "udp",
+      "host": "1.1.1.1",
+      "port": 53,
+      "family": 2,
+      "errno": 1,
+      "errno_name": "EPERM"
+    },
+    {
+      "protocol": "udp",
+      "host": "1.1.1.1",
+      "port": 443,
+      "family": 2,
+      "errno": 1,
+      "errno_name": "EPERM"
+    }
+  ],
+  "firewall": "table inet docjson {\n\tchain output {\n\t\ttype filter hook output priority filter; policy drop;\n\t\ttcp sport 8000 ct state established ct direction reply counter packets 39 bytes 26384 accept\n\t\tip daddr 127.0.0.1 tcp dport 8000 ct direction original counter packets 12 bytes 888 accept\n\t\tcounter packets 5 bytes 270 drop\n\t}\n}\n",
+  "status": "passed",
+  "unauthenticated_example_status": 401
+}

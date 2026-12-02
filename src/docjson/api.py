@@ -2,7 +2,6 @@
 
 import json
 import os
-import secrets
 import tempfile
 import threading
 from pathlib import Path
@@ -13,6 +12,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from starlette.concurrency import run_in_threadpool
 
 from .best_effort import request_schema
+from .privacy import LocalBoundary, is_authorized
 from .recognition import MAX_PDF_BYTES, DocumentError
 from .schema import MAX_SCHEMA_BYTES, SchemaError, compile_schema
 from .worker import WorkerError, run_isolated
@@ -64,11 +64,11 @@ class BodyLimit:
 
 
 app.add_middleware(BodyLimit)
+app.add_middleware(LocalBoundary)
 
 
 def authorize(authorization: Annotated[str | None, Header()] = None):
-    expected = os.environ.get("DOCJSON_API_TOKEN")
-    if expected and not secrets.compare_digest(authorization or "", "Bearer " + expected):
+    if not is_authorized(authorization):
         raise HTTPException(
             401, "Valid bearer token required", headers={"WWW-Authenticate": "Bearer"}
         )

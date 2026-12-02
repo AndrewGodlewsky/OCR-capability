@@ -26,7 +26,7 @@ flowchart TD
 
 One FastAPI process accepts two concurrent jobs. Each starts a fresh Python child with a five-minute wall timeout. Linux workers also have CPU-time and output-file limits. Temporary uploads/results are removed after the request. No durable queue or database: a restart interrupts in-flight work; callers retry.
 
-Compose supplies 4 GB RAM, 4 CPU cores, 128 processes, a non-root user, read-only filesystem, bounded temporary storage, dropped capabilities and no-new-privileges. The published port binds to `127.0.0.1` on a normal Docker bridge. Offline CLI tests use `--network none`; the interactive profile does not enforce an egress firewall. These controls bound the experiment; they are not a hardened multi-tenant parser sandbox.
+Compose supplies 4 GB RAM, 4 CPU cores, 128 processes, read-only filesystem, bounded temporary storage, zero core dumps and disabled container swap. Its bootstrap installs an IPv4/IPv6 OUTPUT firewall before Python imports, then switches to UID/GID 10001 and drops every capability with no-new-privileges. It permits API reply traffic and the exact internal healthcheck destination, blocking other outbound traffic including Docker DNS. The published port binds to `127.0.0.1` on a normal Docker bridge. This replaces the earlier lack of egress enforcement; it is not a multi-tenant sandbox or a guarantee about host/browser software. See the [privacy audit](docs/security/privacy-audit.md).
 
 | Module | Responsibility |
 |---|---|
@@ -37,6 +37,8 @@ Compose supplies 4 GB RAM, 4 CPU cores, 128 processes, a non-root user, read-onl
 | `worker.py` | Process lifecycle and temporary files |
 | `api.py` / `cli.py` | HTTP/CLI input, optional bearer auth and output |
 | `gliner.py` | Optional local model, token budget and span grounding; suggestions only |
+| `privacy.py` / `__init__.py` | Local Host/Origin/auth boundary, CSP/no-store responses and pre-import telemetry controls |
+| `deploy/entrypoint.sh` / `deploy/egress.nft` | Fail-closed container firewall initialization and permanent privilege drop |
 
 One response envelope serves API and CLI: `status`, `payload`, `candidate`, `issues`, `evidence`, `pages`, `metadata`. `payload` is null unless all implemented acceptance checks pass. A review candidate is unapproved.
 

@@ -40,6 +40,12 @@ Then obtain authorized customer documents from several suppliers. Reserve whole 
 
 The project has demonstrated self-hosting feasibility, not production accuracy, labor savings or return on investment. Security, durable job handling, integration, operational ownership and full distribution/license review also remain before enterprise deployment. The inspected GLiNER2 code/model declarations support the proposed commercial self-hosting direction; the [license assessment](research/gliner2-assessment.md) records the scope and remaining work.
 
+## Keeping sensitive documents local
+
+The privacy review found that the original container could make outbound connections and that an OCR dependency documents default-on telemetry. The protected deployment now disables that telemetry and installs a kernel firewall before document processing starts. It blocks new outbound connections, including DNS, while allowing responses to the local caller. The audit checks source/library paths and exercises fictional documents under native-call and packet monitoring; see the [privacy evidence and boundaries](security/privacy-audit.md).
+
+This is stronger than choosing a local model, but it is not an enterprise security certification. Browser extensions, host telemetry, backups and synchronized download folders need their own controls. Use the protected Docker profile for sensitive testing; unrestricted native Python does not have the same network boundary. Extraction accuracy and the original public benchmark are unchanged by this security work.
+
 ## What is available to demonstrate
 
 Start the service with `docker compose up --build -d`, then open `http://localhost:8000`. Load a digital invoice example to show JSON and source evidence; load a scan to show the review outcome. These built-in examples demonstrate the workflow. Present the public benchmark alongside them so the easy demonstration is not mistaken for real-world accuracy.

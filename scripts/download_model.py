@@ -35,8 +35,9 @@ def main():
         "files": files,
     }
     (target / "bundle-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    Path("docs/models").mkdir(parents=True, exist_ok=True)
-    Path("docs/models/gliner2-base-v1.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    from docjson.gliner import verify_bundle
+
+    verify_bundle(target)  # Setup may download bytes, but cannot rewrite the trust policy.
     print(
         f"Fetched {len(files)} files, {sum(f['bytes'] for f in files):,} bytes at revision {REVISION}"
     )

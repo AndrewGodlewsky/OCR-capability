@@ -1,4 +1,4 @@
-"""Killable per-request process. No documents or result artifacts survive the request."""
+"""Killable per-request process with normal-path cleanup; crashes need ephemeral storage."""
 
 import json
 import os
@@ -7,16 +7,20 @@ import sys
 import tempfile
 from pathlib import Path
 
+from . import PRIVACY_ENV
+
 
 class WorkerError(RuntimeError):
     pass
 
 
 def execute(command, timeout=300):
+    inherited = {"PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "TEMP", "TMP", "TMPDIR"}
     env = {
-        **os.environ,
-        "HF_HUB_OFFLINE": "1",
-        "TRANSFORMERS_OFFLINE": "1",
+        **{key: value for key, value in os.environ.items() if key.upper() in inherited},
+        **PRIVACY_ENV,
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
         "OMP_NUM_THREADS": "2",
         "MKL_NUM_THREADS": "2",
     }
@@ -35,7 +39,9 @@ def execute(command, timeout=300):
             raise WorkerError("Extraction worker failed")
 
 
-def run_isolated(pdf: Path, schema: dict, timeout=300, *, best_effort=False, model_dir=None):
+def run_isolated(
+    pdf: Path, schema: dict, timeout=300, *, best_effort=False, model_dir=None, suggestions=False
+):
     with tempfile.TemporaryDirectory(prefix="docjson-job-") as folder:
         root = Path(folder)
         request = root / "schema.json"
@@ -49,8 +55,8 @@ def run_isolated(pdf: Path, schema: dict, timeout=300, *, best_effort=False, mod
             str(request),
             str(output),
         ]
-        if best_effort:
-            command.append("--best-effort")
+        if best_effort or suggestions:
+            command.append("--suggestions" if suggestions else "--best-effort")
             if model_dir is not None:
                 command.append(str(Path(model_dir).resolve()))
         execute(command, timeout)
@@ -69,6 +75,7 @@ def main():
         import resource
 
         resource.setrlimit(resource.RLIMIT_CPU, (240, 240))
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
         resource.setrlimit(resource.RLIMIT_FSIZE, (64 * 1024 * 1024, 64 * 1024 * 1024))
     from .pipeline import run_pipeline
     from .recognition import DocumentError
@@ -77,7 +84,12 @@ def main():
     pdf, schema_path, out = map(Path, sys.argv[1:4])
     try:
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
-        if sys.argv[4:5] == ["--best-effort"]:
+        if sys.argv[4:5] == ["--suggestions"]:
+            from .gliner import suggest
+
+            prior = json.loads(pdf.read_text(encoding="utf-8"))
+            result = suggest(prior["pages"], schema, sys.argv[5])
+        elif sys.argv[4:5] == ["--best-effort"]:
             from .best_effort import run_best_effort
 
             result = run_best_effort(pdf, schema, sys.argv[5] if len(sys.argv) > 5 else None)

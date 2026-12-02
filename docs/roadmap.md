@@ -26,6 +26,8 @@ Agree business tolerances before running the held-out set: which fields are crit
 
 No automatic financial posting until the real-document evaluation, review workflow, operational/security work and license review are accepted by the responsible owners. A single Docker container and a successful synthetic demonstration do not establish enterprise readiness.
 
+The [privacy audit](security/privacy-audit.md) adds enforced container egress denial, telemetry controls and repeatable monitored tests. Before sensitive organizational use, extend verification to host/browser egress, endpoint telemetry and crash submission, synchronized folders, encrypted storage/retention, and an IPv6-enabled test network. Independently review the appliance supply chain and parser isolation. These are explicit remaining confidentiality gates; application flags and the current bounded run cannot certify the whole PC. Track this work in issue 5.
+
 The [original implementation backlog](superpowers/plans/2026-12-02-document-extraction.md) remains a deeper technical reference. The current spike deliberately does not implement its durable queue, tenants, review editing or SLA commitments.
 
 ## GitHub tracking

@@ -38,7 +38,7 @@ These are complementary architecture views, not six separate services. Dashed fu
 
 | Slides | Authoritative source / qualification |
 |---|---|
-| 1–7 | [Current architecture](../../architecture.md), [best-effort contract](../best-effort.md), implemented state `3101de3`. The invoice and 0.97 score in view 05 are illustrative. |
+| 1–7 | [Current architecture](../../architecture.md), [best-effort contract](../best-effort.md), [subsequent privacy hardening](../security/privacy-audit.md). The invoice and 0.97 score in view 05 are illustrative. |
 | 8–10 | [Public benchmark](../public-benchmark.md), [machine-readable baseline](../benchmarks/public-baseline.json). Extraction baseline `a9b5ee1`, results published at `0247487`: 24 originals, 77/486 values, 5/58 rows, 0/24 exact documents, 0 accepted. The current wrapper was not rerun as a new public benchmark. |
 | 11 | [Matched model comparison](../benchmarks/model-comparison.json): 61 scalar fields across ten cases; 7 baseline versus 25 model top choices correct. Arrays excluded. |
 | 12 | [Best-effort replay report](../benchmarks/best-effort-v1.json) and [interpretation](../best-effort.md). Saved outputs from already observed cases; neither fresh inference nor calibration. |

@@ -16,6 +16,25 @@ def verify_bundle(root):
     if not manifest.is_file():
         raise ValueError("Local model bundle manifest missing; run scripts/download_model.py")
     data = json.loads(manifest.read_text())
+    trusted = json.loads(Path(__file__).with_name("trusted-model.json").read_text())
+    if (
+        not isinstance(data, dict)
+        or not isinstance(data.get("files"), list)
+        or not all(
+            isinstance(item, dict) and isinstance(item.get("path"), str) for item in data["files"]
+        )
+        or {**data, "files": sorted(data["files"], key=lambda item: item["path"])}
+        != {**trusted, "files": sorted(trusted["files"], key=lambda item: item["path"])}
+    ):
+        raise ValueError("Model bundle hashes do not match the trusted application manifest")
+    allowed = {item["path"] for item in trusted["files"]} | {"bundle-manifest.json"}
+    for path in root.rglob("*"):
+        if ".cache" in path.relative_to(root).parts:
+            continue  # Download metadata is never used by the model loader.
+        if path.is_symlink() or (
+            path.is_file() and path.relative_to(root).as_posix() not in allowed
+        ):
+            raise ValueError("Unexpected file in trusted model bundle")
     for item in data["files"]:
         path = (root / item["path"]).resolve()
         if not path.is_relative_to(root) or not path.is_file():
@@ -57,6 +76,13 @@ class LocalGLiNER:
         os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
         import torch
         from gliner2 import GLiNER2
+        from huggingface_hub import constants
+        from transformers.utils import is_offline_mode
+
+        if not constants.HF_HUB_OFFLINE or not is_offline_mode():
+            raise ValueError(
+                "Offline flags were initialized too late; start a fresh docjson process"
+            )
 
         torch.set_num_threads(2)
         self.model = GLiNER2.from_pretrained(

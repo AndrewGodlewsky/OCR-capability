@@ -7,3 +7,4 @@ services:
     volumes:
       - ./models/gliner2-base-v1:/models:ro
     mem_limit: 6g
+    memswap_limit: 6g

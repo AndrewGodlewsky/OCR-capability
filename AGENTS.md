@@ -7,6 +7,7 @@ Read `intent.md`, `decisions.md`, `architecture.md`, then `docs/superpowers/plan
 - The owner requested commits and pushes to `main`. No force pushes or history rewrites. Check current instructions before publishing additional work.
 - Record tradeoffs in `decisions.md`; keep `docs/management-brief.md` nontechnical and the roadmap/issues current.
 - No hosted document/inference APIs. Downloads happen only during explicit setup/build. Runtime must work offline. GPU is optional future work.
+- Sensitive workloads use the protected Docker profile: kernel egress denial must load before Python, then UID 10001/all capabilities dropped. Read `docs/security/privacy-audit.md`; offline flags alone are not containment. Keep local tokens in ignored `.env` and never print them.
 - No browser/UI automation unless explicitly requested. HTTP tests are available. Record manual UI checks as unverified if not performed.
 - Use Python 3.12 and `uv.lock`. `uv run` without `--extra gliner` may remove optional packages; retain the extra during model work.
 - No generic agent frameworks, vector databases, or production persistence without demonstrated need.
@@ -17,6 +18,7 @@ Read `intent.md`, `decisions.md`, `architecture.md`, then `docs/superpowers/plan
 - `recognition.py`: PDF/OCR and geometry; PDFium calls stay inside child processes, never shared across threads.
 - `extraction.py`: label/column association, normalization, evidence, original-schema validation.
 - `pipeline.py`: common API/CLI orchestration. `worker.py`: subprocess lifecycle and timeout. Uploads/results are ephemeral.
+- `privacy.py`: local Host/Origin, pre-parser authentication and response policies. `deploy/`: fail-closed firewall bootstrap. `trusted-model.json`: independent model trust anchor; provisioning must never rewrite it. Worker environments exclude server/cloud credentials.
 - Every accepted scalar has evidence. Missing/conflicting/unknown values block publication. Defaults, constants, optionality and nullability do not authorize invention or unverified absence.
 - All OCR/mixed results require review until calibration supports revisiting D007. Model suggestions never become accepted payloads.
 - Repeated rows stay distinct and ordered; never merge by SKU/equal text. Uncertain layouts need review.
@@ -44,6 +46,8 @@ Write regression tests before functional fixes. Run targeted checks while develo
 `examples/` contains fictional PDFs, schemas and truth; `evals/generate.py` creates them. `evals/run.py` measures the corpus. `scripts/` provides setup/inventory utilities, never invoked by runtime requests. `models/` and `artifacts/` are ignored local state; do not clean up user data. Never commit private documents, credentials, weights or environments.
 
 Before declaring completion, check pushed HEAD against `origin/main`, inspect CI, and distinguish measured results from unverified limits.
+
+For privacy/dependency/deployment changes, build `docker build --target audit -t docjson-audit .`, then run `uv run --extra gliner python scripts/audit_privacy.py --model-dir models/gliner2-base-v1`. Without weights, omit the model argument and disclose the missing inference coverage. The harness uses fictional inputs only; never capture sensitive documents. Raw traces remain ignored; compact evidence belongs in `docs/security/`. Do not claim this container audit verifies the whole host/browser. Native Windows execution has no equivalent enforced network boundary.
 
 
 ## Public benchmark handoff

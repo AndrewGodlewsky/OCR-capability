@@ -81,6 +81,16 @@ def canonicalize(page):
     page.text = "\n".join(parts)
 
 
+def create_ocr():
+    import onnxruntime
+
+    # The environment control handles pre-init 1DS; this also disables legacy ETW.
+    onnxruntime.disable_telemetry_events()
+    from rapidocr_onnxruntime import RapidOCR
+
+    return RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
+
+
 def recognize(path: Path) -> Document:
     path = Path(path)
     if path.stat().st_size > MAX_PDF_BYTES:
@@ -106,10 +116,9 @@ def recognize(path: Path) -> Document:
                 if use_ocr:
                     import numpy as np
                     import pypdfium2 as pdfium
-                    from rapidocr_onnxruntime import RapidOCR
 
                     if ocr is None:
-                        ocr = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
+                        ocr = create_ocr()
                     with pdfium.PdfDocument(str(path)) as raster_doc:
                         page = raster_doc[number - 1]
                         bitmap = page.render(scale=3)
@@ -183,14 +192,13 @@ def ocr_words(image, ocr):
 def recognize_image(path: Path) -> Document:
     """Read a single image directly: no converted private file can outlive a killed worker."""
     import numpy as np
-    from PIL import Image, ImageOps
-    from rapidocr_onnxruntime import RapidOCR
+    from PIL import Image, ImageOps, UnidentifiedImageError
 
     path = Path(path)
     if path.stat().st_size > MAX_PDF_BYTES:
         raise DocumentError("Document exceeds 25 MiB")
     try:
-        with Image.open(path) as image:
+        with Image.open(path, formats=("PNG", "JPEG")) as image:
             if image.format not in {"PNG", "JPEG"} or getattr(image, "n_frames", 1) != 1:
                 raise DocumentError("Only single-frame PNG/JPEG images or PDFs are supported")
             if image.width * image.height > MAX_PIXELS:
@@ -199,9 +207,7 @@ def recognize_image(path: Path) -> Document:
             background = Image.new("RGB", oriented.size, "white")
             background.paste(oriented, mask=oriented.getchannel("A"))
             width, height = background.width / 3, background.height / 3
-            words = ocr_words(
-                np.array(background), RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
-            )
+            words = ocr_words(np.array(background), create_ocr())
         page = Page(1, width, height, "rapidocr", group_words(words))
         canonicalize(page)
         if len(page.text) > 100_000:
@@ -216,6 +222,8 @@ def recognize_image(path: Path) -> Document:
                 {"path": "", "code": "low_ocr_score", "message": "Image contains uncertain OCR"}
             )
         return Document([page], issues)
+    except UnidentifiedImageError as exc:
+        raise DocumentError("Only single-frame PNG/JPEG images or PDFs are supported") from exc
     except DocumentError:
         raise
     except Exception as exc:
