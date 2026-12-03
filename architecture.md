@@ -1,5 +1,7 @@
 # Monorepo and current baseline architecture
 
+The separately proposed [Azure architecture and implementation plan](docs/azure/proposal.html) and [management deck](docs/azure/presentation.html) describe a possible future cloud spike. They retain the JSON/evidence contract but require an approved cloud data boundary. No Azure resources or document-bearing calls are part of the implemented runtime described below.
+
 The repository contains independent projects under [spikes/](spikes/README.md). The service architecture below describes `spikes/baseline`; the separate full-schema layout/semantic batch architecture is described at the end of this page. Its uniform command registration remains planned. Each spike owns its Python project/lock, source, tests and Dockerfile. The root runner/CI discover registered manifests; shared fixtures, historical benchmarks and documentation stay at repository scope. See [ownership and build conventions](docs/monorepo.md).
 
 A PDF and JSON Schema enter one local service. Best-effort mode also accepts a single PNG/JPEG and an example JSON template. The service reads words and positions, proposes facts, checks the requested structure, and returns JSON with source evidence. No external AI service participates. See the [six-view architecture gallery](docs/diagrams/index.html) and [management presentation](docs/presentation/index.html).

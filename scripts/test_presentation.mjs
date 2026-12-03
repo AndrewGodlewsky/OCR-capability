@@ -86,6 +86,23 @@ test('comparison controller uses eight-slide boundaries and its own notes',()=>{
 });
 
 const confidence = await readFile(new URL('../docs/presentation/confidence.html', import.meta.url), 'utf8');
+
+const azure = await readFile(new URL('../docs/azure/presentation.html', import.meta.url), 'utf8');
+test('Azure management deck has twenty offline slides and the verified controller',()=>{
+  assert.equal((azure.match(/<section class="slide/g)||[]).length,20);
+  assert.equal(azure.match(/<script>([\s\S]*?)<\/script>/)[1],html.match(/<script>([\s\S]*?)<\/script>/)[1]);
+  assert.ok(!/<(?:script|link|img)[^>]+(?:src|href)=["']https?:/i.test(azure));
+  assert.ok(azure.includes('data:font/ttf;base64,'));
+  assert.ok(azure.includes('SIL OPEN FONT LICENSE'));
+});
+test('Azure slide navigation, notes and narrow-screen scaling use the complete deck',()=>{
+  const p=setup('#20',azure); assert.equal(p.get('count').textContent,'20 / 20');
+  assert.equal(p.get('next').disabled,true); p.key('Home');
+  assert.equal(p.get('count').textContent,'1 / 20'); p.key('n');
+  assert.equal(p.get('notes').hidden,false);
+  p.window.innerWidth=390;p.window.innerHeight=844;p.listeners.resize();
+  assert.ok(p.get('deckStage').style.transform.includes('scale(0.203125)'));
+});
 const confidenceA = JSON.parse(await readFile(new URL('../docs/benchmarks/field-confidence-v2-a.json', import.meta.url), 'utf8'));
 const confidenceC = JSON.parse(await readFile(new URL('../docs/benchmarks/field-confidence-v2-c.json', import.meta.url), 'utf8'));
 const confidenceFit = JSON.parse(await readFile(new URL('../docs/benchmarks/field-confidence-v2-calibration.json', import.meta.url), 'utf8'));

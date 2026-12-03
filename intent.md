@@ -64,3 +64,7 @@ The owner subsequently asked about allowing GPUs and requested pros and cons for
 ## Reusable private regression evidence
 
 The owner requested preservation of the supplied shipment and reference answers for future spikes. Keep that observed case locally with original bytes, baseline outputs and explicit schema adaptations; use the [shared scoring command](bench/local/README.md) to compare new saved predictions without publishing private data or presenting the case as a fresh holdout.
+
+## Proposed Azure alternative
+
+The owner requested a researched cloud proposal and management presentation. The [Azure plan](docs/azure/proposal.html) translates dynamic schemas, evidence, per-field confidence, rigorous evaluation and sensitive-data controls into a proposed Content Understanding workflow. It does not authorize document upload or replace the implemented local-only runtime. Keep cloud compatibility, cost assumptions and future acceptance gates separate from measured local results; approve the cloud data boundary before implementing or testing with sensitive documents.

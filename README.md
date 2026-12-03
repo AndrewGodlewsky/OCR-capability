@@ -109,3 +109,5 @@ Both owner-supplied shipments are frozen locally for future spike comparisons. R
 ## Azure alternative research
 
 The [Azure Foundry assessment](docs/research/azure-foundry-feasibility.md) maps the latest spike to custom hosting and managed document services, including pricing and sensitive-data boundaries. This is research only; the implemented spikes remain local and no private documents were uploaded.
+
+Open the [complete Azure HTML proposal and cost calculator](docs/azure/proposal.html) or the [20-slide management presentation](docs/azure/presentation.html). The [presenter guide](docs/azure/README.md) links setup, security, evaluation and pricing research, with explicit assumptions and remaining verification limits.
