@@ -1,0 +1,308 @@
+{
+  "research_date": "2026-12-02",
+  "source_file": "output_2026-11-29.csv",
+  "source_directory": "A:\\Claude\\Github API",
+  "source_bytes": 94003090,
+  "source_sha256": "f9affcc6ee938b95db51db6454b9ef4a755bab4abf25f5a2021db988c863c814",
+  "records": 280393,
+  "unique_github_ids": 280358,
+  "unique_names": 280358,
+  "snapshot_dates": {
+    "2026-11-29": 280393
+  },
+  "minimum_snapshot_stars": 200,
+  "broad_patterns": {
+    "business": "invoice|packing.list|bill.of.lading|receipt|document.intelligence|document.understanding|document.ai|intelligent.document",
+    "extraction": "(document|pdf|image|layout|table|form).{0,45}(extract|pars|recogn|understand)|(extract|pars).{0,45}(document|pdf|layout|table|form)",
+    "recognition": "\\bocr\\b|optical.character|table.recognition|layout.analysis|document.layout|key.information.extraction|key.value.extraction|visual.document",
+    "structured": "schema.{0,35}extract|extract.{0,35}schema|structured.data.extraction|structured.information.extraction|document.classif|document.split|pdf.to.json"
+  },
+  "broad_matches": 2119,
+  "focused_description_matches": 131,
+  "method_note": "Regex screening of name, description and topics, then manual focused triage and supplementary name/semantic-operator searches. Not an exhaustive audit or verified census of GitHub. Stars and license strings below are snapshot metadata, not current counts or rights clearance.",
+  "selected_repositories": [
+    {
+      "full_name": "google/langextract",
+      "description": "A Python library for extracting structured information from unstructured text using LLMs with precise source grounding and interactive visualization.",
+      "stars": "39406",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/google/langextract",
+      "pushed_at": "2026-11-29T18:09:50Z",
+      "research_lane": "grounding-planning"
+    },
+    {
+      "full_name": "jerryjliu/docjev",
+      "description": "A very fast document classifier/splitter using Jev ",
+      "stars": "566",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/jerryjliu/docjev",
+      "pushed_at": "2026-09-26T19:05:41Z",
+      "research_lane": "grounding-planning"
+    },
+    {
+      "full_name": "katanaml/sparrow",
+      "description": "Structured data extraction, instruction calling and agentic workflows with ML, LLM and Vision LLM",
+      "stars": "5234",
+      "license": "GPL-3.0",
+      "html_url": "https://github.com/katanaml/sparrow",
+      "pushed_at": "2026-11-26T11:57:12Z",
+      "research_lane": "grounding-planning"
+    },
+    {
+      "full_name": "lotus-data/lotus",
+      "description": "Optimized Agentic and LLM Bulk Processing Over Your Data",
+      "stars": "1745",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/lotus-data/lotus",
+      "pushed_at": "2026-11-10T19:47:14Z",
+      "research_lane": "grounding-planning"
+    },
+    {
+      "full_name": "mitdbg/palimpzest",
+      "description": "A System for Optimized Semantic Computation",
+      "stars": "250",
+      "license": "MIT",
+      "html_url": "https://github.com/mitdbg/palimpzest",
+      "pushed_at": "2026-09-17T21:44:53Z",
+      "research_lane": "grounding-planning"
+    },
+    {
+      "full_name": "ucbepic/docetl",
+      "description": "A system for agentic LLM-powered data processing and ETL",
+      "stars": "4290",
+      "license": "MIT",
+      "html_url": "https://github.com/ucbepic/docetl",
+      "pushed_at": "2026-11-17T17:51:36Z",
+      "research_lane": "grounding-planning"
+    },
+    {
+      "full_name": "bytedance/Dolphin",
+      "description": "The official repo for “Dolphin: Document Image Parsing via Heterogeneous Anchor Prompting”, ACL, 2025.",
+      "stars": "9065",
+      "license": "NOASSERTION",
+      "html_url": "https://github.com/bytedance/Dolphin",
+      "pushed_at": "2026-03-25T06:34:12Z",
+      "research_lane": "learned-methods"
+    },
+    {
+      "full_name": "clovaai/donut",
+      "description": "Official Implementation of OCR-free Document Understanding Transformer (Donut) and Synthetic Document Generator (SynthDoG), ECCV 2022",
+      "stars": "6922",
+      "license": "MIT",
+      "html_url": "https://github.com/clovaai/donut",
+      "pushed_at": "2024-07-11T15:33:26Z",
+      "research_lane": "learned-methods"
+    },
+    {
+      "full_name": "datalab-to/chandra",
+      "description": "OCR model that handles complex tables, forms, handwriting with full layout.",
+      "stars": "12785",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/datalab-to/chandra",
+      "pushed_at": "2026-11-16T20:12:47Z",
+      "research_lane": "learned-methods"
+    },
+    {
+      "full_name": "datalab-to/indra",
+      "description": "1M param OCR model - runs on CPU, 15x faster than tesseract, close to 1B+ param models in accuracy",
+      "stars": "2015",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/datalab-to/indra",
+      "pushed_at": "2026-11-24T17:36:17Z",
+      "research_lane": "learned-methods"
+    },
+    {
+      "full_name": "microsoft/table-transformer",
+      "description": "Table Transformer (TATR) is a deep learning model for extracting tables from unstructured documents (PDFs and images). This is also the official repository for the PubTables-1M dataset and GriTS evaluation metric.",
+      "stars": "2947",
+      "license": "MIT",
+      "html_url": "https://github.com/microsoft/table-transformer",
+      "pushed_at": "2024-06-24T13:41:20Z",
+      "research_lane": "learned-methods"
+    },
+    {
+      "full_name": "microsoft/unilm",
+      "description": "Large-scale Self-supervised Pre-training Across Tasks, Languages, and Modalities",
+      "stars": "22252",
+      "license": "MIT",
+      "html_url": "https://github.com/microsoft/unilm",
+      "pushed_at": "2026-09-21T03:27:00Z",
+      "research_lane": "learned-methods"
+    },
+    {
+      "full_name": "studio-dots-ai/dots.ocr",
+      "description": "Multilingual Document Layout Parsing in a Single Vision-Language Model",
+      "stars": "9252",
+      "license": "MIT",
+      "html_url": "https://github.com/studio-dots-ai/dots.ocr",
+      "pushed_at": "2026-03-24T14:43:26Z",
+      "research_lane": "learned-methods"
+    },
+    {
+      "full_name": "wenwenyu/PICK-pytorch",
+      "description": "Code for the paper \"PICK: Processing Key Information Extraction from Documents using Improved Graph Learning-Convolutional Networks\" (ICPR 2020)",
+      "stars": "569",
+      "license": "MIT",
+      "html_url": "https://github.com/wenwenyu/PICK-pytorch",
+      "pushed_at": "2024-07-25T11:02:59Z",
+      "research_lane": "learned-methods"
+    },
+    {
+      "full_name": "datalab-to/lift",
+      "description": "Extract structured data from documents quickly and accurately.",
+      "stars": "1300",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/datalab-to/lift",
+      "pushed_at": "2026-10-22T10:13:55Z",
+      "research_lane": "schema-workflows"
+    },
+    {
+      "full_name": "DocumindHQ/documind",
+      "description": "Open-source platform for extracting structured data from documents using AI.",
+      "stars": "1525",
+      "license": "NOASSERTION",
+      "html_url": "https://github.com/DocumindHQ/documind",
+      "pushed_at": "2025-05-15T07:57:08Z",
+      "research_lane": "schema-workflows"
+    },
+    {
+      "full_name": "enoch3712/ExtractThinker",
+      "description": "ExtractThinker is a Document Intelligence library for LLMs, offering ORM-style interaction for flexible and powerful document workflows.",
+      "stars": "1608",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/enoch3712/ExtractThinker",
+      "pushed_at": "2026-09-16T13:54:12Z",
+      "research_lane": "schema-workflows"
+    },
+    {
+      "full_name": "NanoNets/docext",
+      "description": "An on-premises, OCR-free unstructured data extraction, markdown conversion and benchmarking toolkit. (https://idp-leaderboard.org/)",
+      "stars": "2085",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/NanoNets/docext",
+      "pushed_at": "2026-03-17T09:41:55Z",
+      "research_lane": "schema-workflows"
+    },
+    {
+      "full_name": "NanoNets/docstrange",
+      "description": "Extract and convert data from any document, images, pdfs, word doc, ppt or URL into multiple formats (Markdown, JSON, CSV, HTML) with intelligent structured data extraction and advanced OCR.",
+      "stars": "1586",
+      "license": "MIT",
+      "html_url": "https://github.com/NanoNets/docstrange",
+      "pushed_at": "2025-10-31T14:00:01Z",
+      "research_lane": "schema-workflows"
+    },
+    {
+      "full_name": "rollroyces/py-idp",
+      "description": "AI-enabled Intelligent Document Processing for Python: 12+ LLM backends, Pydantic schemas, self-hosted OCR (Nanonets-OCR2-3B), auto-schema discovery, HITL review, prod FastAPI server. AGPL-3.0 + commercial.",
+      "stars": "298",
+      "license": "NOASSERTION",
+      "html_url": "https://github.com/rollroyces/py-idp",
+      "pushed_at": "2026-11-26T02:25:10Z",
+      "research_lane": "schema-workflows"
+    },
+    {
+      "full_name": "shcherbak-ai/contextgem",
+      "description": "Extract structured data and insights from documents using LLMs and decision models",
+      "stars": "2099",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/shcherbak-ai/contextgem",
+      "pushed_at": "2026-11-21T00:16:24Z",
+      "research_lane": "schema-workflows"
+    },
+    {
+      "full_name": "Zipstack/unstract",
+      "description": "LLM-Driven Extraction of Unstructured Data — Built for API Deployments & ETL Pipeline Workflows",
+      "stars": "7488",
+      "license": "AGPL-3.0",
+      "html_url": "https://github.com/Zipstack/unstract",
+      "pushed_at": "2026-11-29T15:16:40Z",
+      "research_lane": "schema-workflows"
+    },
+    {
+      "full_name": "axa-group/Parsr",
+      "description": "Transforms PDF, Documents and Images into Enriched Structured Data",
+      "stars": "6175",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/axa-group/Parsr",
+      "pushed_at": "2026-03-20T13:14:26Z",
+      "research_lane": "structure-tables"
+    },
+    {
+      "full_name": "camelot-dev/camelot",
+      "description": "A Python library to extract tabular data from PDFs",
+      "stars": "3862",
+      "license": "MIT",
+      "html_url": "https://github.com/camelot-dev/camelot",
+      "pushed_at": "2026-11-28T11:31:23Z",
+      "research_lane": "structure-tables"
+    },
+    {
+      "full_name": "conjuncts/gmft",
+      "description": "Lightweight, performant, deep table extraction",
+      "stars": "545",
+      "license": "MIT",
+      "html_url": "https://github.com/conjuncts/gmft",
+      "pushed_at": "2026-07-24T02:53:16Z",
+      "research_lane": "structure-tables"
+    },
+    {
+      "full_name": "deepdoctection/deepdoctection",
+      "description": "A Repo For Document AI",
+      "stars": "3277",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/deepdoctection/deepdoctection",
+      "pushed_at": "2026-11-29T16:01:50Z",
+      "research_lane": "structure-tables"
+    },
+    {
+      "full_name": "firecrawl/pdf-inspector",
+      "description": "Fast Rust library for PDF inspection, classification, and text extraction. Intelligently detects scanned vs text-based PDFs to enable smart routing decisions.",
+      "stars": "20155",
+      "license": "MIT",
+      "html_url": "https://github.com/firecrawl/pdf-inspector",
+      "pushed_at": "2026-11-26T11:32:34Z",
+      "research_lane": "structure-tables"
+    },
+    {
+      "full_name": "opendataloader-project/opendataloader-pdf",
+      "description": "PDF Parser for AI-ready data. Automate PDF accessibility. Open-source.",
+      "stars": "30380",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/opendataloader-project/opendataloader-pdf",
+      "pushed_at": "2026-11-26T18:01:14Z",
+      "research_lane": "structure-tables"
+    },
+    {
+      "full_name": "RapidAI/RapidTable",
+      "description": "基于序列表格识别算法推理库，集成PP-Structure和modelscope等表格识别算法。",
+      "stars": "439",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/RapidAI/RapidTable",
+      "pushed_at": "2026-04-23T10:46:21Z",
+      "research_lane": "structure-tables"
+    },
+    {
+      "full_name": "run-llama/liteparse",
+      "description": "A fast, helpful, and open-source document parser",
+      "stars": "13513",
+      "license": "Apache-2.0",
+      "html_url": "https://github.com/run-llama/liteparse",
+      "pushed_at": "2026-11-29T21:04:41Z",
+      "research_lane": "structure-tables"
+    },
+    {
+      "full_name": "xberg-io/xberg",
+      "description": "The fast, precise document-intelligence engine for every language: text, tables and metadata from 100+ formats, with OCR, transcription and code intelligence.",
+      "stars": "9631",
+      "license": "MIT",
+      "html_url": "https://github.com/xberg-io/xberg",
+      "pushed_at": "2026-11-29T20:56:22Z",
+      "research_lane": "structure-tables"
+    }
+  ],
+  "not_found_in_snapshot": [],
+  "focused_pattern": "docetl|langextract|gmft|table.transformer|layoutlm|deepseek.ocr|glm.ocr|olmocr|key.information|key.value.extraction|document.extraction|document.pars|document.understand|schema.based|schema.driven|schema.guided|invoice.extract|extract.{0,25}invoice|pdf.{0,12}json|json.{0,12}pdf|document.classif|structured.data.extraction|document.intelligen",
+  "supplemental_pattern": "docetl|docwrangler|docagent|langextract|gmft|docjev|table.transformer|semantic.operators|llm.powered.data.processing|json.schema.{0,30}(document|extract)|schema.{0,25}(pdf|document)",
+  "csv_reader": "Python csv.DictReader, utf-8-sig, newline=\"\", field_size_limit=10000000; case-insensitive regex across full_name + description + topics. Focused search applies to broad matches; supplementary search applies to all rows."
+}

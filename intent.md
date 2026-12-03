@@ -48,3 +48,7 @@ The owner requested deep research into alternative GitHub repositories and metho
 ## Completed full-schema comparison
 
 The second batch path and its complete 24-original/ten-variant comparison are implemented. It improves partial recovery but does not establish production viability: 153/486 original values correct, ten of 58 rows correct, zero exact tables/documents. The [measured comparison](docs/spike2-comparison.md), [management slides](docs/presentation/comparison.html) and [recorded failures](docs/benchmarks/layout-semantic-v2-analysis.md) are the completion evidence for this bounded goal. Post-benchmark transport repairs have separately labeled retests; frozen results are never replaced. The broader challenger/holdout/service roadmap remains open.
+
+## Catalogue-guided component research
+
+The owner supplied the newest local GitHub repository CSV to search for existing solutions. The [findings](docs/research/github-catalog-findings.md) preserve screening provenance, selected repositories, exact-source evidence and proposed controlled comparisons. Reuse sound document/row/source handling before expanding custom orchestration. Research-only findings do not change the local-only runtime contract or constitute a new benchmark.

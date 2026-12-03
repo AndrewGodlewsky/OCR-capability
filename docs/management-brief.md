@@ -79,3 +79,7 @@ Supporting material: [full benchmark and per-document results](public-benchmark.
 ## Trying the second approach
 
 The second spike is a local batch process that accepts caller-defined JSON Schema, including nested information, numbers and item rows. The [runbook](../spikes/layout-semantic/README.md) explains setup and a fictional invoice test. The baseline web demo remains separate. The [first-build report](spike2-first-build.md) preserves earlier scalar-only experiments; it is not the full comparison. Reliable completeness, unseen supplier testing, confidence calibration and an interactive review service remain unfinished.
+
+## Existing projects can reduce the next experiment's implementation work
+
+A deeper [GitHub catalogue review](research/github-catalog-findings.md) found existing techniques for selecting relevant pages, keeping document context together, reconstructing table rows and checking extracted relationships. These give us specific components to compare before building more custom logic. None was verified as a complete replacement meeting our accuracy, CPU, privacy and dynamic-schema requirements. Some advertised local systems still use hosted decision engines or restricted model weights, so exact-version admission remains part of the work. No new accuracy result is claimed from this research.
