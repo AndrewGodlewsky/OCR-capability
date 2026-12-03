@@ -105,3 +105,7 @@ Keep real customer documents, extracted payloads, credentials, and model weights
 ## Local shipment regression test
 
 Both owner-supplied shipments are frozen locally for future spike comparisons. Run `python scripts/local_eval.py verify` for the first or add `--case shipment-02-v1` for the second; see the [private evaluation instructions](bench/local/README.md) for inputs, baseline replay and grading new results. Private documents and labels are excluded from GitHub and CI.
+
+## Azure alternative research
+
+The [Azure Foundry assessment](docs/research/azure-foundry-feasibility.md) maps the latest spike to custom hosting and managed document services, including pricing and sensitive-data boundaries. This is research only; the implemented spikes remain local and no private documents were uploaded.
