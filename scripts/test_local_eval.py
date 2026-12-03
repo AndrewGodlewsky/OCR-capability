@@ -1,9 +1,12 @@
 import hashlib
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+import local_eval
 from local_eval import grade, verify_fixture
 
 
@@ -75,6 +78,86 @@ class LocalEvaluationTests(unittest.TestCase):
                 (root / "manifest.json").write_bytes(data)
                 with self.assertRaises(ValueError):
                     verify_fixture(root, hashlib.sha256(data).hexdigest())
+
+    def test_partition_schemas_must_have_frozen_hashes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest, _ = self.make_fixture(root)
+            manifest["documents"][0]["adapted_schemas"] = ["unhashed-part.json"]
+            data = json.dumps(manifest).encode()
+            (root / "manifest.json").write_bytes(data)
+            with self.assertRaises(ValueError):
+                verify_fixture(root, hashlib.sha256(data).hexdigest())
+
+    def test_selected_case_uses_its_reference_and_rejects_other_fixture(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            catalog = root / "bench/local"
+            catalog.mkdir(parents=True)
+            for name, answer in (("shipment-v1", 1), ("shipment-02-v1", 7)):
+                fixture = root / name
+                fixture.mkdir()
+                manifest, _ = self.make_fixture(fixture)
+                reference = json.dumps({"first": {"a": answer}}).encode()
+                (fixture / "reference.json").write_bytes(reference)
+                manifest["id"] = name
+                manifest["files"]["reference.json"] = hashlib.sha256(reference).hexdigest()
+                data = json.dumps(manifest).encode()
+                (fixture / "manifest.json").write_bytes(data)
+                (catalog / (name + ".json")).write_text(
+                    json.dumps(
+                        {
+                            "id": name,
+                            "fixture_path": name,
+                            "manifest_sha256": hashlib.sha256(data).hexdigest(),
+                        }
+                    )
+                )
+            predictions = root / "predictions.json"
+            predictions.write_text('{"first":{"a":7}}')
+            provenance = root / "provenance.json"
+            provenance.write_text('{"test":"invented"}')
+            argv = [
+                "local_eval",
+                "score",
+                "--case",
+                "shipment-02-v1",
+                "--predictions",
+                str(predictions),
+                "--provenance",
+                str(provenance),
+                "--experiment",
+                "test",
+                "--schema-profile",
+                "field-confidence-partitioned",
+                "--out",
+                str(root / "result"),
+            ]
+            with (
+                patch.object(local_eval, "ROOT", root),
+                patch("sys.argv", argv),
+                patch("sys.stdout", io.StringIO()),
+            ):
+                local_eval.main()
+            report = json.loads((root / "result/report.json").read_text())
+            self.assertEqual(report["fixture"], "shipment-02-v1")
+            self.assertEqual(report["grades"]["proposals"]["overall"]["correct_nonnull"], 1)
+            with (
+                patch.object(local_eval, "ROOT", root),
+                patch(
+                    "sys.argv",
+                    [
+                        "local_eval",
+                        "verify",
+                        "--case",
+                        "shipment-02-v1",
+                        "--fixture",
+                        str(root / "shipment-v1"),
+                    ],
+                ),
+                self.assertRaises(ValueError),
+            ):
+                local_eval.main()
 
 
 if __name__ == "__main__":

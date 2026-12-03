@@ -167,3 +167,9 @@ The separate CPU native-call audit also passed: actual inference, scalar rereadi
 The new standard-library test module failed before the scorer existed; all five regression tests pass with the implementation. They cover null/missing/numeric/boolean distinctions, strict strings, repeated ordered rows, failed-case denominators, immutable hashes and path containment. All 17 shared Python tests, 14 Node checks, three manifest checks and shared lint/format checks passed.
 
 The private fixture contains 24 hashed files plus its pinned manifest. Local verification copied original inputs without changing them, reproduced every prior per-document/aggregate scalar and row metric exactly with the shared scorer, then restored the backup archive into a separate directory and verified all frozen hashes. This is scoring replay, not new inference. No model source, image, dependency, runtime or historical public benchmark changed. CI tests invented data only; private inputs/results remain ignored. See [the evaluation instructions](../bench/local/README.md).
+
+## Second private shipment evaluation admission (2026-12-03)
+
+The independent `shipment-02-v1` fixture preserves four PDFs and 65 hashed files plus its manifest, including the owner answers, six extraction passes and partitioned schemas. Both new regression tests failed before the case selector and partition-hash checks were implemented, then passed. All 19 shared Python tests, 14 Node checks, three manifest checks and shared lint/format checks passed.
+
+Saved-output replay exactly reproduced every original aggregate, per-document and row metric for proposals and source-checked results, with identical prediction hashes. The backup archive passed its pinned hash and ZIP integrity check, restored to a fresh directory, and passed all 65 file hashes. The first fixture also passed its existing pinned manifest unchanged. No inference was rerun; private documents and answers remain excluded from GitHub and CI.

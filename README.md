@@ -104,4 +104,4 @@ Keep real customer documents, extracted payloads, credentials, and model weights
 
 ## Local shipment regression test
 
-The owner-supplied shipment is frozen locally for future spike comparisons. Run `python scripts/local_eval.py verify`; see the [private evaluation instructions](bench/local/README.md) for inputs, baseline replay and grading new results. Private documents and labels are excluded from GitHub and CI.
+Both owner-supplied shipments are frozen locally for future spike comparisons. Run `python scripts/local_eval.py verify` for the first or add `--case shipment-02-v1` for the second; see the [private evaluation instructions](bench/local/README.md) for inputs, baseline replay and grading new results. Private documents and labels are excluded from GitHub and CI.

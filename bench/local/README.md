@@ -1,6 +1,11 @@
 # Private shipment regression evaluation
 
-`shipment-v1` preserves the owner's three related shipment PDFs, original schema, reference answers and the first NuExtract3 results. It is an **observed regression case from one shipment**, not a supplier holdout or confidence calibration dataset.
+Two private fixtures preserve the owner's PDFs, original schemas, reference answers and saved NuExtract3 results. Each is an **observed regression case from one shipment**, not a supplier holdout or confidence calibration dataset.
+
+| Case | Documents | Baseline schema profile | Descriptor |
+|---|---:|---|---|
+| `shipment-v1` (default) | 3 | `field-confidence-adapted` | [Frozen identity](shipment-v1.json) |
+| `shipment-02-v1` | 4 | `field-confidence-partitioned` | [Frozen identity](shipment-02-v1.json) |
 
 Only the descriptor, scorer and instructions are committed. The actual documents, schemas, answers, values, baseline results and archive stay under ignored `artifacts/local-evals/`. Do not publish these files or add their contents to CI logs. On another machine, obtain the fixture through an authorized local transfer; there is no download fallback.
 
@@ -21,9 +26,10 @@ From repository root:
 
 ```sh
 python scripts/local_eval.py verify
+python scripts/local_eval.py verify --case shipment-02-v1
 ```
 
-All frozen bytes must match. Missing private data is an explicit failure, not a skipped inference pass. A restored fixture can be checked with `--fixture path/to/shipment-v1`.
+All frozen bytes must match. Missing private data is an explicit failure, not a skipped inference pass. A restored fixture can be checked with `--case shipment-02-v1 --fixture path/to/shipment-02-v1` (omit `--case` for the first fixture). Selecting a case always selects its committed manifest hash; a fixture override cannot silently switch reference answers.
 
 ## Run a future spike
 
@@ -41,7 +47,7 @@ Save fresh outputs outside the fixture. Combine predictions under these original
 
 Replace each object with that document's predicted fields. Keep failed documents as empty objects and retain failure diagnostics in the run provenance. Missing document results are still scored against all expected values. Preserve array order and repeated rows. Do not manually repair the saved predictions before grading.
 
-Create a provenance JSON object recording source revision/hashes, model and image identity, hardware, inference configuration, schema adaptation, latency and failures. The scorer preserves this object and its hash but cannot independently attest to a future caller's metadata. Choose `original` or `field-confidence-adapted` explicitly; a new adapter needs a documented profile before claiming a comparable run.
+Create a provenance JSON object recording source revision/hashes, model and image identity, hardware, inference configuration, schema adaptation, latency and failures. The scorer preserves this object and its hash but cannot independently attest to a future caller's metadata. Choose `original`, `field-confidence-adapted`, or `field-confidence-partitioned` explicitly; a new adapter needs a documented profile before claiming a comparable run.
 
 ```sh
 python scripts/local_eval.py score --predictions artifacts/my-spike/run-01/combined.proposed.json --source-checked artifacts/my-spike/run-01/combined.source_checked.json --provenance artifacts/my-spike/run-01/provenance.json --experiment my-spike-run-01 --schema-profile original --out artifacts/local-evals/runs/my-spike-run-01
@@ -56,6 +62,18 @@ python scripts/local_eval.py score --predictions artifacts/local-evals/shipment-
 ```
 
 The original schema was not directly admitted by that spike: local references were expanded, array bounds added, and unsupported assertions deferred to original-schema validation. Preserve that distinction in comparisons.
+
+## Second shipment
+
+`artifacts/local-evals/shipment-02-v1` has the same fixture layout, with its own `manifest.json`, inputs, reference, adapters and `baseline/field-confidence-v2` directory. The sibling `shipment-02-v1.zip` is its local backup. The original first fixture remains unchanged.
+
+The second combined output uses `packing_list`, `commercial_invoice`, `sea_waybill`, and `customs_entry_7501` as root keys. Its reference answers arrived after the initial predictions were frozen. The baseline invoice schema used two passes (99+12 scalar definitions), and customs used two (98+18), staying within the existing 100-field extraction limit. Their merged results were jointly source-checked. Preserve all six extraction-pass results, schema partitions, joint-verification results and pre-grading hashes when comparing this profile with another spike.
+
+```sh
+python scripts/local_eval.py score --case shipment-02-v1 --predictions artifacts/local-evals/shipment-02-v1/baseline/field-confidence-v2/combined.proposed.json --source-checked artifacts/local-evals/shipment-02-v1/baseline/field-confidence-v2/combined.source_checked.json --provenance artifacts/local-evals/shipment-02-v1/baseline/field-confidence-v2/test-report.json --experiment shipment-02-baseline-replay --schema-profile field-confidence-partitioned --out artifacts/local-evals/runs/shipment-02-baseline-replay
+```
+
+For a new spike, replace the prediction/provenance paths, experiment ID, schema profile and output directory; keep `--case shipment-02-v1`. Case identity and metric definitions remain fixed. Do not pool the two shipments and claim seven independent supplier groups.
 
 ## Scoring contract: local-exact-v1
 

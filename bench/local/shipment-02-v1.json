@@ -1,0 +1,15 @@
+{
+  "id": "shipment-02-v1",
+  "classification": "private-local",
+  "fixture_path": "artifacts/local-evals/shipment-02-v1",
+  "manifest_sha256": "691cc1ac0de3bc0b245d292acc390af08ca56f84d8e68a82214204eaef0f1dac",
+  "archive_path": "artifacts/local-evals/shipment-02-v1.zip",
+  "archive_sha256": "80c356090653a17ce638dbd71e7149f915a4d92ae4d14025abb106bf4cdd92b2",
+  "document_count": 4,
+  "group_count": 1,
+  "split": "observed-regression",
+  "reference_source": "owner-provided-after-inference",
+  "scorer": "local-exact-v1",
+  "baseline_schema_profile": "field-confidence-partitioned",
+  "ci_data_available": false
+}

@@ -1,4 +1,4 @@
-"""Verify the private shipment fixture and score saved outputs from any spike offline."""
+"""Verify private shipment fixtures and score saved outputs from any spike offline."""
 
 import argparse
 import hashlib
@@ -118,6 +118,9 @@ def verify_fixture(root, expected_digest):
     required.update(
         doc["adapted_schema"] for doc in manifest["documents"] if "adapted_schema" in doc
     )
+    required.update(
+        path for doc in manifest["documents"] for path in doc.get("adapted_schemas", [])
+    )
     if not required.issubset(manifest["files"]):
         raise ValueError("fixture lacks required input hashes")
     for name, expected in manifest["files"].items():
@@ -142,16 +145,27 @@ def verify_fixture(root, expected_digest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["verify", "score"])
-    parser.add_argument("--fixture", type=Path, default=ROOT / "artifacts/local-evals/shipment-v1")
+    parser.add_argument(
+        "--case",
+        choices=sorted(p.stem for p in (ROOT / "bench/local").glob("*.json")),
+        default="shipment-v1",
+    )
+    parser.add_argument("--fixture", type=Path)
     parser.add_argument("--predictions", type=Path)
     parser.add_argument("--source-checked", type=Path)
     parser.add_argument("--experiment")
-    parser.add_argument("--schema-profile", choices=["original", "field-confidence-adapted"])
+    parser.add_argument(
+        "--schema-profile",
+        choices=["original", "field-confidence-adapted", "field-confidence-partitioned"],
+    )
     parser.add_argument("--provenance", type=Path)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    descriptor = read_json(ROOT / "bench/local/shipment-v1.json")
+    descriptor = read_json(ROOT / "bench/local" / (args.case + ".json"))
+    args.fixture = args.fixture or ROOT / descriptor["fixture_path"]
     manifest = verify_fixture(args.fixture, descriptor["manifest_sha256"])
+    if manifest["id"] != descriptor["id"] or descriptor["id"] != args.case:
+        raise ValueError("descriptor and fixture identities differ")
     if args.command == "verify":
         print(
             f"Verified {manifest['id']}: {len(manifest['documents'])} documents; {len(manifest['files'])} frozen files"
