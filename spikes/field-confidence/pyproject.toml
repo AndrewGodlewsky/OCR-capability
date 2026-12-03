@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "docjson-field-confidence"
+version = "0.1.0"
+description = "Contained NuExtract3 and experimental field correctness calibration"
+requires-python = ">=3.12,<3.13"
+dependencies = ["jsonschema==4.26.0", "rfc3339-validator==0.1.4", "pdfplumber==0.11.11", "pypdfium2>=5", "pillow>=11", "scikit-learn>=1.7,<2", "numpy>=2,<3", "reportlab>=4.3"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.11"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["spike3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires provisioned model and offline container"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

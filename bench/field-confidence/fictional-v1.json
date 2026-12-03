@@ -1,0 +1,4206 @@
+{
+  "version": "fictional-v1",
+  "purpose": "Synthetic calibration feasibility; not production validation",
+  "cases": [
+    {
+      "id": "fictional-00-0",
+      "group": "layout-00",
+      "split": "train",
+      "family": "invoice",
+      "variant": 0,
+      "file": "fictional-00-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-000-703",
+        "sender": "Harbor 0 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-000-814",
+        "items": [
+          {
+            "sku": "P-100",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-101",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-102",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "da6a6cb4b67a2fa8935b5db72ea95ffc163ce4998d4441cea214afab2fd9e397",
+      "truth_sha256": "0197878715121756e4f1720574ef8eaf1316ba06688845ea76aecaf4fa5e8e14",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-00-1",
+      "group": "layout-00",
+      "split": "train",
+      "family": "invoice",
+      "variant": 1,
+      "file": "fictional-00-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-001-703",
+        "sender": "Harbor 0 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-001-814",
+        "items": [
+          {
+            "sku": "P-100",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-101",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-102",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "bb4d3585519f79054076b5f0468f8f8e38fd5a0df6123c457cfcd8031d473fc0",
+      "truth_sha256": "3fae3b1b10935fa4ae00c9bb44bdd03573dfea8d9ec52ff1851a29bc3b6399f1",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-00-2",
+      "group": "layout-00",
+      "split": "train",
+      "family": "invoice",
+      "variant": 2,
+      "file": "fictional-00-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-002-703",
+        "sender": "Harbor 0 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-002-814",
+        "items": [
+          {
+            "sku": "P-100",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-101",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-102",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-101",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "bb40a0989d3aafed6ddaaed11fc1979b4158787aa6214876abf1e0009a0fa208",
+      "truth_sha256": "73f9232c1e504099588174fa8816aa8fb28670792d0b2ea8c47f7afd94ab8fc2",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-00-3",
+      "group": "layout-00",
+      "split": "train",
+      "family": "invoice",
+      "variant": 3,
+      "file": "fictional-00-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-003-703",
+        "sender": "Harbor 0 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-100",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-101",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-102",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "90e3c73773b5477da3be35a09bb18028a293dee51813abb20573d6361ab841e9",
+      "truth_sha256": "7c4c870fd72fdb30b19cf6c2722a3522678cd5063d4d1073dbc57b45d5758f29",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-01-0",
+      "group": "layout-01",
+      "split": "train",
+      "family": "packing_list",
+      "variant": 0,
+      "file": "fictional-01-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-010-703",
+        "sender": "Harbor 1 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-010-814",
+        "items": [
+          {
+            "sku": "P-110",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-111",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-112",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "e9863742148f4e35e3a5c4d4fd1b8bfdbf5cd08c705087e6ba212c2a74ebcb3b",
+      "truth_sha256": "4a00932db4ce8b6f59cb2fb3534d18f2b287ee1df13aea2d259dec3d63f62a07",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-01-1",
+      "group": "layout-01",
+      "split": "train",
+      "family": "packing_list",
+      "variant": 1,
+      "file": "fictional-01-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-011-703",
+        "sender": "Harbor 1 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-011-814",
+        "items": [
+          {
+            "sku": "P-110",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-111",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-112",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "082a7d724824a7a2ff92c27a737c35adb075d545a4e0bd1795482dcaf8ab2a48",
+      "truth_sha256": "a04e8a9b5bcff3418f6aebf7be797c8d4ceed6f4bb5510bff63c77fd6add8d96",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-01-2",
+      "group": "layout-01",
+      "split": "train",
+      "family": "packing_list",
+      "variant": 2,
+      "file": "fictional-01-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-012-703",
+        "sender": "Harbor 1 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-012-814",
+        "items": [
+          {
+            "sku": "P-110",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-111",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-112",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-111",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "86828c4ba1987e8f80667457b708eb60e44936712c981fbed50c73bd6ace2bc2",
+      "truth_sha256": "81c66978938ad690b8d65e6178b46c1da58b131d4cafb32eaace47c99d3d31aa",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-01-3",
+      "group": "layout-01",
+      "split": "train",
+      "family": "packing_list",
+      "variant": 3,
+      "file": "fictional-01-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-013-703",
+        "sender": "Harbor 1 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-110",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-111",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-112",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "1d22f6a37fbb1e38a7e903777ede0c42be169124b885eac07ccceb5a30aa0e59",
+      "truth_sha256": "d558d843cdf0425e54bff5a33a63817b0a0a15c15b249f42c4ca68d6f0d10893",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-02-0",
+      "group": "layout-02",
+      "split": "train",
+      "family": "shipping_document",
+      "variant": 0,
+      "file": "fictional-02-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-020-703",
+        "sender": "Harbor 2 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-020-814",
+        "items": [
+          {
+            "sku": "P-120",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-121",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-122",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "2ddbeace7df158ce8b6bbc2db1e039a38dd4adf0360fbc323be745fd944bba3c",
+      "truth_sha256": "d271f37587c090bcc1db4f249f1a7e959be5ee4953696867a216f4dc5d1346e2",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-02-1",
+      "group": "layout-02",
+      "split": "train",
+      "family": "shipping_document",
+      "variant": 1,
+      "file": "fictional-02-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-021-703",
+        "sender": "Harbor 2 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-021-814",
+        "items": [
+          {
+            "sku": "P-120",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-121",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-122",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "9f18446439675a822977425baadef2beac7538c1f08bde4b050986ffd613b9ac",
+      "truth_sha256": "af64426e99be22ca9673a7be6bc51e285313588f95edb6ee41644b4b3cc000dc",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-02-2",
+      "group": "layout-02",
+      "split": "train",
+      "family": "shipping_document",
+      "variant": 2,
+      "file": "fictional-02-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-022-703",
+        "sender": "Harbor 2 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-022-814",
+        "items": [
+          {
+            "sku": "P-120",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-121",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-122",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-121",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "f7e327d3054cd3231cbb217d31b00b6d5ebf105df6975ead508d19eec7d4305b",
+      "truth_sha256": "eac55936b38edc944196c2ffe772ff42c19cc81ae09cae7e0d6aacaaa14bdfd0",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-02-3",
+      "group": "layout-02",
+      "split": "train",
+      "family": "shipping_document",
+      "variant": 3,
+      "file": "fictional-02-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-023-703",
+        "sender": "Harbor 2 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-120",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-121",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-122",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "f2e0a6c020ac0852dc9304d233c5191aa267d084fca656e01fce17d7e274d465",
+      "truth_sha256": "406eb601c761c56a08050f7f7cbfc7e9290f9a05200296bd01debfaf2777c785",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-03-0",
+      "group": "layout-03",
+      "split": "train",
+      "family": "invoice",
+      "variant": 0,
+      "file": "fictional-03-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-030-703",
+        "sender": "Harbor 3 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-030-814",
+        "items": [
+          {
+            "sku": "P-130",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-131",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-132",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "b34e7f47db013a1e01b4452ec40dd519534c713bfc239f53db8b5cb22c402284",
+      "truth_sha256": "a765274d7580d6a4fab4f843bc37939f22ea5a7ea08bd2a66d64e49975df60cf",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-03-1",
+      "group": "layout-03",
+      "split": "train",
+      "family": "invoice",
+      "variant": 1,
+      "file": "fictional-03-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-031-703",
+        "sender": "Harbor 3 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-031-814",
+        "items": [
+          {
+            "sku": "P-130",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-131",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-132",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "12aa3d28ba7dbb94cf28c30d204755527eb54b5027616d5317f530a915baee1c",
+      "truth_sha256": "1efc6b0f9565d7381144ab573ae9eabb42fa080d64f26811fc41dda833b13465",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-03-2",
+      "group": "layout-03",
+      "split": "train",
+      "family": "invoice",
+      "variant": 2,
+      "file": "fictional-03-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-032-703",
+        "sender": "Harbor 3 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-032-814",
+        "items": [
+          {
+            "sku": "P-130",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-131",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-132",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-131",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "594c32041e1b661272151ebafb58305ff6f1e8acd5d2149d8c2017e1ea2819d9",
+      "truth_sha256": "2e6bd4cb5ca1fd9ef2599527872ea31a490a8f868bd0b1f1889b46973cb6bb32",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-03-3",
+      "group": "layout-03",
+      "split": "train",
+      "family": "invoice",
+      "variant": 3,
+      "file": "fictional-03-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-033-703",
+        "sender": "Harbor 3 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-130",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-131",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-132",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "cd3f58dba533e7704657f00358e0177abbdfc61e4eb1e056cce08136ddb99274",
+      "truth_sha256": "0011646a5096c89065d25ef9f0da64948f0939b08ef22482be2695463a0faba2",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-04-0",
+      "group": "layout-04",
+      "split": "train",
+      "family": "packing_list",
+      "variant": 0,
+      "file": "fictional-04-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-040-703",
+        "sender": "Harbor 4 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-040-814",
+        "items": [
+          {
+            "sku": "P-140",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-141",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-142",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "768dc09e121e433a6cf638d8f003f59b8b7d27d9e02bcb3fc1ef2df698977dc5",
+      "truth_sha256": "4ff55d6422682e7f47d891c5ee07bd28a07bb297dfb57730e0a20a8385863097",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-04-1",
+      "group": "layout-04",
+      "split": "train",
+      "family": "packing_list",
+      "variant": 1,
+      "file": "fictional-04-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-041-703",
+        "sender": "Harbor 4 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-041-814",
+        "items": [
+          {
+            "sku": "P-140",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-141",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-142",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "cc913987690c95c3aa354571fba2fb9350c42f8c09199ef7b8d9e2a5bf161332",
+      "truth_sha256": "42840eee01138ba04abd2ea86b04e9c71da710966fec19786d4321d60bca2ca3",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-04-2",
+      "group": "layout-04",
+      "split": "train",
+      "family": "packing_list",
+      "variant": 2,
+      "file": "fictional-04-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-042-703",
+        "sender": "Harbor 4 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-042-814",
+        "items": [
+          {
+            "sku": "P-140",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-141",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-142",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-141",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "0406b93bf4c7034889b3c96aa898ba26d9b234af1f33b77c9b9449841116ce0e",
+      "truth_sha256": "c9a010fade4b9dad2df2b0643468f6c9068ae605f5810c791575076606447102",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-04-3",
+      "group": "layout-04",
+      "split": "train",
+      "family": "packing_list",
+      "variant": 3,
+      "file": "fictional-04-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-043-703",
+        "sender": "Harbor 4 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-140",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-141",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-142",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "e28f1992479beddddead5d1db2b205ed069d6cc098b8c54f2e7b666fae24a234",
+      "truth_sha256": "2a555e73fdb1b9a28aea481c3c2233aa25eaa057be85dd5f544dd3c3d55993ec",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-05-0",
+      "group": "layout-05",
+      "split": "train",
+      "family": "shipping_document",
+      "variant": 0,
+      "file": "fictional-05-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-050-703",
+        "sender": "Harbor 5 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-050-814",
+        "items": [
+          {
+            "sku": "P-150",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-151",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-152",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "e62cddb84cedeaffc6029dfdb84b19cd7613cf4fb55a98df1973a962c0c6e7b6",
+      "truth_sha256": "6e7296e72bef8e43fb774bc770dc209097c5fb4f0b5d272999b171fe25719d2a",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-05-1",
+      "group": "layout-05",
+      "split": "train",
+      "family": "shipping_document",
+      "variant": 1,
+      "file": "fictional-05-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-051-703",
+        "sender": "Harbor 5 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-051-814",
+        "items": [
+          {
+            "sku": "P-150",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-151",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-152",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "c1a75ada2746e09afe26df9ccca44842c37c7f6ff1e0c6218a3393a181871318",
+      "truth_sha256": "0b7df49ad10d075930b537c0f945f24d19ef18b30e12f20215bd3f16a4a2c556",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-05-2",
+      "group": "layout-05",
+      "split": "train",
+      "family": "shipping_document",
+      "variant": 2,
+      "file": "fictional-05-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-052-703",
+        "sender": "Harbor 5 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-052-814",
+        "items": [
+          {
+            "sku": "P-150",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-151",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-152",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-151",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "76e9eb890ca62e41bf92ae1d774037ac9f8f4ee899d26070a2cd33c475d01a08",
+      "truth_sha256": "15bdadf48d8dbb0abb6739908ed6e5302da569d04f3b6be8c6c9bba26f11c453",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-05-3",
+      "group": "layout-05",
+      "split": "train",
+      "family": "shipping_document",
+      "variant": 3,
+      "file": "fictional-05-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-053-703",
+        "sender": "Harbor 5 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-150",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-151",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-152",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "b55bf259bafe1f430366b0029543b56e44c4049b0fa504b7f48d3b8f736c6927",
+      "truth_sha256": "80af32dd1968d9644624138245c5861dd1c66f010ff7cccb9b59bfe04f12420a",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-06-0",
+      "group": "layout-06",
+      "split": "calibration",
+      "family": "invoice",
+      "variant": 0,
+      "file": "fictional-06-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-060-703",
+        "sender": "Harbor 6 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-060-814",
+        "items": [
+          {
+            "sku": "P-160",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-161",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-162",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "bcda8aad21c329e9ddd0460f7daa1fe1d822c8a33e4f44bccf90422474bd665a",
+      "truth_sha256": "2853a53059124a0f60bf3fd9a53d02523eda6c3a07af63ceb8f8dc7c81912501",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-06-1",
+      "group": "layout-06",
+      "split": "calibration",
+      "family": "invoice",
+      "variant": 1,
+      "file": "fictional-06-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-061-703",
+        "sender": "Harbor 6 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-061-814",
+        "items": [
+          {
+            "sku": "P-160",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-161",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-162",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "3e31e7253531d58373933a45e4d924048db37b242bf76cb7f69215dcf9c359f8",
+      "truth_sha256": "11d2760636b8ebd32310512f063869e8d0011195fea9406d9d12e64b70b6176b",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-06-2",
+      "group": "layout-06",
+      "split": "calibration",
+      "family": "invoice",
+      "variant": 2,
+      "file": "fictional-06-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-062-703",
+        "sender": "Harbor 6 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-062-814",
+        "items": [
+          {
+            "sku": "P-160",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-161",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-162",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-161",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "614a23f1c8a6ce4d86ea4bd4b24e78604100b1cbfed4d0f9ef5e998760833476",
+      "truth_sha256": "0c16d3d6ce5a2a5f1ae26cd4b02a6c2064dd0ddd477c477ce1f51903ef2e7a0e",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-06-3",
+      "group": "layout-06",
+      "split": "calibration",
+      "family": "invoice",
+      "variant": 3,
+      "file": "fictional-06-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-063-703",
+        "sender": "Harbor 6 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-160",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-161",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-162",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "94edfad986d96b3a8b9813acb6ef944d8f0b0cd64834660f985a66c1623cc4db",
+      "truth_sha256": "67af383b8de349c0fd8e02593ff178b1b57bb8601f92c23d318f85fb5c90fa7f",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-07-0",
+      "group": "layout-07",
+      "split": "calibration",
+      "family": "packing_list",
+      "variant": 0,
+      "file": "fictional-07-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-070-703",
+        "sender": "Harbor 7 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-070-814",
+        "items": [
+          {
+            "sku": "P-170",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-171",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-172",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "1597554e4f43206f073be195f3a87233ad7d89e52f4f716e96ab038724ef9f91",
+      "truth_sha256": "45fb3e75254e39b9d3091beb51103e7cbcb913d9519ab0c0736ed58a94e35d9e",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-07-1",
+      "group": "layout-07",
+      "split": "calibration",
+      "family": "packing_list",
+      "variant": 1,
+      "file": "fictional-07-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-071-703",
+        "sender": "Harbor 7 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-071-814",
+        "items": [
+          {
+            "sku": "P-170",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-171",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-172",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "6e1a33be83ef18be1d4abd859c6cbb15295db6005e352b333ac2461c87dfa086",
+      "truth_sha256": "c1a4a87090c7231b5543c95a86580bd80c0e191500309a9720251257227494cd",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-07-2",
+      "group": "layout-07",
+      "split": "calibration",
+      "family": "packing_list",
+      "variant": 2,
+      "file": "fictional-07-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-072-703",
+        "sender": "Harbor 7 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-072-814",
+        "items": [
+          {
+            "sku": "P-170",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-171",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-172",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-171",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "9b212ddef2efa0e55f1ce5f6c6c628194b56c1cf1aa3bdf4c63ce59fbe88fa8b",
+      "truth_sha256": "3f55ba94d88699910ebb3011efdb78784551fdd62c86fbb2c04718e594965f4e",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-07-3",
+      "group": "layout-07",
+      "split": "calibration",
+      "family": "packing_list",
+      "variant": 3,
+      "file": "fictional-07-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-073-703",
+        "sender": "Harbor 7 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-170",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-171",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-172",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "6b8f29814fe22465dcd3e38b7df2267c917be419eedd15d83a28651f420a3d1f",
+      "truth_sha256": "c1e46b9f15f80d74716d8089bf9b720a25da1bfa38e23d9e91a9c9347d10f93f",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-08-0",
+      "group": "layout-08",
+      "split": "calibration",
+      "family": "shipping_document",
+      "variant": 0,
+      "file": "fictional-08-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-080-703",
+        "sender": "Harbor 8 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-080-814",
+        "items": [
+          {
+            "sku": "P-180",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-181",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-182",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "737dd63ccb158ae542e91ea517686e50f984549c15b2c40c5eee12a55d4ef940",
+      "truth_sha256": "f166245f6e5c9150dc2d99a469b6acf00434e6cb17664181b0785911fe7ae693",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-08-1",
+      "group": "layout-08",
+      "split": "calibration",
+      "family": "shipping_document",
+      "variant": 1,
+      "file": "fictional-08-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-081-703",
+        "sender": "Harbor 8 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-081-814",
+        "items": [
+          {
+            "sku": "P-180",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-181",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-182",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "5163cc7c0ee54b31e1dee28a195ac2f37bc47d2dc847a930d635849e6f5881f9",
+      "truth_sha256": "f1866b8a3858adc013100e3996dd865b28e805548a2c634ee4b6466af18dab0f",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-08-2",
+      "group": "layout-08",
+      "split": "calibration",
+      "family": "shipping_document",
+      "variant": 2,
+      "file": "fictional-08-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-082-703",
+        "sender": "Harbor 8 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-082-814",
+        "items": [
+          {
+            "sku": "P-180",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-181",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-182",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-181",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "9540876f72c9c7681c61cd608426997d8fbfbbaec7bc072b944f0ead90d6f4d2",
+      "truth_sha256": "1127d9067ebb73339b606cc350ff9be7ffaa624331d44b9f292926b2d65789c0",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-08-3",
+      "group": "layout-08",
+      "split": "calibration",
+      "family": "shipping_document",
+      "variant": 3,
+      "file": "fictional-08-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-083-703",
+        "sender": "Harbor 8 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-180",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-181",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-182",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "6a0c3c6b02fd79654b9594706c9d494cd6dff185945beaed889028068e3de1bf",
+      "truth_sha256": "0004e50d8e6fc367a5485ecc241954eaa2f7545f498d21def0dfa8e9f5c61f97",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-09-0",
+      "group": "layout-09",
+      "split": "test",
+      "family": "invoice",
+      "variant": 0,
+      "file": "fictional-09-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-090-703",
+        "sender": "Harbor 9 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-090-814",
+        "items": [
+          {
+            "sku": "P-190",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-191",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-192",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "0db6f8b2295cffe04ea92d467259898b0c1a8133e2a1cd3d3d4c08e080cc7332",
+      "truth_sha256": "060b1de561c6c61d5aa152742691db1947a555d47edc18a4bc6d86fc6cc1e1c1",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-09-1",
+      "group": "layout-09",
+      "split": "test",
+      "family": "invoice",
+      "variant": 1,
+      "file": "fictional-09-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-091-703",
+        "sender": "Harbor 9 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-091-814",
+        "items": [
+          {
+            "sku": "P-190",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-191",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-192",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "3c75060e1ef7f168360386cb1e54020563f2c25b0aedc7ad850a1436cc0dc3d2",
+      "truth_sha256": "3feb3bb71e0ea72fc89f217d61739e0e06fbabf417fc7ed7ddfaf20229b07cee",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-09-2",
+      "group": "layout-09",
+      "split": "test",
+      "family": "invoice",
+      "variant": 2,
+      "file": "fictional-09-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-092-703",
+        "sender": "Harbor 9 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-092-814",
+        "items": [
+          {
+            "sku": "P-190",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-191",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-192",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-191",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "a50b983567d1184e0409992850738358199fa92b25e94e905f9c8f182f9d5083",
+      "truth_sha256": "312abbe72f7e547dfeae88e86bb73432f854468c32ea0887381d142964f7c22e",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-09-3",
+      "group": "layout-09",
+      "split": "test",
+      "family": "invoice",
+      "variant": 3,
+      "file": "fictional-09-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-093-703",
+        "sender": "Harbor 9 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-190",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-191",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-192",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "788963fc9c8f8e8d877c191d62da052a37a59a2b4e5d052d397d44d7fff8f25d",
+      "truth_sha256": "df23285bad6a640dbca691172b4fe5a88960d7cc74899fb63bd633630a0e7440",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-10-0",
+      "group": "layout-10",
+      "split": "test",
+      "family": "packing_list",
+      "variant": 0,
+      "file": "fictional-10-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-100-703",
+        "sender": "Harbor 10 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-100-814",
+        "items": [
+          {
+            "sku": "P-200",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-201",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-202",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "09ceaa187de949f3b13ceec5429465e566b45260e89099f90dc70873421bc14b",
+      "truth_sha256": "9f1866a82f9c2f74dad471b1bf750190704238046a161d9a7665ec182a3fe281",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-10-1",
+      "group": "layout-10",
+      "split": "test",
+      "family": "packing_list",
+      "variant": 1,
+      "file": "fictional-10-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-101-703",
+        "sender": "Harbor 10 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-101-814",
+        "items": [
+          {
+            "sku": "P-200",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-201",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-202",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "553b57722997bd5c0a6efdbe1bc88d5868073cba62fc9baaf7dcf0235eb2d4e5",
+      "truth_sha256": "34282220dd9d78384cd17fe39b70f8d9b424eb94281f09966a5958248dd5f3a9",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-10-2",
+      "group": "layout-10",
+      "split": "test",
+      "family": "packing_list",
+      "variant": 2,
+      "file": "fictional-10-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-102-703",
+        "sender": "Harbor 10 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-102-814",
+        "items": [
+          {
+            "sku": "P-200",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-201",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-202",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-201",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "6592f3b704396f46ef85b2a8af760ed8801a6155a4c1fa5ba3b85294ae2a2dc8",
+      "truth_sha256": "8b077f97515c73cd0532141f5acaa41a1469ac06e59ee1930b6fede108ede8e8",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-10-3",
+      "group": "layout-10",
+      "split": "test",
+      "family": "packing_list",
+      "variant": 3,
+      "file": "fictional-10-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-103-703",
+        "sender": "Harbor 10 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-200",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-201",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-202",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "2227dbc5b3db84bb45d595373fa2e552a61f65e33b7a2de709580ae1435f9910",
+      "truth_sha256": "d509d6377788202df2c99818cd170c19300e2520de01f4fe7d19b745d9fa1a58",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-11-0",
+      "group": "layout-11",
+      "split": "test",
+      "family": "shipping_document",
+      "variant": 0,
+      "file": "fictional-11-0/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-110-703",
+        "sender": "Harbor 11 Manufacturing",
+        "recipient": "Orchard 0 Distribution",
+        "purchase_order": "PO-110-814",
+        "items": [
+          {
+            "sku": "P-210",
+            "description": "Steel brackets",
+            "quantity": 1,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-211",
+            "description": "Cable ties",
+            "quantity": 2,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-212",
+            "description": "Seal rings",
+            "quantity": 3,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 107.0
+      },
+      "pdf_sha256": "f01b4c4d30c113d417be165ac643cdf9ca54a3c3174aa83c2c56ca81c5888aaf",
+      "truth_sha256": "ddbcd91df4444d243ba2bb2566b18bd60f196ecdfe4c6dfe27daa49d12a01f0d",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-11-1",
+      "group": "layout-11",
+      "split": "test",
+      "family": "shipping_document",
+      "variant": 1,
+      "file": "fictional-11-1/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-111-703",
+        "sender": "Harbor 11 Manufacturing",
+        "recipient": "Orchard 1 Distribution",
+        "purchase_order": "PO-111-814",
+        "items": [
+          {
+            "sku": "P-210",
+            "description": "Steel brackets",
+            "quantity": 2,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-211",
+            "description": "Cable ties",
+            "quantity": 3,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-212",
+            "description": "Seal rings",
+            "quantity": 4,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 152.75
+      },
+      "pdf_sha256": "bede4be28de4c7f4029414fca7103b29de864fac115a910485188f9dcabafd2a",
+      "truth_sha256": "babc705c1a52e4d2daf22eff04b23d5b7e54a811147d2a42f0c0e3b18e4ab09b",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-11-2",
+      "group": "layout-11",
+      "split": "test",
+      "family": "shipping_document",
+      "variant": 2,
+      "file": "fictional-11-2/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-112-703",
+        "sender": "Harbor 11 Manufacturing",
+        "recipient": "Orchard 2 Distribution",
+        "purchase_order": "PO-112-814",
+        "items": [
+          {
+            "sku": "P-210",
+            "description": "Steel brackets",
+            "quantity": 3,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-211",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-212",
+            "description": "Seal rings",
+            "quantity": 5,
+            "unit_price": 19.25
+          },
+          {
+            "sku": "P-211",
+            "description": "Cable ties",
+            "quantity": 4,
+            "unit_price": 15.25
+          }
+        ],
+        "total": 259.5
+      },
+      "pdf_sha256": "f9eb8415bfd5c1b6a67465633ab7d653641672789db39ad2287dceff193b2f09",
+      "truth_sha256": "a244ac43b860c5cc042f3360634ace7e781c13bb3c801e69285a51be27394f91",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    },
+    {
+      "id": "fictional-11-3",
+      "group": "layout-11",
+      "split": "test",
+      "family": "shipping_document",
+      "variant": 3,
+      "file": "fictional-11-3/document.pdf",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "document_number": {
+            "type": "string",
+            "description": "Primary document number, not customer reference"
+          },
+          "sender": {
+            "type": "string",
+            "description": "Company issuing or sending the document"
+          },
+          "recipient": {
+            "type": "string",
+            "description": "Company receiving the goods or invoice"
+          },
+          "purchase_order": {
+            "type": "string",
+            "description": "Purchase order number; null if absent"
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "sku": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "quantity": {
+                  "type": "integer"
+                },
+                "unit_price": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Document grand total, not subtotal or amount paid"
+          }
+        }
+      },
+      "truth": {
+        "document_number": "DOC-113-703",
+        "sender": "Harbor 11 Manufacturing",
+        "recipient": "Orchard 3 Distribution",
+        "purchase_order": null,
+        "items": [
+          {
+            "sku": "P-210",
+            "description": "Steel brackets",
+            "quantity": 4,
+            "unit_price": 11.25
+          },
+          {
+            "sku": "P-211",
+            "description": "Cable ties",
+            "quantity": 5,
+            "unit_price": 15.25
+          },
+          {
+            "sku": "P-212",
+            "description": "Seal rings",
+            "quantity": 6,
+            "unit_price": 19.25
+          }
+        ],
+        "total": 244.25
+      },
+      "pdf_sha256": "28405c4c83094448c39380f9a7ebdd3ef044b1a0860e0620de14ab90ec52c3d6",
+      "truth_sha256": "a1aaf6bcac8be4e18bb70ca16fa77309f9bbf66390af3597d50302dbd1dc00a5",
+      "schema_sha256": "7ab92880e8fa4b65e5710a710a9af0587ba4fa6ff7719d551d8644bb8a81caa0"
+    }
+  ]
+}

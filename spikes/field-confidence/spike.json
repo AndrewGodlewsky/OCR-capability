@@ -1,0 +1,6 @@
+{
+  "id": "field-confidence",
+  "status": "planned",
+  "description": "NuExtract3 GPU/CPU extraction, evidence checks and experimental field calibration; implementation in progress",
+  "commands": {}
+}

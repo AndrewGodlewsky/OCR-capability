@@ -1,0 +1,31 @@
+{
+  "model": "numind/NuExtract3-GGUF",
+  "revision": "28a1aae6288c5d50bdf999ca2e572240966d669b",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+      "size": 11343,
+      "url": "https://huggingface.co/numind/NuExtract3-GGUF/resolve/28a1aae6288c5d50bdf999ca2e572240966d669b/LICENSE"
+    },
+    {
+      "path": "NuExtract3-Q8_0.gguf",
+      "sha256": "e01f77b8c5acf716cffc94bc5caae6e139a179e07c8e829bf0f571a10fe13c95",
+      "size": 4610579424,
+      "url": "https://huggingface.co/numind/NuExtract3-GGUF/resolve/28a1aae6288c5d50bdf999ca2e572240966d669b/NuExtract3-Q8_0.gguf"
+    },
+    {
+      "path": "README.md",
+      "sha256": "25c12d392c461746792c33f0f2a3ca7ce2663d6a52d5bf437d0153511d9c7908",
+      "size": 25394,
+      "url": "https://huggingface.co/numind/NuExtract3-GGUF/resolve/28a1aae6288c5d50bdf999ca2e572240966d669b/README.md"
+    },
+    {
+      "path": "mmproj-NuExtract3-BF16.gguf",
+      "sha256": "9a506ce43544691f4f56f1533768f43e1887ef69b8cd74b2e7a46c4d9a155a01",
+      "size": 675569184,
+      "url": "https://huggingface.co/numind/NuExtract3-GGUF/resolve/28a1aae6288c5d50bdf999ca2e572240966d669b/mmproj-NuExtract3-BF16.gguf"
+    }
+  ]
+}
