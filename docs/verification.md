@@ -161,3 +161,9 @@ The third independent project is implemented as a contained batch CLI. The final
 GPU, CPU and test images built successfully. Build/download traffic is separate from document execution; audits do not certify the entire PC, driver, local result storage or a future production deployment. Final remote HEAD and CI are checked against the pushed revision at delivery.
 
 The separate CPU native-call audit also passed: actual inference, scalar rereading and 17 experimental parameter predictions observed zero forbidden initiation calls; external IPv4/IPv6 probes were blocked. Its missing-assets case failed before a model connection, and both artificial classifier fitting stages passed with zero forbidden calls. CPU and GPU audit identities and confirmed cleanup are retained in the same receipts.
+
+## Private shipment evaluation admission (2026-12-03)
+
+The new standard-library test module failed before the scorer existed; all five regression tests pass with the implementation. They cover null/missing/numeric/boolean distinctions, strict strings, repeated ordered rows, failed-case denominators, immutable hashes and path containment. All 17 shared Python tests, 14 Node checks, three manifest checks and shared lint/format checks passed.
+
+The private fixture contains 24 hashed files plus its pinned manifest. Local verification copied original inputs without changing them, reproduced every prior per-document/aggregate scalar and row metric exactly with the shared scorer, then restored the backup archive into a separate directory and verified all frozen hashes. This is scoring replay, not new inference. No model source, image, dependency, runtime or historical public benchmark changed. CI tests invented data only; private inputs/results remain ignored. See [the evaluation instructions](../bench/local/README.md).

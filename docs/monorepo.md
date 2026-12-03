@@ -62,3 +62,7 @@ The manifest validates the presence and shape of commands, not their scientific 
 Historical reports, model trust anchors, PDF fixtures and frozen annotations remain intact. Source hash keys retain their original `src/docjson/...` logical names after relocation; missing source trees now fail closed. The old public benchmark still requires its historical revision because extraction behavior had already changed before this monorepo migration. Use [the benchmark protocol](benchmark-protocol.md).
 
 Moving folders does not prove new extraction accuracy. The monorepo verification reruns the baseline, including actual model inference and containment checks, and records a new audit rather than overwriting historical evidence. No browser automation is part of the check.
+
+## Private regression cases
+
+The [private shipment evaluation](../bench/local/README.md) is available locally as `artifacts/local-evals/shipment-v1`. Its committed descriptor pins the private manifest, while `scripts/local_eval.py` verifies bytes and grades saved combined predictions from any spike. Keep documents, reference answers and result values local; never expose the whole fixture to an inference worker. These are observed regression cases, not fresh holdouts. CI tests the scorer with invented fixtures only.

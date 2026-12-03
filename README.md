@@ -101,3 +101,7 @@ uv run --project spikes/baseline --extra gliner docjson suggest --result artifac
 Setup downloads approximately 845 MB into ignored `models/`. Inference checks file hashes and uses local CPU weights. Suggestions include exact page text offsets and model scores, but always require review. Arrays use the separate table baseline. See [model findings](docs/evaluation.md).
 
 Keep real customer documents, extracted payloads, credentials, and model weights out of Git. Private outputs belong in ignored `artifacts/` or controlled external storage.
+
+## Local shipment regression test
+
+The owner-supplied shipment is frozen locally for future spike comparisons. Run `python scripts/local_eval.py verify`; see the [private evaluation instructions](bench/local/README.md) for inputs, baseline replay and grading new results. Private documents and labels are excluded from GitHub and CI.
