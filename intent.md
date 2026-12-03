@@ -52,3 +52,5 @@ The second batch path and its complete 24-original/ten-variant comparison are im
 ## Catalogue-guided component research
 
 The owner supplied the newest local GitHub repository CSV to search for existing solutions. The [findings](docs/research/github-catalog-findings.md) preserve screening provenance, selected repositories, exact-source evidence and proposed controlled comparisons. Reuse sound document/row/source handling before expanding custom orchestration. Research-only findings do not change the local-only runtime contract or constitute a new benchmark.
+
+The owner subsequently asked about allowing GPUs and requested pros and cons for NuExtract3 and PaddleOCR-VL-1.6. The [GPU candidate assessment](docs/research/nuextract3-gpu-candidate.md) distinguishes a stronger extraction model from an alternate document reader. It proposes a bounded comparison without changing the current CPU deployment, installing models or claiming measured gains.
