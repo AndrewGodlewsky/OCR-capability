@@ -225,3 +225,6 @@ The owner requested deep Azure research, a presentable HTML plan and a managemen
 The proposal separates verified rates from unmeasured token/retry/review assumptions and platform allowances. It discloses cloud processing, transient and model-monitoring retention, CMK gaps and service-to-model network exceptions. Cloud upload authorization is not inferred from a research request. Preserve both private fixtures locally until permitted cloud use is explicit, and keep automatic acceptance disabled during a pilot. Offline shadow acceptance and fresh supplier holdouts are required to assess thresholds without a vacuous zero-error claim.
 
 Deliver a self-contained reading proposal with a local calculator, 20-slide deck, three architecture views and source-backed research. Reuse the project visual system and embedded fonts, preserve historical slides, and verify artifact regeneration in CI. Browser and print review remain manual under the owner's no-automation preference.
+
+
+The owner subsequently estimated approximately 10,000 pages per month. Use that as the primary Azure planning workload and retain the larger volumes as growth scenarios. This does not confirm region, peak concurrency, token usage or review rate; the existing calculator default and cost arithmetic are unchanged.

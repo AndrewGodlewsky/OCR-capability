@@ -628,11 +628,11 @@ def make_slides(d):
             28,
             44,
         ),
-        "These are sensitivity scenarios, not forecasts or measured cloud results. All use the same GPT-5.2 US Data Zone rates, async CU layout and standard context. At high volume check quotas, service tier pricing and provisioned alternatives. See the proposal calculator and rate-query evidence.",
+        "The owner expects approximately 10,000 pages per month; the larger volumes are growth scenarios. Token and reprocessing estimates remain sensitivity assumptions, not measured cloud results. All use the same GPT-5.2 US Data Zone rates, async CU layout and standard context. At high volume check quotas, service tier pricing and provisioned alternatives. See the proposal calculator and rate-query evidence.",
     )
     add(
         "Reviewer time can dominate the business case.",
-        "A 10,000-page example, not a measured review rate",
+        "Expected volume: about 10,000 pages per month",
         text(96, 410, "2,500", 118, fill=TEAL, family="Instrument Serif")
         + text(96, 474, "documents at four pages each", 30)
         + text(1000, 410, "$1,000", 118, fill=ACCENT, family="Instrument Serif")

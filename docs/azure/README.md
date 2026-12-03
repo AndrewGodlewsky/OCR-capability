@@ -11,7 +11,7 @@ The deck uses arrow keys, Page Up/Down, Home/End and swipe navigation. `N` opens
 - Verified unit rates separated from token, retry, platform, reviewer and implementation assumptions. The local calculator changes no cloud resources and stores no input values.
 - Primary-source research: [capability/evaluation](../research/azure-proposal-capability-evaluation.md), [security/setup](../research/azure-proposal-security-setup.md), and [cost model](../research/azure-proposal-cost-model.md).
 
-The planning baseline uses East US retail meters and a proposed GPT-5.2 US Data Zone deployment, subject to actual analyzer support, subscription availability and geography approval. The 20% review-rate calculator default is a future scenario; the initial pilot reviews every result. Initial cloud use of the private shipment fixtures requires data-owner authorization. No private documents or values are embedded here.
+The owner expects approximately 10,000 pages per month; the calculator already defaults to that volume. The 100,000- and 1-million-page comparisons are growth scenarios. The planning baseline uses East US retail meters and a proposed GPT-5.2 US Data Zone deployment, subject to actual analyzer support, subscription availability and geography approval. The 20% review-rate calculator default is a future scenario; the initial pilot reviews every result. Initial cloud use of the private shipment fixtures requires data-owner authorization. No private documents or values are embedded here.
 
 ## Maintain and verify
 

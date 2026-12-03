@@ -56,7 +56,7 @@ Rates checked through the official Retail Prices API. Content Understanding asyn
 
 ## 14. Complexity changes the processing budget.
 
-These are sensitivity scenarios, not forecasts or measured cloud results. All use the same GPT-5.2 US Data Zone rates, async CU layout and standard context. At high volume check quotas, service tier pricing and provisioned alternatives. See the proposal calculator and rate-query evidence.
+The owner expects approximately 10,000 pages per month; the larger volumes are growth scenarios. Token and reprocessing estimates remain sensitivity assumptions, not measured cloud results. All use the same GPT-5.2 US Data Zone rates, async CU layout and standard context. At high volume check quotas, service tier pricing and provisioned alternatives. See the proposal calculator and rate-query evidence.
 
 ## 15. Reviewer time can dominate the business case.
 
