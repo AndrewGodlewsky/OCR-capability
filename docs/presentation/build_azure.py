@@ -144,10 +144,13 @@ def diagrams():
         "M 400 308 H 580",
         "M 920 308 H 1100",
         "M 1300 388 V 484",
-        "M 1100 564 H 920",
-        "M 580 564 H 400",
     ]:
         b += arrow(s, path)
+    for start, end in [(1100, 920), (580, 400)]:
+        b += (
+            f'<path d="M {start} 564 H {end}" fill="none" stroke="{MUTED}" stroke-width="3"/>'
+            f'<path d="M {end + 24} 552 L {end} 564 L {end + 24} 576 Z" fill="{MUTED}"/>'
+        )
     b += box(
         40,
         228,
