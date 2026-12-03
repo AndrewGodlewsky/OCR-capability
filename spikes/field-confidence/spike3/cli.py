@@ -44,7 +44,13 @@ def execute(
         image,
         mounts,
         json.dumps(
-            {"gpu": gpu, "reread": reread, "confidence": bool(confidence), "domain": domain}
+            {
+                "gpu": gpu,
+                "reread": reread,
+                "confidence": bool(confidence),
+                "domain": domain,
+                "runtime_image": image,
+            }
         ),
         out / "worker",
         memory="10g",

@@ -82,3 +82,27 @@ def test_full_schema_validation_reports_required_and_array_constraints():
     }
     issues = schema_issues({"rows": [1]}, schema)
     assert {i["keyword"] for i in issues} == {"required", "minItems"}
+
+
+def test_admitted_201_row_array_is_not_silently_discarded():
+    from spike3.contract import prepare
+    from spike3.verification import typed_data
+
+    schema = {
+        "type": "object",
+        "additionalProperties": False,
+        "properties": {
+            "rows": {
+                "type": "array",
+                "maxItems": 1000,
+                "items": {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "properties": {"id": {"type": "integer"}},
+                },
+            }
+        },
+    }
+    prepare(schema)
+    value = {"rows": [{"id": i} for i in range(201)]}
+    assert typed_data(value, schema) == (value, [])

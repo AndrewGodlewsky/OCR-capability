@@ -52,7 +52,7 @@ def typed_data(value, schema):
         if typ == "array":
             if item is None:
                 return []
-            if not isinstance(item, list) or len(item) > 200:
+            if not isinstance(item, list) or len(item) > spec.get("maxItems", 1000):
                 rejected.append(path)
                 return []
             return [visit(row, spec["items"], pointer(path, i)) for i, row in enumerate(item)]

@@ -12,6 +12,7 @@ from .container_runtime import run_container
 from .contract import prepare
 from .corpus import write
 from .evaluation import aggregate, compare_corrections, labeled_rows
+from .provenance import confidence_signature
 
 
 def digest(path):
@@ -57,15 +58,16 @@ def inventory(project):
 
 
 def verify_image(image, expected, out):
-    script = "import json,hashlib;from pathlib import Path;paths=list(Path('spike3').rglob('*.py'))+[Path('uv.lock'),Path('trusted-assets.json')];print(json.dumps({p.as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}))"
+    script = "import json,hashlib;from pathlib import Path;paths=list(Path('spike3').rglob('*.py'))+[Path('uv.lock'),Path('trusted-assets.json')];print(json.dumps({'sources':{p.as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},'runtime':{n:hashlib.sha256(Path(n).read_bytes()).hexdigest() for n in ['engine.sha256','ocr-assets.sha256','debian-packages.txt']}}))"
     run = run_container(
         image, [], "", out, timeout=30, memory="4g", entrypoint="python", command=["-c", script]
     )
     if run["status"] != "completed":
         raise ValueError("image source inventory failed")
     actual = json.loads((out / "stdout.json").read_text(encoding="utf-8"))
-    if actual != expected:
+    if actual["sources"] != expected:
         raise ValueError("image/source mismatch; rebuild image")
+    return actual["runtime"]
 
 
 def run_benchmark(root, out, models, corpus=None, reread=False, gpu=True, model_volume=None):
@@ -90,8 +92,9 @@ def run_benchmark(root, out, models, corpus=None, reread=False, gpu=True, model_
                     raise ValueError("manifest and materialized labels differ")
     image = image_id("docjson-confidence:dev" if gpu else "docjson-confidence-cpu:dev")
     sources = inventory(root / "spikes/field-confidence")
-    verify_image(image, sources, out / "inventory")
+    runtime = verify_image(image, sources, out / "inventory")
     provenance = {
+        "runtime": runtime,
         "model_storage": "verified local Docker volume"
         if model_volume
         else "verified host bind mount",
@@ -108,13 +111,8 @@ def run_benchmark(root, out, models, corpus=None, reread=False, gpu=True, model_
             (root / "spikes/field-confidence/trusted-assets.json").read_text()
         ),
     }
-    signature = canonical_digest(
-        {
-            "sources": sources,
-            "model_assets": provenance["model_assets"],
-            "gpu": gpu,
-            "reread": reread,
-        }
+    signature = confidence_signature(
+        sources, provenance["model_assets"], gpu, reread, image, runtime
     )
     report = {
         "experiment": "field-confidence-v1",

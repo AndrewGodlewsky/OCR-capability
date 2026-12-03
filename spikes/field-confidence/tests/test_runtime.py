@@ -44,7 +44,14 @@ def test_truncated_or_malformed_generation_never_repaired():
 def test_worker_options_do_not_allow_arbitrary_paths_or_domains():
     from spike3.worker import validate_job
 
-    assert validate_job({"gpu": True, "confidence": True, "domain": "fictional-v1"})["gpu"]
+    assert validate_job(
+        {
+            "gpu": True,
+            "confidence": True,
+            "domain": "fictional-v1",
+            "runtime_image": "sha256:" + "a" * 64,
+        }
+    )["gpu"]
     for job in (
         {"gpu": "true"},
         {"model_url": "https://example.org"},

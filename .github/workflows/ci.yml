@@ -75,3 +75,19 @@ jobs:
       - run: uv run --project spikes/layout-semantic pytest spikes/layout-semantic/tests -m "not integration" -q
       - run: docker build -f spikes/layout-semantic/Dockerfile --target test -t docjson-layout-test .
       - run: docker run --rm --network none --read-only --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges:true --tmpfs /tmp:rw,noexec,nosuid,size=536870912,mode=1777 --memory 4g --memory-swap 4g --cpus 4 --pids-limit 128 docjson-layout-test
+  field-confidence-foundation:
+    # Model-free regression/containment tests. Real GPU measurements are separate evidence.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.6"
+          python-version: "3.12"
+      - run: uv sync --project spikes/field-confidence --frozen
+      - run: uv run --project spikes/field-confidence ruff check spikes/field-confidence
+      - run: uv run --project spikes/field-confidence ruff format --check spikes/field-confidence
+      - run: uv run --project spikes/field-confidence pytest spikes/field-confidence/tests -q
+      - run: docker build -f spikes/field-confidence/Dockerfile --target test -t docjson-confidence-test .
+      - run: docker run --rm --network none --read-only --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges:true --tmpfs /tmp:rw,noexec,nosuid,size=536870912,mode=1777 --memory 4g --memory-swap 4g --cpus 4 --pids-limit 128 --entrypoint python docjson-confidence-test -m pytest -q -p no:cacheprovider

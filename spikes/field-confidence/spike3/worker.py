@@ -2,18 +2,32 @@
 
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
 
 
 def validate_job(job):
-    if not isinstance(job, dict) or set(job) - {"gpu", "reread", "confidence", "domain"}:
+    if not isinstance(job, dict) or set(job) - {
+        "gpu",
+        "reread",
+        "confidence",
+        "domain",
+        "runtime_image",
+    }:
         raise ValueError("invalid job options")
-    if any(type(v) is not bool for k, v in job.items() if k != "domain") or job.get(
-        "domain", "unknown"
-    ) not in {"unknown", "fictional-v1"}:
+    if any(
+        type(v) is not bool for k, v in job.items() if k not in {"domain", "runtime_image"}
+    ) or job.get("domain", "unknown") not in {"unknown", "fictional-v1"}:
         raise ValueError("invalid job options")
+    if "runtime_image" in job and (
+        not isinstance(job["runtime_image"], str)
+        or not re.fullmatch(r"sha256:[a-f0-9]{64}", job["runtime_image"])
+    ):
+        raise ValueError("immutable runtime image required")
+    if job.get("confidence") and "runtime_image" not in job:
+        raise ValueError("confidence needs host-resolved runtime image")
     return job
 
 
@@ -44,19 +58,20 @@ def main():
     ):
         result = extract_document(document, schema, engine, reread=job.get("reread", False))
     if job.get("confidence"):
-        from .benchmark import canonical_digest, inventory
+        from .benchmark import inventory
         from .confidence import attach_confidence
+        from .provenance import confidence_signature, runtime_inventory
 
         artifact_path = Path("/confidence.json")
         if artifact_path.stat().st_size > 1024 * 1024:
             raise ValueError("confidence artifact exceeds limit")
-        signature = canonical_digest(
-            {
-                "sources": inventory(Path("/app")),
-                "model_assets": loads(Path("/app/trusted-assets.json").read_bytes()),
-                "gpu": job.get("gpu", False),
-                "reread": job.get("reread", False),
-            }
+        signature = confidence_signature(
+            inventory(Path("/app")),
+            loads(Path("/app/trusted-assets.json").read_bytes()),
+            job.get("gpu", False),
+            job.get("reread", False),
+            job["runtime_image"],
+            runtime_inventory("/app"),
         )
         attach_confidence(
             result["fields"],
