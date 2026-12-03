@@ -1,6 +1,6 @@
 # Azure document intelligence proposal
 
-Open the [complete HTML proposal](proposal.html) for the reading version and interactive cost calculator. Open the [20-slide presentation](presentation.html) for a management meeting. Both embed their fonts, scripts and artwork; neither makes automatic network requests. Source links navigate only when selected. This is a researched proposal, not a deployed service or a measured Azure benchmark.
+Open the [repository-root proposal](../../proposal.html) or the [complete HTML proposal](proposal.html) for the reading version and interactive cost calculator. Open the [20-slide presentation](presentation.html) for a management meeting. Both embed their fonts, scripts and artwork; neither makes automatic network requests. Source links navigate only when selected. This is a researched proposal, not a deployed service or a measured Azure benchmark.
 
 The deck uses arrow keys, Page Up/Down, Home/End and swipe navigation. `N` opens speaker notes, `E` enables editing, and Save HTML exports the current deck. [Speaker notes](speaker-notes.md) also work as a separate handout. The reading proposal uses normal scrolling and includes print styling.
 
@@ -15,7 +15,7 @@ The owner expects approximately 10,000 pages per month; the calculator already d
 
 ## Maintain and verify
 
-Edit `proposal-body.html`, `proposal.css`, `cost-model.js`, `proposal.js` and [the builder](../presentation/build_azure.py), then regenerate. Do not edit generated HTML or speaker notes independently. The builder reuses the existing licensed fonts and tested presentation controller without changing the historical decks.
+Edit `proposal-body.html`, `proposal.css`, `cost-model.js`, `proposal.js` and [the builder](../presentation/build_azure.py), then regenerate. Do not edit generated HTML or speaker notes independently. The builder also writes `proposal.html` at repository root with adjusted relative links; CI checks that copy for drift. The builder reuses the existing licensed fonts and tested presentation controller without changing the historical decks.
 
 ```sh
 python -X utf8 docs/presentation/build_azure.py

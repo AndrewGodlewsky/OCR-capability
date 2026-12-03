@@ -1,9 +1,11 @@
 """Build the offline Azure proposal, management deck and three architecture views."""
 
 import json
+import re
 import textwrap
 from html import escape
 from pathlib import Path
+from urllib.parse import urljoin
 
 from build import ACCENT, INK, MUTED, PAPER, TEAL, arrow, html_page, lines, rect, svg, text
 
@@ -840,6 +842,12 @@ def main():
         ),
         encoding="utf-8",
     )
+    root_proposal = re.sub(
+        r'href="([^"#][^"]*)"',
+        lambda match: f'href="{urljoin("docs/azure/", match[1])}"',
+        (OUT / "proposal.html").read_text(encoding="utf-8"),
+    )
+    (ROOT / "proposal.html").write_text(root_proposal, encoding="utf-8")
     slides = make_slides(d)
     sections = "".join(
         f'<section class="slide{" active" if i == 0 else ""}" aria-label="{i + 1}: {escape(title, quote=True)}" aria-hidden="{"false" if i == 0 else "true"}">{art}<template class="speaker-note">{escape(note)}</template></section>'

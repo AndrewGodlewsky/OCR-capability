@@ -38,7 +38,7 @@ jobs:
           python -X utf8 docs/presentation/build_confidence.py
           python -X utf8 docs/presentation/build_azure.py
           python scripts/layout_comparison_report.py docs/benchmarks/layout-semantic-v2.json docs/benchmarks/layout-semantic-v2-tables.md
-          git diff --exit-code -- docs/diagrams docs/presentation docs/azure docs/benchmarks/layout-semantic-v2-tables.md docs/benchmarks/field-confidence-v2-tables.md
+          git diff --exit-code -- proposal.html docs/diagrams docs/presentation docs/azure docs/benchmarks/layout-semantic-v2-tables.md docs/benchmarks/field-confidence-v2-tables.md
   cpu-spike:
     needs: repository
     strategy:
