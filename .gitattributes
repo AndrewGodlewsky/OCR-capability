@@ -4,3 +4,7 @@ spikes/*/deploy/* text eol=lf
 docs/benchmarks/layout-semantic-v2.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/benchmarks/layout-semantic-transport-v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/security/spike2-transport-runtime-audit-v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Preserve original Windows fixture manifest and measured third-spike receipts byte-for-byte.
+bench/field-confidence/fictional-v1.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/benchmarks/field-confidence-v2-*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/security/spike3-runtime-*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -49,13 +49,13 @@ An optional fitted JSON confidence artifact can be supplied with `--confidence-a
 
 ## Reproduce the experiment
 
-Generate the preassigned 48-document fictional corpus into a fresh directory:
+Restore the exact preassigned 48-document fictional corpus into a fresh directory:
 
 ```sh
-uv run --project spikes/field-confidence python -m spike3.corpus --out artifacts/spike3/fictional-v1
+python scripts/materialize_field_confidence.py --out artifacts/spike3/fictional-v1
 ```
 
-Its manifest should equal [the frozen fictional manifest](../../bench/field-confidence/fictional-v1.json). The 12 layout groups are split before inference into six training, three calibration and three test groups. Related scans stay together. This is a generator holdout, not a representative supplier holdout.
+Every byte is checked against [the frozen fictional manifest](../../bench/field-confidence/fictional-v1.json). The retained generator can create new experiments, but Linux regenerated raster variants differ from the original Windows bytes; use the archive for exact replay. The 12 layout groups are split before inference into six training, three calibration and three test groups. Related scans stay together. This is a generator holdout, not a representative supplier holdout.
 
 ```sh
 uv run --project spikes/field-confidence python -m spike3.benchmark --out artifacts/spike3/public-a-v2 --model-volume docjson-spike3-models-v1
@@ -77,3 +77,11 @@ docker run --rm --network none --read-only --user 10001:10001 --cap-drop ALL --s
 ```
 
 CI runs these model-free checks. Real model benchmarks and native-call audits require provisioned weights and are separate evidence. The registry remains `planned` until its uniform nine-operation interface is implemented, matching the second spike's convention; this does not substitute for the explicit runnable commands above. Keep each experiment's immutable source/runtime identity and preserve unsuccessful runs.
+
+Reproduce native-call audits with generated fictional input, including real inference, scalar rereading, confidence artifact inference, deliberate missing assets and both logistic fitting stages:
+
+```sh
+uv run --project spikes/field-confidence python spikes/field-confidence/run_audits.py --out artifacts/spike3/audit-replay --model-volume docjson-spike3-models-v1
+```
+
+The classifier audit uses artificial balanced fixtures solely to exercise those code paths; it does not establish model accuracy or calibration. Add `--cpu` to audit the CPU engine instead.

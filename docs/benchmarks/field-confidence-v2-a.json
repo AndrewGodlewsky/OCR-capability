@@ -1,0 +1,6082 @@
+{
+  "experiment": "field-confidence-v1",
+  "scorer": "nonnull-ordered-v1",
+  "complete": true,
+  "signature": "b10f71bdf2322aebe54dbe64d03a69fdbcef4b72e37f96c8f91f70ed177a4493",
+  "provenance": {
+    "runtime": {
+      "engine.sha256": "b45322121f2d81a5b2bdd97f1d2a86bee4d72404e3feff96954e1c09ab831bdd",
+      "ocr-assets.sha256": "1654ed2823a84954361bd32b8f80be164c56f3704b6c6d1df96bcd9be4a90a91",
+      "debian-packages.txt": "fdfc11a35c5b4f406ec1ec2c445e3a349bc00860682ce8fe3a685a111fef5ca4"
+    },
+    "model_storage": "verified local Docker volume",
+    "image": "sha256:81dff81fca1b971365b37de489821acb369d10e22c000880fa4924e3d85fe3db",
+    "sources": {
+      "spike3/assets.py": "3b6b5d0b07f2e145c8135c4583a7f977695cba9003025a4a41e5b2d8aa672fe3",
+      "spike3/audit.py": "af106c5b2171aee5554c7786753267aa570cff0b62e2de3a8eab66c3bddcc30d",
+      "spike3/benchmark.py": "e8e32fc06af5f2c40e56535a3bc9c9265a3ec228423f87395771d949a5d29a00",
+      "spike3/cli.py": "4ad0f073f6cf4fd048f48edec518c0666c39e1cfe86f865cdfdfa5d08cb40f4d",
+      "spike3/comparison.py": "37c7d69428dfb694f916bfbb8c2e41468483fa45250cf38ce2ba54d159a3f79e",
+      "spike3/confidence.py": "f5d12c2c29da62aff18d3f4d7296b328f83b8d3b316ba6a89502dc94731550f2",
+      "spike3/confidence_report.py": "9b683b5256529eef763620fe50aa5e948862a3582743f591c24c87b1f2f2c38b",
+      "spike3/container_runtime.py": "ccc5b8580d06b21c77b9c1db2dbdfe41833b6d345a3fdaf8666b30715b2d3793",
+      "spike3/contract.py": "2cdbc444b024bf3f1b7e5a36d7fb9b8475ed062f1da94902e0d3d7c122ec176b",
+      "spike3/corpus.py": "32b2c83b9d48459e3d241e594801c06ec1ff6c50bb3e2f3e78f8668dee7088bd",
+      "spike3/document.py": "7a1dad44316f9ee5bec3fc5fd172ee6ce4117b80376a2b98fd8a9cb0595f62e8",
+      "spike3/engine.py": "d8253010759e44ea425b75c3a0b7b5990b62368c0ce10537702d03293d93a222",
+      "spike3/evaluation.py": "468906b1cedd53a5dbf571ae0db25943672a8f158b4b439958f104a43a2910d5",
+      "spike3/extraction.py": "e7a6eee7e17043409e3d942fb2bc39d4658c04e0c6442e98844455215a163d61",
+      "spike3/legacy_metrics.py": "b069bbe8c7ee00c146d56e40c73b77cf37ef152657314479c298868322c83d2c",
+      "spike3/measurement.py": "5761cf1ca3e12177209be8528a8f5d90e8635c4770c4aef430cec8f97e9f6992",
+      "spike3/provenance.py": "9c4f323c6a07c0019cacde757b1f5c5b95da32a4f2133fb68d6f89928e7385f6",
+      "spike3/provision.py": "d10a3c58361e9334e71452df2ad3ba800fae833728928aced695d77da7038085",
+      "spike3/schema.py": "67a3908d82d924b18a83a1ef0cb0d15b09c27edd51309cad2a17eb543d62c312",
+      "spike3/stage_models.py": "9b02cce64b210f57b59ce13ca998e36ed4ebd22ce7ca19279f1258098fee9479",
+      "spike3/verification.py": "7f4a242601e535d9f86af4a7f3cb5488e7894da8da3222dbaf84161b1b9bdd98",
+      "spike3/worker.py": "77b0d0e4067104d1aee533a270fffbe4a121f7331d48d71bbd987dcf782bcf61",
+      "spike3/__init__.py": "a1f0b38587f01b252fad444a1a821f8e1f7abb275254db9e6169015b4d798adf",
+      "uv.lock": "cc7b659f35470be5f20585214e97857e388f57fe8e9f80ed5e44c8b8f0146ad0",
+      "trusted-assets.json": "1cb6bf6b70444b25a2506283edcc659bcee811c8b74dc31aded1e4a21956a358"
+    },
+    "inputs": {
+      "bench/frozen.json": "7580914767df94ac35298376e479e612f7e53fdac08a73e914b8981838a5ba43",
+      "bench/variants-v2-frozen.json": "534188085af158a9512030efb4ea3c36c16873256af8c7a56f053c5434cf45a0"
+    },
+    "gpu": true,
+    "reread": false,
+    "host": "Windows-11-10.0.26300-SP0",
+    "seconds_limit": 600,
+    "cpus": 4,
+    "memory_gib": 10,
+    "model_assets": {
+      "model": "numind/NuExtract3-GGUF",
+      "revision": "28a1aae6288c5d50bdf999ca2e572240966d669b",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "50cbab8a892c5f2993b8c7351a99182507472def3b1374558308605d99b86b32",
+          "size": 11343,
+          "url": "https://huggingface.co/numind/NuExtract3-GGUF/resolve/28a1aae6288c5d50bdf999ca2e572240966d669b/LICENSE"
+        },
+        {
+          "path": "NuExtract3-Q8_0.gguf",
+          "sha256": "e01f77b8c5acf716cffc94bc5caae6e139a179e07c8e829bf0f571a10fe13c95",
+          "size": 4610579424,
+          "url": "https://huggingface.co/numind/NuExtract3-GGUF/resolve/28a1aae6288c5d50bdf999ca2e572240966d669b/NuExtract3-Q8_0.gguf"
+        },
+        {
+          "path": "README.md",
+          "sha256": "25c12d392c461746792c33f0f2a3ca7ce2663d6a52d5bf437d0153511d9c7908",
+          "size": 25394,
+          "url": "https://huggingface.co/numind/NuExtract3-GGUF/resolve/28a1aae6288c5d50bdf999ca2e572240966d669b/README.md"
+        },
+        {
+          "path": "mmproj-NuExtract3-BF16.gguf",
+          "sha256": "9a506ce43544691f4f56f1533768f43e1887ef69b8cd74b2e7a46c4d9a155a01",
+          "size": 675569184,
+          "url": "https://huggingface.co/numind/NuExtract3-GGUF/resolve/28a1aae6288c5d50bdf999ca2e572240966d669b/mmproj-NuExtract3-BF16.gguf"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "complex-filedone-scan",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "605d7cbe6beff3f26dd0f11dbf23179873ee927244dbfcd0446e6052750ede5f",
+      "status": "review_required",
+      "wall_seconds": 15.75,
+      "raw_sha256": "1a85b2d89387dd45e6b88fefd7220fc293487f3ef9301b091815424c355644df",
+      "proposal": {
+        "expected_fields": 36,
+        "returned_fields": 36,
+        "correct_fields": 36,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/number",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/number",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/number",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/amount",
+          "/items/3/description",
+          "/items/3/number",
+          "/items/3/quantity",
+          "/items/3/unit_price",
+          "/items/4/amount",
+          "/items/4/description",
+          "/items/4/number",
+          "/items/4/quantity",
+          "/items/4/unit_price",
+          "/items/5/amount",
+          "/items/5/description",
+          "/items/5/number",
+          "/items/5/quantity",
+          "/items/5/unit_price",
+          "/order_reference",
+          "/subtotal",
+          "/total_due"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 6,
+            "returned_rows": 6,
+            "correct_ordered_rows": 6,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 36,
+        "returned_fields": 12,
+        "correct_fields": 12,
+        "missing_fields": 24,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/description",
+          "/items/0/quantity",
+          "/items/1/description",
+          "/items/1/number",
+          "/items/2/description",
+          "/items/4/description",
+          "/items/5/description",
+          "/items/5/quantity",
+          "/order_reference"
+        ],
+        "missing_paths": [
+          "/items/0/amount",
+          "/items/0/number",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/2/amount",
+          "/items/2/number",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/amount",
+          "/items/3/description",
+          "/items/3/number",
+          "/items/3/quantity",
+          "/items/3/unit_price",
+          "/items/4/amount",
+          "/items/4/number",
+          "/items/4/quantity",
+          "/items/4/unit_price",
+          "/items/5/amount",
+          "/items/5/number",
+          "/items/5/unit_price",
+          "/subtotal",
+          "/total_due"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 4,
+        "scalar_returned": 4,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 6,
+            "returned_rows": 6,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8380,
+        "gpu_samples": 12,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 86520,
+        "child_peak_rss_kib": 4913736,
+        "cgroup_peak_bytes": 1148768256
+      },
+      "candidate": {
+        "invoice_number": "INV-2026-0142",
+        "invoice_date": "18 September 2026",
+        "due_date": "18 October 2026",
+        "order_reference": "PO-77310",
+        "subtotal": "₹14,702.00",
+        "total_due": "₹17,348.36",
+        "items": [
+          {
+            "number": 1,
+            "description": "A4 copier paper, 75 gsm, ream of 500",
+            "quantity": 20,
+            "unit_price": "₹285.00",
+            "amount": "₹5,700.00"
+          },
+          {
+            "number": 2,
+            "description": "Ballpoint pens, blue, box of 50",
+            "quantity": 4,
+            "unit_price": "₹420.00",
+            "amount": "₹1,680.00"
+          },
+          {
+            "number": 3,
+            "description": "Lever-arch files, A4, pack of 10",
+            "quantity": 3,
+            "unit_price": "₹899.00",
+            "amount": "₹2,697.00"
+          },
+          {
+            "number": 4,
+            "description": "Whiteboard markers, assorted, pack of 4",
+            "quantity": 6,
+            "unit_price": "₹160.00",
+            "amount": "₹960.00"
+          },
+          {
+            "number": 5,
+            "description": "Desk organiser, mesh, black",
+            "quantity": 5,
+            "unit_price": "₹349.00",
+            "amount": "₹1,745.00"
+          },
+          {
+            "number": 6,
+            "description": "Sticky notes, 76 x 76 mm, pack of 12",
+            "quantity": 8,
+            "unit_price": "₹240.00",
+            "amount": "₹1,920.00"
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": "INV-2026-0142",
+        "invoice_date": "18 September 2026",
+        "due_date": "18 October 2026",
+        "order_reference": "PO-77310",
+        "subtotal": null,
+        "total_due": null,
+        "items": [
+          {
+            "number": null,
+            "description": "A4 copier paper, 75 gsm, ream of 500",
+            "quantity": 20,
+            "unit_price": null,
+            "amount": null
+          },
+          {
+            "number": 2,
+            "description": "Ballpoint pens, blue, box of 50",
+            "quantity": null,
+            "unit_price": null,
+            "amount": null
+          },
+          {
+            "number": null,
+            "description": "Lever-arch files, A4, pack of 10",
+            "quantity": null,
+            "unit_price": null,
+            "amount": null
+          },
+          {
+            "number": null,
+            "description": null,
+            "quantity": null,
+            "unit_price": null,
+            "amount": null
+          },
+          {
+            "number": null,
+            "description": "Desk organiser, mesh, black",
+            "quantity": null,
+            "unit_price": null,
+            "amount": null
+          },
+          {
+            "number": null,
+            "description": "Sticky notes, 76 x 76 mm, pack of 12",
+            "quantity": 8,
+            "unit_price": null,
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "complex-parseur-stamped",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "8c449961350122564e141a940ecfa3778afc7ca2ff2b9ce4a4788de8b87fa0d7",
+      "status": "review_required",
+      "wall_seconds": 28.235000000015134,
+      "raw_sha256": "84743d9984f3e221fe93768a622bb0052aba71f1bd78d59862743bc6a3610620",
+      "proposal": {
+        "expected_fields": 133,
+        "returned_fields": 133,
+        "correct_fields": 130,
+        "missing_fields": 0,
+        "wrong_fields": 3,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/customer_number",
+          "/delivery_date",
+          "/delivery_note",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/article_number",
+          "/items/0/description",
+          "/items/0/position",
+          "/items/0/quantity",
+          "/items/0/unit",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/article_number",
+          "/items/1/description",
+          "/items/1/position",
+          "/items/1/quantity",
+          "/items/1/unit",
+          "/items/1/unit_price",
+          "/items/10/amount",
+          "/items/10/article_number",
+          "/items/10/description",
+          "/items/10/position",
+          "/items/10/quantity",
+          "/items/10/unit",
+          "/items/10/unit_price",
+          "/items/11/amount",
+          "/items/11/article_number",
+          "/items/11/position",
+          "/items/11/quantity",
+          "/items/11/unit",
+          "/items/11/unit_price",
+          "/items/12/amount",
+          "/items/12/article_number",
+          "/items/12/description",
+          "/items/12/position",
+          "/items/12/quantity",
+          "/items/12/unit",
+          "/items/12/unit_price",
+          "/items/13/amount",
+          "/items/13/article_number",
+          "/items/13/description",
+          "/items/13/position",
+          "/items/13/quantity",
+          "/items/13/unit",
+          "/items/13/unit_price",
+          "/items/14/amount",
+          "/items/14/article_number",
+          "/items/14/description",
+          "/items/14/position",
+          "/items/14/quantity",
+          "/items/14/unit",
+          "/items/14/unit_price",
+          "/items/15/amount",
+          "/items/15/article_number",
+          "/items/15/description",
+          "/items/15/position",
+          "/items/15/quantity",
+          "/items/15/unit",
+          "/items/15/unit_price",
+          "/items/16/amount",
+          "/items/16/article_number",
+          "/items/16/description",
+          "/items/16/position",
+          "/items/16/quantity",
+          "/items/16/unit",
+          "/items/16/unit_price",
+          "/items/17/amount",
+          "/items/17/article_number",
+          "/items/17/position",
+          "/items/17/quantity",
+          "/items/17/unit",
+          "/items/17/unit_price",
+          "/items/2/amount",
+          "/items/2/article_number",
+          "/items/2/description",
+          "/items/2/position",
+          "/items/2/quantity",
+          "/items/2/unit",
+          "/items/2/unit_price",
+          "/items/3/amount",
+          "/items/3/article_number",
+          "/items/3/description",
+          "/items/3/position",
+          "/items/3/quantity",
+          "/items/3/unit",
+          "/items/3/unit_price",
+          "/items/4/amount",
+          "/items/4/article_number",
+          "/items/4/description",
+          "/items/4/position",
+          "/items/4/quantity",
+          "/items/4/unit",
+          "/items/4/unit_price",
+          "/items/5/amount",
+          "/items/5/article_number",
+          "/items/5/description",
+          "/items/5/position",
+          "/items/5/quantity",
+          "/items/5/unit",
+          "/items/5/unit_price",
+          "/items/6/amount",
+          "/items/6/article_number",
+          "/items/6/description",
+          "/items/6/position",
+          "/items/6/quantity",
+          "/items/6/unit",
+          "/items/6/unit_price",
+          "/items/7/amount",
+          "/items/7/article_number",
+          "/items/7/description",
+          "/items/7/position",
+          "/items/7/quantity",
+          "/items/7/unit",
+          "/items/7/unit_price",
+          "/items/8/amount",
+          "/items/8/article_number",
+          "/items/8/description",
+          "/items/8/position",
+          "/items/8/quantity",
+          "/items/8/unit",
+          "/items/8/unit_price",
+          "/items/9/amount",
+          "/items/9/article_number",
+          "/items/9/description",
+          "/items/9/position",
+          "/items/9/quantity",
+          "/items/9/unit",
+          "/items/9/unit_price",
+          "/order_number"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [
+          "/items/11/description",
+          "/items/17/description",
+          "/total_amount"
+        ],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 6,
+        "scalar_returned": 7,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 18,
+            "returned_rows": 18,
+            "correct_ordered_rows": 16,
+            "exact": false
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 133,
+        "returned_fields": 72,
+        "correct_fields": 72,
+        "missing_fields": 61,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/customer_number",
+          "/items/0/amount",
+          "/items/0/position",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/position",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/10/amount",
+          "/items/10/position",
+          "/items/10/quantity",
+          "/items/10/unit_price",
+          "/items/11/amount",
+          "/items/11/position",
+          "/items/11/quantity",
+          "/items/11/unit_price",
+          "/items/12/amount",
+          "/items/12/article_number",
+          "/items/12/position",
+          "/items/12/quantity",
+          "/items/12/unit_price",
+          "/items/13/position",
+          "/items/13/quantity",
+          "/items/13/unit_price",
+          "/items/14/amount",
+          "/items/14/position",
+          "/items/14/quantity",
+          "/items/14/unit_price",
+          "/items/15/amount",
+          "/items/15/position",
+          "/items/15/quantity",
+          "/items/15/unit_price",
+          "/items/16/amount",
+          "/items/16/position",
+          "/items/16/quantity",
+          "/items/16/unit_price",
+          "/items/17/amount",
+          "/items/17/position",
+          "/items/17/quantity",
+          "/items/17/unit_price",
+          "/items/2/amount",
+          "/items/2/position",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/amount",
+          "/items/3/position",
+          "/items/3/quantity",
+          "/items/3/unit_price",
+          "/items/4/amount",
+          "/items/4/position",
+          "/items/4/quantity",
+          "/items/4/unit_price",
+          "/items/5/amount",
+          "/items/5/position",
+          "/items/5/quantity",
+          "/items/5/unit_price",
+          "/items/6/amount",
+          "/items/6/position",
+          "/items/6/unit_price",
+          "/items/7/amount",
+          "/items/7/position",
+          "/items/7/quantity",
+          "/items/7/unit_price",
+          "/items/8/amount",
+          "/items/8/position",
+          "/items/8/quantity",
+          "/items/8/unit_price",
+          "/items/9/amount",
+          "/items/9/position",
+          "/items/9/quantity",
+          "/items/9/unit_price"
+        ],
+        "missing_paths": [
+          "/delivery_date",
+          "/delivery_note",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/article_number",
+          "/items/0/description",
+          "/items/0/unit",
+          "/items/1/article_number",
+          "/items/1/description",
+          "/items/1/unit",
+          "/items/10/article_number",
+          "/items/10/description",
+          "/items/10/unit",
+          "/items/11/article_number",
+          "/items/11/description",
+          "/items/11/unit",
+          "/items/12/description",
+          "/items/12/unit",
+          "/items/13/amount",
+          "/items/13/article_number",
+          "/items/13/description",
+          "/items/13/unit",
+          "/items/14/article_number",
+          "/items/14/description",
+          "/items/14/unit",
+          "/items/15/article_number",
+          "/items/15/description",
+          "/items/15/unit",
+          "/items/16/article_number",
+          "/items/16/description",
+          "/items/16/unit",
+          "/items/17/article_number",
+          "/items/17/description",
+          "/items/17/unit",
+          "/items/2/article_number",
+          "/items/2/description",
+          "/items/2/unit",
+          "/items/3/article_number",
+          "/items/3/description",
+          "/items/3/unit",
+          "/items/4/article_number",
+          "/items/4/description",
+          "/items/4/unit",
+          "/items/5/article_number",
+          "/items/5/description",
+          "/items/5/unit",
+          "/items/6/article_number",
+          "/items/6/description",
+          "/items/6/quantity",
+          "/items/6/unit",
+          "/items/7/article_number",
+          "/items/7/description",
+          "/items/7/unit",
+          "/items/8/article_number",
+          "/items/8/description",
+          "/items/8/unit",
+          "/items/9/article_number",
+          "/items/9/description",
+          "/items/9/unit",
+          "/order_number",
+          "/total_amount"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 1,
+        "scalar_returned": 1,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 18,
+            "returned_rows": 18,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 2,
+        "processed": [
+          1,
+          2
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8394,
+        "gpu_samples": 24,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 89372,
+        "child_peak_rss_kib": 4913580,
+        "cgroup_peak_bytes": 1218428928
+      },
+      "candidate": {
+        "invoice_number": "LP-2026-3012",
+        "invoice_date": "2026-09-21",
+        "customer_number": "38435",
+        "order_number": "4525768868",
+        "delivery_note": "80744309",
+        "delivery_date": "2026-09-13",
+        "total_amount": "45,078.62",
+        "items": [
+          {
+            "position": "010",
+            "article_number": "SC-403015",
+            "description": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+            "quantity": 10400,
+            "unit": "pcs",
+            "unit_price": 0.4929,
+            "amount": 5126.16
+          },
+          {
+            "position": "020",
+            "article_number": "SC-403015",
+            "description": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+            "quantity": 8200,
+            "unit": "pcs",
+            "unit_price": 0.4886,
+            "amount": 4006.52
+          },
+          {
+            "position": "030",
+            "article_number": "VP-2030-90",
+            "description": "Vacuum pouch 200x300 mm, 90 µm DN 82608146 of 2026-09-11",
+            "quantity": 6400,
+            "unit": "pcs",
+            "unit_price": 0.0589,
+            "amount": 376.96
+          },
+          {
+            "position": "040",
+            "article_number": "TL-400-60P",
+            "description": "Top film 400 mm, 60 µm, printed DN 82608146 of 2026-09-11",
+            "quantity": 18,
+            "unit": "roll",
+            "unit_price": 282.2,
+            "amount": 5079.6
+          },
+          {
+            "position": "050",
+            "article_number": "SC-403015",
+            "description": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+            "quantity": 7900,
+            "unit": "pcs",
+            "unit_price": 0.5004,
+            "amount": 3953.16
+          },
+          {
+            "position": "060",
+            "article_number": "SC-403015",
+            "description": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+            "quantity": 1420,
+            "unit": "pcs",
+            "unit_price": 0.4873,
+            "amount": 691.97
+          },
+          {
+            "position": "070",
+            "article_number": "LB-10070T",
+            "description": "Thermal label 100x70 mm, 1,000/roll DN 82608146 of 2026-09-11",
+            "quantity": 30,
+            "unit": "roll",
+            "unit_price": 7.14,
+            "amount": 214.2
+          },
+          {
+            "position": "080",
+            "article_number": "TL-400-60P",
+            "description": "Top film 400 mm, 60 µm, printed DN 82608146 of 2026-09-11",
+            "quantity": 11,
+            "unit": "roll",
+            "unit_price": 257.53,
+            "amount": 2832.83
+          },
+          {
+            "position": "090",
+            "article_number": "SC-403015",
+            "description": "Shipping carton 400x300x150 mm, printed DN 82608146 of 2026-09-11",
+            "quantity": 4200,
+            "unit": "pcs",
+            "unit_price": 0.484,
+            "amount": 2032.8
+          },
+          {
+            "position": "100",
+            "article_number": "SF-500-23",
+            "description": "Stretch film 500 mm, 23 µm, cast DN 82608146 of 2026-09-11",
+            "quantity": 32,
+            "unit": "roll",
+            "unit_price": 12.05,
+            "amount": 385.6
+          },
+          {
+            "position": "110",
+            "article_number": "SF-500-23",
+            "description": "Stretch film 500 mm, 23 µm, cast DN 82608146 of 2026-09-11",
+            "quantity": 67,
+            "unit": "roll",
+            "unit_price": 10.94,
+            "amount": 732.98
+          },
+          {
+            "position": "120",
+            "article_number": "VP-2030-90",
+            "description": "Vacuum pouch 200x300 mm, 90 µm DN 80744309 of 2026-09-13",
+            "quantity": 12600,
+            "unit": "pcs",
+            "unit_price": 0.0616,
+            "amount": 776.16
+          },
+          {
+            "position": "130",
+            "article_number": "TF-420-300",
+            "description": "Thermoforming bottom film 420 mm, 300 µm DN 80744309 of 2026-09-13",
+            "quantity": 33,
+            "unit": "roll",
+            "unit_price": 303.73,
+            "amount": 10023.09
+          },
+          {
+            "position": "140",
+            "article_number": "VP-2030-90",
+            "description": "Vacuum pouch 200x300 mm, 90 µm DN 80744309 of 2026-09-13",
+            "quantity": 37500,
+            "unit": "pcs",
+            "unit_price": 0.0633,
+            "amount": 2373.75
+          },
+          {
+            "position": "150",
+            "article_number": "VP-2030-90",
+            "description": "Vacuum pouch 200x300 mm, 90 µm DN 80744309 of 2026-09-13",
+            "quantity": 14000,
+            "unit": "pcs",
+            "unit_price": 0.0606,
+            "amount": 848.4
+          },
+          {
+            "position": "160",
+            "article_number": "LB-10070T",
+            "description": "Thermal label 100x70 mm, 1,000/roll DN 80744309 of 2026-09-13",
+            "quantity": 270,
+            "unit": "roll",
+            "unit_price": 6.86,
+            "amount": 1852.2
+          },
+          {
+            "position": "170",
+            "article_number": "SF-500-23",
+            "description": "Stretch film 500 mm, 23 µm, cast DN 80744309 of 2026-09-13",
+            "quantity": 46,
+            "unit": "roll",
+            "unit_price": 11.38,
+            "amount": 523.48
+          },
+          {
+            "position": "180",
+            "article_number": "TL-400-60P",
+            "description": "Carried over from page 1 Top film 400 mm, 60 µm, printed DN 80744309 of 2026-09-13",
+            "quantity": 12,
+            "unit": "roll",
+            "unit_price": 270.73,
+            "amount": 3248.76
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": null,
+        "invoice_date": null,
+        "customer_number": "38435",
+        "order_number": null,
+        "delivery_note": null,
+        "delivery_date": null,
+        "total_amount": null,
+        "items": [
+          {
+            "position": "010",
+            "article_number": null,
+            "description": null,
+            "quantity": 10400,
+            "unit": null,
+            "unit_price": 0.4929,
+            "amount": 5126.16
+          },
+          {
+            "position": "020",
+            "article_number": null,
+            "description": null,
+            "quantity": 8200,
+            "unit": null,
+            "unit_price": 0.4886,
+            "amount": 4006.52
+          },
+          {
+            "position": "030",
+            "article_number": null,
+            "description": null,
+            "quantity": 6400,
+            "unit": null,
+            "unit_price": 0.0589,
+            "amount": 376.96
+          },
+          {
+            "position": "040",
+            "article_number": null,
+            "description": null,
+            "quantity": 18,
+            "unit": null,
+            "unit_price": 282.2,
+            "amount": 5079.6
+          },
+          {
+            "position": "050",
+            "article_number": null,
+            "description": null,
+            "quantity": 7900,
+            "unit": null,
+            "unit_price": 0.5004,
+            "amount": 3953.16
+          },
+          {
+            "position": "060",
+            "article_number": null,
+            "description": null,
+            "quantity": 1420,
+            "unit": null,
+            "unit_price": 0.4873,
+            "amount": 691.97
+          },
+          {
+            "position": "070",
+            "article_number": null,
+            "description": null,
+            "quantity": null,
+            "unit": null,
+            "unit_price": 7.14,
+            "amount": 214.2
+          },
+          {
+            "position": "080",
+            "article_number": null,
+            "description": null,
+            "quantity": 11,
+            "unit": null,
+            "unit_price": 257.53,
+            "amount": 2832.83
+          },
+          {
+            "position": "090",
+            "article_number": null,
+            "description": null,
+            "quantity": 4200,
+            "unit": null,
+            "unit_price": 0.484,
+            "amount": 2032.8
+          },
+          {
+            "position": "100",
+            "article_number": null,
+            "description": null,
+            "quantity": 32,
+            "unit": null,
+            "unit_price": 12.05,
+            "amount": 385.6
+          },
+          {
+            "position": "110",
+            "article_number": null,
+            "description": null,
+            "quantity": 67,
+            "unit": null,
+            "unit_price": 10.94,
+            "amount": 732.98
+          },
+          {
+            "position": "120",
+            "article_number": null,
+            "description": null,
+            "quantity": 12600,
+            "unit": null,
+            "unit_price": 0.0616,
+            "amount": 776.16
+          },
+          {
+            "position": "130",
+            "article_number": "TF-420-300",
+            "description": null,
+            "quantity": 33,
+            "unit": null,
+            "unit_price": 303.73,
+            "amount": 10023.09
+          },
+          {
+            "position": "140",
+            "article_number": null,
+            "description": null,
+            "quantity": 37500,
+            "unit": null,
+            "unit_price": 0.0633,
+            "amount": null
+          },
+          {
+            "position": "150",
+            "article_number": null,
+            "description": null,
+            "quantity": 14000,
+            "unit": null,
+            "unit_price": 0.0606,
+            "amount": 848.4
+          },
+          {
+            "position": "160",
+            "article_number": null,
+            "description": null,
+            "quantity": 270,
+            "unit": null,
+            "unit_price": 6.86,
+            "amount": 1852.2
+          },
+          {
+            "position": "170",
+            "article_number": null,
+            "description": null,
+            "quantity": 46,
+            "unit": null,
+            "unit_price": 11.38,
+            "amount": 523.48
+          },
+          {
+            "position": "180",
+            "article_number": null,
+            "description": null,
+            "quantity": 12,
+            "unit": null,
+            "unit_price": 270.73,
+            "amount": 3248.76
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "complex-gvsu-import",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "03385f2c23d1d4e9a2baeb6e34923a289c1329ea5aff9ea49aa2f2a8ffc64723",
+      "status": "review_required",
+      "wall_seconds": 12.89100000000326,
+      "raw_sha256": "b866641ab3c266576c2adeaa814225978f6161c53dcfd31088b6001cc18ac777",
+      "proposal": {
+        "expected_fields": 7,
+        "returned_fields": 7,
+        "correct_fields": 7,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/delivery_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/job",
+          "/payment_terms",
+          "/shipping_method",
+          "/total"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 7,
+        "returned_fields": 5,
+        "correct_fields": 5,
+        "missing_fields": 2,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/delivery_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/job",
+          "/payment_terms"
+        ],
+        "missing_paths": [
+          "/shipping_method",
+          "/total"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 5,
+        "scalar_returned": 5,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8386,
+        "gpu_samples": 10,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 83436,
+        "child_peak_rss_kib": 4914108,
+        "cgroup_peak_bytes": 1156747264
+      },
+      "candidate": {
+        "invoice_number": "6072",
+        "invoice_date": "JUNE 12, 2023",
+        "job": "9676781",
+        "shipping_method": "OCEAN",
+        "delivery_date": "07/12/2023",
+        "payment_terms": "PREPAID",
+        "total": "$11,996.32"
+      },
+      "grounded_candidate": {
+        "invoice_number": "6072",
+        "invoice_date": "JUNE 12, 2023",
+        "job": "9676781",
+        "shipping_method": null,
+        "delivery_date": "07/12/2023",
+        "payment_terms": "PREPAID",
+        "total": null
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "complex-pitney-bilingual",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "d2c918f0902ea6f1d9208496bf9974ca0de92c1cf6f755ed1c0fe6fd33de37f7",
+      "status": "review_required",
+      "wall_seconds": 12.89000000001397,
+      "raw_sha256": "1a55ec972570cc49fe79261794729b7219237ef23d81395066cda16abc16c194",
+      "proposal": {
+        "expected_fields": 6,
+        "returned_fields": 6,
+        "correct_fields": 6,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/account_number",
+          "/current_charges",
+          "/due_date",
+          "/invoice_number",
+          "/tax",
+          "/total_due"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 6,
+        "returned_fields": 1,
+        "correct_fields": 1,
+        "missing_fields": 5,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/total_due"
+        ],
+        "missing_paths": [
+          "/account_number",
+          "/current_charges",
+          "/due_date",
+          "/invoice_number",
+          "/tax"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 1,
+        "scalar_returned": 1,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8130,
+        "gpu_samples": 10,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 89664,
+        "child_peak_rss_kib": 4914112,
+        "cgroup_peak_bytes": 1132298240
+      },
+      "candidate": {
+        "invoice_number": "32022123456",
+        "account_number": "0013212345",
+        "current_charges": "$34.50",
+        "tax": "$5.18",
+        "total_due": "$39.68",
+        "due_date": "12-Jan-2023"
+      },
+      "grounded_candidate": {
+        "invoice_number": null,
+        "account_number": null,
+        "current_charges": null,
+        "tax": null,
+        "total_due": "$39.68",
+        "due_date": null
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "complex-german-duplicate",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "ece29be74ca982568fa611f52ad75a7056e4f18af5921493e929db5bcdf16650",
+      "status": "review_required",
+      "wall_seconds": 13.10899999999674,
+      "raw_sha256": "9cd553c6ca2933d58d6410d6b89cba4d7387a8f23d0be4139bf68374eccd949a",
+      "proposal": {
+        "expected_fields": 7,
+        "returned_fields": 7,
+        "correct_fields": 6,
+        "missing_fields": 0,
+        "wrong_fields": 1,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/buyer",
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/invoice_total",
+          "/seller"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [
+          "/subtotal"
+        ],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 6,
+        "scalar_returned": 7,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 7,
+        "returned_fields": 0,
+        "correct_fields": 0,
+        "missing_fields": 7,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [],
+        "missing_paths": [
+          "/buyer",
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/invoice_total",
+          "/seller",
+          "/subtotal"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 0,
+        "scalar_returned": 0,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8140,
+        "gpu_samples": 10,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 85780,
+        "child_peak_rss_kib": 4914492,
+        "cgroup_peak_bytes": 1139302400
+      },
+      "candidate": {
+        "invoice_number": "SRV-1841",
+        "invoice_date": "02.12.2026",
+        "due_date": "17.12.2026",
+        "seller": "Sample Company Ltd",
+        "buyer": "Demo Services GmbH",
+        "subtotal": "19.572,00",
+        "invoice_total": "19.572,00"
+      },
+      "grounded_candidate": {
+        "invoice_number": null,
+        "invoice_date": null,
+        "due_date": null,
+        "seller": null,
+        "buyer": null,
+        "subtotal": null,
+        "invoice_total": null
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "complex-kchain-trade",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "1179e6c8ff80a95634568cb1eeb0b05c5c9fb6d255b17bcf95596d4d8aca3511",
+      "status": "review_required",
+      "wall_seconds": 13.453000000008615,
+      "raw_sha256": "6574399caffd0da71503557b20874f9d2c5c8667ed68dec4b52a37b84175d3a1",
+      "proposal": {
+        "expected_fields": 13,
+        "returned_fields": 13,
+        "correct_fields": 13,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/buyer",
+          "/credit_reference",
+          "/currency",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/description",
+          "/items/0/item",
+          "/items/0/quantity",
+          "/items/0/total",
+          "/items/0/unit",
+          "/items/0/unit_price",
+          "/seller",
+          "/total_value"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 1,
+            "returned_rows": 1,
+            "correct_ordered_rows": 1,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 13,
+        "returned_fields": 8,
+        "correct_fields": 8,
+        "missing_fields": 5,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/buyer",
+          "/credit_reference",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/description",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/seller"
+        ],
+        "missing_paths": [
+          "/currency",
+          "/items/0/item",
+          "/items/0/total",
+          "/items/0/unit",
+          "/total_value"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 5,
+        "scalar_returned": 5,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 1,
+            "returned_rows": 1,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8145,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 82392,
+        "child_peak_rss_kib": 4914104,
+        "cgroup_peak_bytes": 1138884608
+      },
+      "candidate": {
+        "invoice_number": "RT/INV/2026/1047",
+        "invoice_date": "April 8, 2026",
+        "seller": "Rajesh Textiles Pvt. Ltd.",
+        "buyer": "Weber & Hoffmann GmbH",
+        "credit_reference": "DHB/LC/2026/04521",
+        "currency": "USD",
+        "total_value": "USD 312,500.00",
+        "items": [
+          {
+            "item": 1,
+            "description": "GOTS-certified organic cotton fabric, 150cm width, 200 GSM, white, 50m rolls",
+            "quantity": 500,
+            "unit": "rolls",
+            "unit_price": 625.0,
+            "total": 312500.0
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": "RT/INV/2026/1047",
+        "invoice_date": "April 8, 2026",
+        "seller": "Rajesh Textiles Pvt. Ltd.",
+        "buyer": "Weber & Hoffmann GmbH",
+        "credit_reference": "DHB/LC/2026/04521",
+        "currency": null,
+        "total_value": null,
+        "items": [
+          {
+            "item": null,
+            "description": "GOTS-certified organic cotton fabric, 150cm width, 200 GSM, white, 50m rolls",
+            "quantity": 500,
+            "unit": null,
+            "unit_price": 625.0,
+            "total": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "complex-epa-redacted",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "70442b0fb7d4b3716a370e5f8034c3dbcbff9b2c5bf98800f98c3480a906530f",
+      "status": "review_required",
+      "wall_seconds": 68.54699999999139,
+      "raw_sha256": "ae4acd65e752cb3c6971a0fefc863db55602232be62a973474ea31cf52704840",
+      "proposal": {
+        "expected_fields": 4,
+        "returned_fields": 2,
+        "correct_fields": 2,
+        "missing_fields": 2,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/commercial",
+          "/service_date"
+        ],
+        "missing_paths": [
+          "/city",
+          "/state"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 4,
+        "scalar_correct": 2,
+        "scalar_returned": 2,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 4,
+        "returned_fields": 0,
+        "correct_fields": 0,
+        "missing_fields": 4,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [],
+        "missing_paths": [
+          "/city",
+          "/commercial",
+          "/service_date",
+          "/state"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 4,
+        "scalar_correct": 0,
+        "scalar_returned": 0,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 46,
+        "processed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8194,
+        "gpu_samples": 49,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 133080,
+        "child_peak_rss_kib": 7429552,
+        "cgroup_peak_bytes": 7276392448
+      },
+      "candidate": {
+        "service_date": "May 15, 2023",
+        "city": null,
+        "state": null,
+        "commercial": true
+      },
+      "grounded_candidate": {
+        "service_date": null,
+        "city": null,
+        "state": null,
+        "commercial": null
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-sliced",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "c2de358a0974f9b047aed8e457def7d4b1b39170f44819ec3152b42db787d72e",
+      "status": "review_required",
+      "wall_seconds": 14.375,
+      "raw_sha256": "1068973f9adbb915e708dbed4dfd8dd15c565d1caceac46ae13363b1c5daa7f7",
+      "proposal": {
+        "expected_fields": 11,
+        "returned_fields": 11,
+        "correct_fields": 10,
+        "missing_fields": 0,
+        "wrong_fields": 1,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/adjust",
+          "/items/0/quantity",
+          "/items/0/rate",
+          "/items/0/subtotal",
+          "/order_number",
+          "/tax",
+          "/total_due"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [
+          "/items/0/service"
+        ],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 1,
+            "returned_rows": 1,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 11,
+        "returned_fields": 7,
+        "correct_fields": 6,
+        "missing_fields": 4,
+        "wrong_fields": 1,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/adjust",
+          "/items/0/quantity",
+          "/tax"
+        ],
+        "missing_paths": [
+          "/items/0/rate",
+          "/items/0/subtotal",
+          "/order_number",
+          "/total_due"
+        ],
+        "wrong_paths": [
+          "/items/0/service"
+        ],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 4,
+        "scalar_returned": 4,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 1,
+            "returned_rows": 1,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8099,
+        "gpu_samples": 10,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 83000,
+        "child_peak_rss_kib": 4913968,
+        "cgroup_peak_bytes": 1824514048
+      },
+      "candidate": {
+        "invoice_number": "INV-3337",
+        "order_number": "12345",
+        "invoice_date": "January 25, 2016",
+        "due_date": "January 31, 2016",
+        "total_due": "$93.50",
+        "tax": "$8.50",
+        "items": [
+          {
+            "quantity": 1.0,
+            "service": "Web Design",
+            "rate": "$85.00",
+            "adjust": "0.00%",
+            "subtotal": "$85.00"
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": "INV-3337",
+        "order_number": null,
+        "invoice_date": "January 25, 2016",
+        "due_date": "January 31, 2016",
+        "total_due": null,
+        "tax": "$8.50",
+        "items": [
+          {
+            "quantity": 1.0,
+            "service": "Web Design",
+            "rate": null,
+            "adjust": "0.00%",
+            "subtotal": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-belgium",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "ebc0e3e6be72d9089f451828fd2affd9351c6ea5bb64f08093b3e9edfedeb4a1",
+      "status": "review_required",
+      "wall_seconds": 14.875,
+      "raw_sha256": "0db4b32c3ae4c79dbd3a790c0e97d607dab8f2f0328acf8066b04b8e5830893e",
+      "proposal": {
+        "expected_fields": 8,
+        "returned_fields": 8,
+        "correct_fields": 7,
+        "missing_fields": 0,
+        "wrong_fields": 1,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/amount_due",
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/order_reference",
+          "/seller_vat_identifier",
+          "/vat_total"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [
+          "/seller_email"
+        ],
+        "extra_paths": [],
+        "scalar_expected": 8,
+        "scalar_correct": 7,
+        "scalar_returned": 8,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 8,
+        "returned_fields": 6,
+        "correct_fields": 6,
+        "missing_fields": 2,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/order_reference",
+          "/seller_vat_identifier",
+          "/vat_total"
+        ],
+        "missing_paths": [
+          "/amount_due",
+          "/seller_email"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 8,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 3,
+        "processed": [
+          1,
+          2,
+          3
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8151,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 91908,
+        "child_peak_rss_kib": 4913904,
+        "cgroup_peak_bytes": 1211547648
+      },
+      "candidate": {
+        "invoice_number": "2019000001",
+        "invoice_date": "2018-04-09",
+        "due_date": "2018-05-09",
+        "order_reference": "YR127129",
+        "amount_due": "3 116 EUR",
+        "vat_total": "516 EUR",
+        "seller_vat_identifier": "BE0123456749",
+        "seller_email": "mname@demoshop.be"
+      },
+      "grounded_candidate": {
+        "invoice_number": "2019000001",
+        "invoice_date": "2018-04-09",
+        "due_date": "2018-05-09",
+        "order_reference": "YR127129",
+        "amount_due": null,
+        "vat_total": "516 EUR",
+        "seller_vat_identifier": "BE0123456749",
+        "seller_email": null
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-tcpdf",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "0d154abfdb1a005fe81c6032e803a0100203bff14ee6268f6c1df238e2ea8e22",
+      "status": "review_required",
+      "wall_seconds": 14.187000000005355,
+      "raw_sha256": "f0aa1b8442af2244d2d84b02becdfb910ad334aaf9746f27dfa0f8cbc80860fa",
+      "proposal": {
+        "expected_fields": 18,
+        "returned_fields": 18,
+        "correct_fields": 18,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/delivery_date",
+          "/grand_total",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/position",
+          "/items/0/quantity",
+          "/items/0/unit",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/position",
+          "/items/1/quantity",
+          "/items/1/unit",
+          "/items/1/unit_price",
+          "/order_reference",
+          "/project"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 2,
+            "returned_rows": 2,
+            "correct_ordered_rows": 2,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 18,
+        "returned_fields": 11,
+        "correct_fields": 11,
+        "missing_fields": 7,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/delivery_date",
+          "/invoice_date",
+          "/items/0/amount",
+          "/items/0/position",
+          "/items/0/quantity",
+          "/items/0/unit",
+          "/items/0/unit_price",
+          "/items/1/position",
+          "/items/1/unit",
+          "/order_reference",
+          "/project"
+        ],
+        "missing_paths": [
+          "/grand_total",
+          "/invoice_number",
+          "/items/0/description",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/quantity",
+          "/items/1/unit_price"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 4,
+        "scalar_returned": 4,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 2,
+            "returned_rows": 2,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8125,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 88384,
+        "child_peak_rss_kib": 4914104,
+        "cgroup_peak_bytes": 1145466880
+      },
+      "candidate": {
+        "invoice_number": "181301674",
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail vom 01.09.2024",
+        "project": "13130162",
+        "grand_total": "EUR 300.00",
+        "items": [
+          {
+            "position": "01",
+            "description": "TGA Obermonteur/Monteur Beamermontage",
+            "quantity": 3,
+            "unit": "HUR",
+            "unit_price": 43.2,
+            "amount": 129.6
+          },
+          {
+            "position": "02",
+            "description": "Beamer-Deckenhalterung Außerhalb Angebot",
+            "quantity": 1,
+            "unit": "H87",
+            "unit_price": 122.5,
+            "amount": 122.5
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": null,
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail vom 01.09.2024",
+        "project": "13130162",
+        "grand_total": null,
+        "items": [
+          {
+            "position": "01",
+            "description": null,
+            "quantity": 3,
+            "unit": "HUR",
+            "unit_price": 43.2,
+            "amount": 129.6
+          },
+          {
+            "position": "02",
+            "description": null,
+            "quantity": null,
+            "unit": "H87",
+            "unit_price": null,
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-sectiontotal",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "6c3cd1e6049d2f2f84320d88254fbff28bdc98c475606b44c761b3cd47608884",
+      "status": "review_required",
+      "wall_seconds": 14.98399999999674,
+      "raw_sha256": "f8fc74a3bb0400e239f62b3d117a1f6d93e59bcd4f620e554207776e5b8c4262",
+      "proposal": {
+        "expected_fields": 31,
+        "returned_fields": 31,
+        "correct_fields": 31,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/company_registration",
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/items/0/vat",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/1/vat",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/2/vat",
+          "/items/3/amount",
+          "/items/3/description",
+          "/items/3/quantity",
+          "/items/3/unit_price",
+          "/items/3/vat",
+          "/items/4/amount",
+          "/items/4/description",
+          "/items/4/quantity",
+          "/items/4/unit_price",
+          "/items/4/vat",
+          "/total",
+          "/vat_total"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 5,
+            "returned_rows": 5,
+            "correct_ordered_rows": 5,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 31,
+        "returned_fields": 10,
+        "correct_fields": 10,
+        "missing_fields": 21,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/invoice_date",
+          "/items/0/description",
+          "/items/1/description",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/description",
+          "/items/4/description",
+          "/vat_total"
+        ],
+        "missing_paths": [
+          "/company_registration",
+          "/due_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/items/0/vat",
+          "/items/1/amount",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/1/vat",
+          "/items/2/vat",
+          "/items/3/amount",
+          "/items/3/quantity",
+          "/items/3/unit_price",
+          "/items/3/vat",
+          "/items/4/amount",
+          "/items/4/quantity",
+          "/items/4/unit_price",
+          "/items/4/vat",
+          "/total"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 2,
+        "scalar_returned": 2,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 5,
+            "returned_rows": 5,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8135,
+        "gpu_samples": 12,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 82932,
+        "child_peak_rss_kib": 4913900,
+        "cgroup_peak_bytes": 1119215616
+      },
+      "candidate": {
+        "invoice_number": "INV-0054",
+        "invoice_date": "12 Nov 2026",
+        "due_date": "26 Nov 2026",
+        "total": 993.6,
+        "vat_total": 165.6,
+        "company_registration": "02181833",
+        "items": [
+          {
+            "description": "Dell monitor 27\"",
+            "quantity": 1,
+            "unit_price": 299.0,
+            "vat": "20%",
+            "amount": 299.0
+          },
+          {
+            "description": "Laptop setup and configuration",
+            "quantity": 1,
+            "unit_price": 150.0,
+            "vat": "20%",
+            "amount": 150.0
+          },
+          {
+            "description": "Network cabling",
+            "quantity": 3,
+            "unit_price": 45.0,
+            "vat": "20%",
+            "amount": 135.0
+          },
+          {
+            "description": "Remote monitoring (5 devices)",
+            "quantity": 1,
+            "unit_price": 149.0,
+            "vat": "20%",
+            "amount": 149.0
+          },
+          {
+            "description": "Helpdesk (up to 10 tickets)",
+            "quantity": 1,
+            "unit_price": 95.0,
+            "vat": "20%",
+            "amount": 95.0
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": null,
+        "invoice_date": "12 Nov 2026",
+        "due_date": null,
+        "total": null,
+        "vat_total": 165.6,
+        "company_registration": null,
+        "items": [
+          {
+            "description": "Dell monitor 27\"",
+            "quantity": null,
+            "unit_price": null,
+            "vat": null,
+            "amount": null
+          },
+          {
+            "description": "Laptop setup and configuration",
+            "quantity": null,
+            "unit_price": null,
+            "vat": null,
+            "amount": null
+          },
+          {
+            "description": "Network cabling",
+            "quantity": 3,
+            "unit_price": 45.0,
+            "vat": null,
+            "amount": 135.0
+          },
+          {
+            "description": "Remote monitoring (5 devices)",
+            "quantity": null,
+            "unit_price": null,
+            "vat": null,
+            "amount": null
+          },
+          {
+            "description": "Helpdesk (up to 10 tickets)",
+            "quantity": null,
+            "unit_price": null,
+            "vat": null,
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-nyu",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "a21d0576fb1cda587b7c02240283ab171141fef1fef2cfaa9b9246318340fd1e",
+      "status": "review_required",
+      "wall_seconds": 13.15700000000652,
+      "raw_sha256": "ebd8cf487fa6b6c07b63829b138dcf278eab4af335b488303c097aac3d14a7b4",
+      "proposal": {
+        "expected_fields": 10,
+        "returned_fields": 10,
+        "correct_fields": 10,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/2/amount",
+          "/items/2/description",
+          "/purpose",
+          "/total"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 4,
+        "scalar_correct": 4,
+        "scalar_returned": 4,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 3,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 10,
+        "returned_fields": 5,
+        "correct_fields": 5,
+        "missing_fields": 5,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/invoice_date",
+          "/items/0/description",
+          "/items/1/description",
+          "/items/2/description",
+          "/purpose"
+        ],
+        "missing_paths": [
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/1/amount",
+          "/items/2/amount",
+          "/total"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 4,
+        "scalar_correct": 2,
+        "scalar_returned": 2,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8134,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 82988,
+        "child_peak_rss_kib": 4914288,
+        "cgroup_peak_bytes": 1148981248
+      },
+      "candidate": {
+        "invoice_number": "4",
+        "invoice_date": "July 8, 2011",
+        "purpose": "Laundry Service",
+        "total": 567.5,
+        "items": [
+          {
+            "description": "Laundry service (Linens) from April, 2011 (42 x $11)",
+            "amount": 462.0
+          },
+          {
+            "description": "Laundry service (towels) from April 2011 (71 pieces x $.50)",
+            "amount": 35.5
+          },
+          {
+            "description": "Laundry service (Aprons) from April 2011 (10 pices x $ 7)",
+            "amount": 70.0
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": null,
+        "invoice_date": "July 8, 2011",
+        "purpose": "Laundry Service",
+        "total": null,
+        "items": [
+          {
+            "description": "Laundry service (Linens) from April, 2011 (42 x $11)",
+            "amount": null
+          },
+          {
+            "description": "Laundry service (towels) from April 2011 (71 pieces x $.50)",
+            "amount": null
+          },
+          {
+            "description": "Laundry service (Aprons) from April 2011 (10 pices x $ 7)",
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-examplepdf",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "81bce86b188c720cf899574506f3faa88b77c801f36465d2441516b7febd8982",
+      "status": "review_required",
+      "wall_seconds": 13.437000000005355,
+      "raw_sha256": "2fb8456e40124e1693fcbc14abbed50f7808e2d8f1c37f4496f3c070dc605bbf",
+      "proposal": {
+        "expected_fields": 23,
+        "returned_fields": 23,
+        "correct_fields": 23,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/amount",
+          "/items/3/description",
+          "/items/3/quantity",
+          "/items/3/unit_price",
+          "/subtotal",
+          "/tax",
+          "/terms",
+          "/total_due"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 4,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 23,
+        "returned_fields": 19,
+        "correct_fields": 19,
+        "missing_fields": 4,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/unit_price",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/description",
+          "/items/3/quantity",
+          "/subtotal",
+          "/tax",
+          "/terms",
+          "/total_due"
+        ],
+        "missing_paths": [
+          "/items/0/quantity",
+          "/items/1/quantity",
+          "/items/3/amount",
+          "/items/3/unit_price"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 1,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8141,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 81300,
+        "child_peak_rss_kib": 4914300,
+        "cgroup_peak_bytes": 1145081856
+      },
+      "candidate": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": "Net 30",
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": 12,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": 40,
+            "unit_price": 0.85,
+            "amount": 34.0
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": 7,
+            "unit_price": 6.75,
+            "amount": 47.25
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1,
+            "unit_price": 15.0,
+            "amount": 15.0
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": "Net 30",
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": null,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": null,
+            "unit_price": 0.85,
+            "amount": 34.0
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": 7,
+            "unit_price": 6.75,
+            "amount": 47.25
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-freshbooks",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "bf2913294a57b0eb8aaa0f150c6fb624711ecd1f45d9e3f8fbf37fe1f82cf11b",
+      "status": "review_required",
+      "wall_seconds": 13.60999999998603,
+      "raw_sha256": "087b0a7ceb4c743960445f71aee3ce635cb684c59777b0ba2510631d03d4cc73",
+      "proposal": {
+        "expected_fields": 19,
+        "returned_fields": 19,
+        "correct_fields": 19,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/amount_due",
+          "/amount_paid",
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/description",
+          "/items/0/line_total",
+          "/items/0/quantity",
+          "/items/0/rate",
+          "/items/1/description",
+          "/items/1/line_total",
+          "/items/1/quantity",
+          "/items/1/rate",
+          "/items/2/description",
+          "/items/2/line_total",
+          "/items/2/quantity",
+          "/items/2/rate",
+          "/subtotal",
+          "/tax"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 3,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 19,
+        "returned_fields": 11,
+        "correct_fields": 11,
+        "missing_fields": 8,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/amount_paid",
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/description",
+          "/items/0/line_total",
+          "/items/1/description",
+          "/items/1/line_total",
+          "/items/2/description",
+          "/subtotal",
+          "/tax"
+        ],
+        "missing_paths": [
+          "/amount_due",
+          "/items/0/quantity",
+          "/items/0/rate",
+          "/items/1/quantity",
+          "/items/1/rate",
+          "/items/2/line_total",
+          "/items/2/quantity",
+          "/items/2/rate"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8218,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 93448,
+        "child_peak_rss_kib": 4914064,
+        "cgroup_peak_bytes": 1163513856
+      },
+      "candidate": {
+        "invoice_number": "0000012345",
+        "invoice_date": "10/31/2025",
+        "due_date": "11/14/2025",
+        "subtotal": "$500.00",
+        "tax": "$35.00",
+        "amount_due": "$535.00",
+        "amount_paid": "$0.00",
+        "items": [
+          {
+            "description": "Project Management (Hourly)",
+            "rate": "$50",
+            "quantity": 3,
+            "line_total": "$150"
+          },
+          {
+            "description": "Creative Design",
+            "rate": "$50",
+            "quantity": 2,
+            "line_total": "$100"
+          },
+          {
+            "description": "Brand Package",
+            "rate": "$250",
+            "quantity": 1,
+            "line_total": "$250"
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": "0000012345",
+        "invoice_date": "10/31/2025",
+        "due_date": "11/14/2025",
+        "subtotal": "$500.00",
+        "tax": "$35.00",
+        "amount_due": null,
+        "amount_paid": "$0.00",
+        "items": [
+          {
+            "description": "Project Management (Hourly)",
+            "rate": null,
+            "quantity": null,
+            "line_total": "$150"
+          },
+          {
+            "description": "Creative Design",
+            "rate": null,
+            "quantity": null,
+            "line_total": "$100"
+          },
+          {
+            "description": "Brand Package",
+            "rate": null,
+            "quantity": null,
+            "line_total": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-simplyedit",
+      "set": "originals",
+      "family": "invoice",
+      "pdf_sha256": "f3b28abee53a04cc501060cc56a7e5e56fe943f0c8791877e7ff024771fdbc76",
+      "status": "review_required",
+      "wall_seconds": 13.187000000005355,
+      "raw_sha256": "4535f24e5caef8852dc9423c6fe1b3cd9d928095193a16fa136c6c11cb314ca8",
+      "proposal": {
+        "expected_fields": 21,
+        "returned_fields": 21,
+        "correct_fields": 21,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/amount_in_words",
+          "/bill_to",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/number",
+          "/items/0/quantity",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/number",
+          "/items/1/quantity",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/number",
+          "/items/2/quantity",
+          "/items/3/amount",
+          "/items/3/description",
+          "/items/3/number",
+          "/items/3/quantity",
+          "/total"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 5,
+        "scalar_correct": 5,
+        "scalar_returned": 5,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 4,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 21,
+        "returned_fields": 19,
+        "correct_fields": 19,
+        "missing_fields": 2,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/amount_in_words",
+          "/bill_to",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/number",
+          "/items/0/quantity",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/number",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/number",
+          "/items/2/quantity",
+          "/items/3/amount",
+          "/items/3/description",
+          "/items/3/quantity",
+          "/total"
+        ],
+        "missing_paths": [
+          "/items/1/quantity",
+          "/items/3/number"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 5,
+        "scalar_correct": 5,
+        "scalar_returned": 5,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 2,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8161,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 90852,
+        "child_peak_rss_kib": 4913920,
+        "cgroup_peak_bytes": 1132285952
+      },
+      "candidate": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "05/09/2026",
+        "bill_to": "Greenleaf Stationers, Pune",
+        "total": 6315.0,
+        "amount_in_words": "Six thousand three hundred fifteen only.",
+        "items": [
+          {
+            "number": 1,
+            "description": "A4 Copier Paper (500 sheets)",
+            "quantity": 10,
+            "amount": 2450.0
+          },
+          {
+            "number": 2,
+            "description": "Ball Pens, Blue (box of 50)",
+            "quantity": 4,
+            "amount": 1120.0
+          },
+          {
+            "number": 3,
+            "description": "Spiral Notebooks, 200 pages",
+            "quantity": 25,
+            "amount": 1875.0
+          },
+          {
+            "number": 4,
+            "description": "Stapler with 2,000 pins",
+            "quantity": 6,
+            "amount": 870.0
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": "INV-1042",
+        "invoice_date": "05/09/2026",
+        "bill_to": "Greenleaf Stationers, Pune",
+        "total": 6315.0,
+        "amount_in_words": "Six thousand three hundred fifteen only.",
+        "items": [
+          {
+            "number": 1,
+            "description": "A4 Copier Paper (500 sheets)",
+            "quantity": 10,
+            "amount": 2450.0
+          },
+          {
+            "number": 2,
+            "description": "Ball Pens, Blue (box of 50)",
+            "quantity": null,
+            "amount": 1120.0
+          },
+          {
+            "number": 3,
+            "description": "Spiral Notebooks, 200 pages",
+            "quantity": 25,
+            "amount": 1875.0
+          },
+          {
+            "number": null,
+            "description": "Stapler with 2,000 pins",
+            "quantity": 6,
+            "amount": 870.0
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-lta-bill",
+      "set": "originals",
+      "family": "bill-of-lading",
+      "pdf_sha256": "f3e43fd079ae67a04d2c60c3962aef809618a0cdc9e1ee2d354a30bdc12e046b",
+      "status": "review_required",
+      "wall_seconds": 12.780999999988126,
+      "raw_sha256": "32aaed585f4ba8aa9423b32cc973688664a7b78b60aef07cdc54f6a2ebcc0331",
+      "proposal": {
+        "expected_fields": 7,
+        "returned_fields": 7,
+        "correct_fields": 7,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/consignee",
+          "/gross_weight",
+          "/on_board_date",
+          "/place_of_delivery",
+          "/place_of_receipt",
+          "/port_of_discharge",
+          "/shipper"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 7,
+        "returned_fields": 4,
+        "correct_fields": 4,
+        "missing_fields": 3,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/gross_weight",
+          "/on_board_date",
+          "/place_of_receipt",
+          "/port_of_discharge"
+        ],
+        "missing_paths": [
+          "/consignee",
+          "/place_of_delivery",
+          "/shipper"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 4,
+        "scalar_returned": 4,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8160,
+        "gpu_samples": 10,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 87932,
+        "child_peak_rss_kib": 4914096,
+        "cgroup_peak_bytes": 1158049792
+      },
+      "candidate": {
+        "shipper": "Example Pte Ltd",
+        "consignee": "Car Company UK Ltd",
+        "place_of_receipt": "SINGAPORE",
+        "port_of_discharge": "Hampton",
+        "place_of_delivery": "Yellowstone, UK",
+        "on_board_date": "03/08/2018",
+        "gross_weight": "1,258.0000KGS"
+      },
+      "grounded_candidate": {
+        "shipper": null,
+        "consignee": null,
+        "place_of_receipt": "SINGAPORE",
+        "port_of_discharge": "Hampton",
+        "place_of_delivery": null,
+        "on_board_date": "03/08/2018",
+        "gross_weight": "1,258.0000KGS"
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-yjit-bill",
+      "set": "originals",
+      "family": "bill-of-lading",
+      "pdf_sha256": "fb2d039e7d6995e5a29887b04e0561dab449a9def945d3e54b2ff518322b19e0",
+      "status": "review_required",
+      "wall_seconds": 13.437000000005355,
+      "raw_sha256": "d4f1a9443fde290a8395763604c018d60e6557f2dbbce1b3d45f9bc24499336b",
+      "proposal": {
+        "expected_fields": 8,
+        "returned_fields": 8,
+        "correct_fields": 8,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/bill_number",
+          "/consignee",
+          "/measurement",
+          "/on_board_date",
+          "/original_bills",
+          "/port_of_discharge",
+          "/port_of_loading",
+          "/shipper"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 8,
+        "scalar_correct": 8,
+        "scalar_returned": 8,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 8,
+        "returned_fields": 3,
+        "correct_fields": 3,
+        "missing_fields": 5,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/bill_number",
+          "/port_of_discharge",
+          "/port_of_loading"
+        ],
+        "missing_paths": [
+          "/consignee",
+          "/measurement",
+          "/on_board_date",
+          "/original_bills",
+          "/shipper"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 8,
+        "scalar_correct": 3,
+        "scalar_returned": 3,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8171,
+        "gpu_samples": 10,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 189708,
+        "child_peak_rss_kib": 4914292,
+        "cgroup_peak_bytes": 1147330560
+      },
+      "candidate": {
+        "bill_number": "TEST20230328001",
+        "shipper": "YANG JAY CO., LTD",
+        "consignee": "YJIT CO.LTD",
+        "port_of_loading": "BUSAN, KOREA",
+        "port_of_discharge": "SHANGHAI, CHINA",
+        "measurement": "11.000CBM",
+        "original_bills": "THREE(3)",
+        "on_board_date": "MAR.28.2023"
+      },
+      "grounded_candidate": {
+        "bill_number": "TEST20230328001",
+        "shipper": null,
+        "consignee": null,
+        "port_of_loading": "BUSAN, KOREA",
+        "port_of_discharge": "SHANGHAI, CHINA",
+        "measurement": null,
+        "original_bills": null,
+        "on_board_date": null
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-ovrseas-bill",
+      "set": "originals",
+      "family": "bill-of-lading",
+      "pdf_sha256": "90c25826f372d8ddc14d55dca2111268d18bb8f1386897d0136dc39e1b9b30ce",
+      "status": "review_required",
+      "wall_seconds": 14.046000000002095,
+      "raw_sha256": "7a07bea5102904d9d76ebdd7dc04201b80664f9b7e4e69b4e65aa36bc83ad178",
+      "proposal": {
+        "expected_fields": 24,
+        "returned_fields": 24,
+        "correct_fields": 24,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/bill_number",
+          "/consignee",
+          "/freight_charges",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/marks",
+          "/items/0/measurement",
+          "/items/0/net_weight",
+          "/items/0/packages",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/marks",
+          "/items/1/measurement",
+          "/items/1/net_weight",
+          "/items/1/packages",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/marks",
+          "/items/2/measurement",
+          "/items/2/net_weight",
+          "/items/2/packages",
+          "/port_of_loading",
+          "/shipper",
+          "/vessel"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 3,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 24,
+        "returned_fields": 20,
+        "correct_fields": 20,
+        "missing_fields": 4,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/bill_number",
+          "/freight_charges",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/measurement",
+          "/items/0/net_weight",
+          "/items/0/packages",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/measurement",
+          "/items/1/net_weight",
+          "/items/1/packages",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/measurement",
+          "/items/2/net_weight",
+          "/items/2/packages",
+          "/port_of_loading",
+          "/shipper",
+          "/vessel"
+        ],
+        "missing_paths": [
+          "/consignee",
+          "/items/0/marks",
+          "/items/1/marks",
+          "/items/2/marks"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 5,
+        "scalar_returned": 5,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8162,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 82592,
+        "child_peak_rss_kib": 4914100,
+        "cgroup_peak_bytes": 1151770624
+      },
+      "candidate": {
+        "bill_number": "POLU2501150042",
+        "shipper": "Pacific Trading Co.",
+        "consignee": "Sydney Import Ltd.",
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": "SYDIMP 1-20",
+            "packages": "PLT X 20",
+            "description": "Stainless Steel Cookware Sets",
+            "net_weight": 2400.0,
+            "gross_weight": 2800.0,
+            "measurement": 28.5
+          },
+          {
+            "marks": "SYDIMP 21-40",
+            "packages": "CTN X 500",
+            "description": "Non-stick Frying Pans 28cm",
+            "net_weight": 1800.0,
+            "gross_weight": 2100.0,
+            "measurement": 18.2
+          },
+          {
+            "marks": "SYDIMP 41-60",
+            "packages": "CTN X 400",
+            "description": "Kitchen Utensil Sets (5pc)",
+            "net_weight": 1200.0,
+            "gross_weight": 1400.0,
+            "measurement": 12.8
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "bill_number": "POLU2501150042",
+        "shipper": "Pacific Trading Co.",
+        "consignee": null,
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": null,
+            "packages": "PLT X 20",
+            "description": "Stainless Steel Cookware Sets",
+            "net_weight": 2400.0,
+            "gross_weight": 2800.0,
+            "measurement": 28.5
+          },
+          {
+            "marks": null,
+            "packages": "CTN X 500",
+            "description": "Non-stick Frying Pans 28cm",
+            "net_weight": 1800.0,
+            "gross_weight": 2100.0,
+            "measurement": 18.2
+          },
+          {
+            "marks": null,
+            "packages": "CTN X 400",
+            "description": "Kitchen Utensil Sets (5pc)",
+            "net_weight": 1200.0,
+            "gross_weight": 1400.0,
+            "measurement": 12.8
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-exportdoc-packing",
+      "set": "originals",
+      "family": "packing-list",
+      "pdf_sha256": "fc3cc01f3956b88f7cf7b855aeb11f27b16b50da45ebb9a4ed8afcd89ed8ba95",
+      "status": "review_required",
+      "wall_seconds": 13.296000000002095,
+      "raw_sha256": "a46420d43c7ed2c48fcbede50affbdf92975cb7e534fa97402b5a86dd2abfcf3",
+      "proposal": {
+        "expected_fields": 14,
+        "returned_fields": 14,
+        "correct_fields": 14,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/buyer",
+          "/date",
+          "/document_number",
+          "/incoterm",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/net_weight",
+          "/items/0/number",
+          "/items/0/packages",
+          "/items/0/quantity",
+          "/items/0/sku",
+          "/items/0/volume",
+          "/port_of_destination",
+          "/seller"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 1,
+            "returned_rows": 1,
+            "correct_ordered_rows": 1,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 14,
+        "returned_fields": 9,
+        "correct_fields": 9,
+        "missing_fields": 5,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/buyer",
+          "/date",
+          "/document_number",
+          "/incoterm",
+          "/items/0/packages",
+          "/items/0/quantity",
+          "/items/0/sku",
+          "/port_of_destination",
+          "/seller"
+        ],
+        "missing_paths": [
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/net_weight",
+          "/items/0/number",
+          "/items/0/volume"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 1,
+            "returned_rows": 1,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8211,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 93696,
+        "child_peak_rss_kib": 4914360,
+        "cgroup_peak_bytes": 1132986368
+      },
+      "candidate": {
+        "document_number": "PL-20260830-08300186",
+        "date": "2026-08-30",
+        "seller": "Ningbo Qihang Export Co., Ltd.",
+        "buyer": "Global Fashion Inc.",
+        "incoterm": "FOB Ningbo",
+        "port_of_destination": "New York, USA",
+        "items": [
+          {
+            "number": 1,
+            "description": "100% Cotton T-shirt, unisex, assorted colors",
+            "sku": "CT-2408",
+            "quantity": "500 PCS",
+            "packages": 20,
+            "net_weight": 150.0,
+            "gross_weight": 170.0,
+            "volume": 1.68
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "document_number": "PL-20260830-08300186",
+        "date": "2026-08-30",
+        "seller": "Ningbo Qihang Export Co., Ltd.",
+        "buyer": "Global Fashion Inc.",
+        "incoterm": "FOB Ningbo",
+        "port_of_destination": "New York, USA",
+        "items": [
+          {
+            "number": null,
+            "description": null,
+            "sku": "CT-2408",
+            "quantity": "500 PCS",
+            "packages": 20,
+            "net_weight": null,
+            "gross_weight": null,
+            "volume": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-packlistly-packing",
+      "set": "originals",
+      "family": "packing-list",
+      "pdf_sha256": "d405a620dd3781e1cb98f090590b489cd72f4005a41ec7c6f6042eb08054f49d",
+      "status": "review_required",
+      "wall_seconds": 15.030999999988126,
+      "raw_sha256": "fca3ecd01ad3480a4cafaf683a9e41357d84fd7ba947aad9248d0ac2d44df5af",
+      "proposal": {
+        "expected_fields": 38,
+        "returned_fields": 38,
+        "correct_fields": 31,
+        "missing_fields": 0,
+        "wrong_fields": 7,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/cartons",
+          "/date",
+          "/invoice_number",
+          "/items/0/cartons",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/net_weight",
+          "/items/0/per_carton",
+          "/items/0/quantity",
+          "/items/1/cartons",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/net_weight",
+          "/items/1/per_carton",
+          "/items/1/quantity",
+          "/items/2/cartons",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/net_weight",
+          "/items/2/per_carton",
+          "/items/2/quantity",
+          "/items/3/carton_range",
+          "/items/3/cartons",
+          "/items/3/description",
+          "/items/3/gross_weight",
+          "/items/3/net_weight",
+          "/items/3/per_carton",
+          "/items/3/quantity",
+          "/purchase_order",
+          "/seller",
+          "/sold_to"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [
+          "/items/0/carton_range",
+          "/items/0/size",
+          "/items/1/carton_range",
+          "/items/1/size",
+          "/items/2/carton_range",
+          "/items/2/size",
+          "/items/3/size"
+        ],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 38,
+        "returned_fields": 25,
+        "correct_fields": 18,
+        "missing_fields": 13,
+        "wrong_fields": 7,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/net_weight",
+          "/items/0/quantity",
+          "/items/1/cartons",
+          "/items/1/gross_weight",
+          "/items/1/net_weight",
+          "/items/1/quantity",
+          "/items/2/cartons",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/net_weight",
+          "/items/2/per_carton",
+          "/items/3/description",
+          "/items/3/gross_weight",
+          "/items/3/net_weight",
+          "/items/3/quantity",
+          "/seller"
+        ],
+        "missing_paths": [
+          "/cartons",
+          "/date",
+          "/invoice_number",
+          "/items/0/cartons",
+          "/items/0/per_carton",
+          "/items/1/description",
+          "/items/1/per_carton",
+          "/items/2/quantity",
+          "/items/3/carton_range",
+          "/items/3/cartons",
+          "/items/3/per_carton",
+          "/purchase_order",
+          "/sold_to"
+        ],
+        "wrong_paths": [
+          "/items/0/carton_range",
+          "/items/0/size",
+          "/items/1/carton_range",
+          "/items/1/size",
+          "/items/2/carton_range",
+          "/items/2/size",
+          "/items/3/size"
+        ],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 1,
+        "scalar_returned": 1,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8275,
+        "gpu_samples": 12,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 83424,
+        "child_peak_rss_kib": 4914100,
+        "cgroup_peak_bytes": 1124708352
+      },
+      "candidate": {
+        "invoice_number": "INV-2026-0412",
+        "date": "2026-10-09",
+        "seller": "Cascade Ridge Outfitters",
+        "sold_to": "Bergwerk Outdoor GmbH",
+        "purchase_order": "BW-4471",
+        "cartons": 36,
+        "items": [
+          {
+            "carton_range": "1-10",
+            "description": "TP-45 Trail backpack 45L, polyester",
+            "cartons": 10,
+            "per_carton": 12,
+            "quantity": "120 pcs",
+            "net_weight": 180.0,
+            "gross_weight": 205.0,
+            "size": "60x40x50"
+          },
+          {
+            "carton_range": "11-29",
+            "description": "IJ-200 Men's down jacket, nylon shell",
+            "cartons": 19,
+            "per_carton": 10,
+            "quantity": "190 pcs",
+            "net_weight": 171.0,
+            "gross_weight": 209.0,
+            "size": "60x40x40"
+          },
+          {
+            "carton_range": "30-35",
+            "description": "TK-PR Trekking poles, aluminum (pair)",
+            "cartons": 6,
+            "per_carton": 25,
+            "quantity": "150 pairs",
+            "net_weight": 82.5,
+            "gross_weight": 91.5,
+            "size": "130x25x25"
+          },
+          {
+            "carton_range": "36",
+            "description": "SMP Product samples (catalogs)",
+            "cartons": 1,
+            "per_carton": 5,
+            "quantity": "5 pcs",
+            "net_weight": 3.0,
+            "gross_weight": 3.8,
+            "size": "40x30x20"
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": null,
+        "date": null,
+        "seller": "Cascade Ridge Outfitters",
+        "sold_to": null,
+        "purchase_order": null,
+        "cartons": null,
+        "items": [
+          {
+            "carton_range": "1-10",
+            "description": "TP-45 Trail backpack 45L, polyester",
+            "cartons": null,
+            "per_carton": null,
+            "quantity": "120 pcs",
+            "net_weight": 180.0,
+            "gross_weight": 205.0,
+            "size": "60x40x50"
+          },
+          {
+            "carton_range": "11-29",
+            "description": null,
+            "cartons": 19,
+            "per_carton": null,
+            "quantity": "190 pcs",
+            "net_weight": 171.0,
+            "gross_weight": 209.0,
+            "size": "60x40x40"
+          },
+          {
+            "carton_range": "30-35",
+            "description": "TK-PR Trekking poles, aluminum (pair)",
+            "cartons": 6,
+            "per_carton": 25,
+            "quantity": null,
+            "net_weight": 82.5,
+            "gross_weight": 91.5,
+            "size": "130x25x25"
+          },
+          {
+            "carton_range": null,
+            "description": "SMP Product samples (catalogs)",
+            "cartons": null,
+            "per_carton": null,
+            "quantity": "5 pcs",
+            "net_weight": 3.0,
+            "gross_weight": 3.8,
+            "size": "40x30x20"
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-packlistly-vgm",
+      "set": "originals",
+      "family": "shipping-document",
+      "pdf_sha256": "5a5cdde67211a219abee85f4e08041167d78ce5efe6aa015ac5ca521cf484635",
+      "status": "review_required",
+      "wall_seconds": 12.421999999991385,
+      "raw_sha256": "58d19803e72a635675d5e9b3d7a5ab4690a0f73b9380627c4f171c8fae967d16",
+      "proposal": {
+        "expected_fields": 8,
+        "returned_fields": 8,
+        "correct_fields": 8,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/authorized_person",
+          "/booking_number",
+          "/container_number",
+          "/container_tare",
+          "/declaration_date",
+          "/method",
+          "/shipper",
+          "/verified_gross_mass"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 8,
+        "scalar_correct": 8,
+        "scalar_returned": 8,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 8,
+        "returned_fields": 6,
+        "correct_fields": 6,
+        "missing_fields": 2,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/booking_number",
+          "/container_number",
+          "/container_tare",
+          "/method",
+          "/shipper",
+          "/verified_gross_mass"
+        ],
+        "missing_paths": [
+          "/authorized_person",
+          "/declaration_date"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 8,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8205,
+        "gpu_samples": 10,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 83388,
+        "child_peak_rss_kib": 4914104,
+        "cgroup_peak_bytes": 1137532928
+      },
+      "candidate": {
+        "shipper": "Cascade Ridge Outfitters",
+        "container_number": "EXMU1234569",
+        "booking_number": "FICTIONAL-BOOKING-024",
+        "method": "Method 2",
+        "authorized_person": "Alex Example",
+        "declaration_date": "2026-10-15",
+        "verified_gross_mass": "2,709.3 kg",
+        "container_tare": "2,200.0 kg"
+      },
+      "grounded_candidate": {
+        "shipper": "Cascade Ridge Outfitters",
+        "container_number": "EXMU1234569",
+        "booking_number": "FICTIONAL-BOOKING-024",
+        "method": "Method 2",
+        "authorized_person": null,
+        "declaration_date": null,
+        "verified_gross_mass": "2,709.3 kg",
+        "container_tare": "2,200.0 kg"
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-onsemi-packing",
+      "set": "originals",
+      "family": "packing-list",
+      "pdf_sha256": "4787a6aeb41822e0f09a52db41fad5751b8a1c4a7a4d946cbcc2ef390577749b",
+      "status": "review_required",
+      "wall_seconds": 29.140999999974156,
+      "raw_sha256": "0f6b463e15158ae32cd245d9badf2111ad266df25e1d3e539851a3eda8ce7bed",
+      "proposal": {
+        "expected_fields": 8,
+        "returned_fields": 8,
+        "correct_fields": 8,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/customer_code",
+          "/date",
+          "/manufacturer_part",
+          "/packing_list",
+          "/parcels",
+          "/quantity",
+          "/vendor_id",
+          "/weight_kg"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 8,
+        "scalar_correct": 8,
+        "scalar_returned": 8,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 8,
+        "returned_fields": 0,
+        "correct_fields": 0,
+        "missing_fields": 8,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [],
+        "missing_paths": [
+          "/customer_code",
+          "/date",
+          "/manufacturer_part",
+          "/packing_list",
+          "/parcels",
+          "/quantity",
+          "/vendor_id",
+          "/weight_kg"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 8,
+        "scalar_correct": 0,
+        "scalar_returned": 0,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 14,
+        "processed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8218,
+        "gpu_samples": 21,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 131524,
+        "child_peak_rss_kib": 4913740,
+        "cgroup_peak_bytes": 3080736768
+      },
+      "candidate": {
+        "vendor_id": "689606",
+        "packing_list": "BBET2M",
+        "date": "13 AUG 14",
+        "customer_code": "GDUQX",
+        "parcels": 2,
+        "weight_kg": 5.2,
+        "quantity": 120000,
+        "manufacturer_part": "KAF-4301-AAA-JP-B1"
+      },
+      "grounded_candidate": {
+        "vendor_id": null,
+        "packing_list": null,
+        "date": null,
+        "customer_code": null,
+        "parcels": null,
+        "weight_kg": null,
+        "quantity": null,
+        "manufacturer_part": null
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-fedex-commercial",
+      "set": "originals",
+      "family": "shipping-document",
+      "pdf_sha256": "20e5390de7658c10bddf881810ec1578969c88cd02bec1010f25f936bd76ed5b",
+      "status": "review_required",
+      "wall_seconds": 36.42200000002049,
+      "raw_sha256": "dbd4a2a5cb2cb90a40df81491500334f5b04cd1945ac4cc67abdb85edf4de45c",
+      "proposal": {
+        "expected_fields": 8,
+        "returned_fields": 8,
+        "correct_fields": 8,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/air_waybill",
+          "/consignee",
+          "/country_of_destination",
+          "/country_of_export",
+          "/export_date",
+          "/export_reference",
+          "/shipper",
+          "/total_invoice_value"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 8,
+        "scalar_correct": 8,
+        "scalar_returned": 8,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 8,
+        "returned_fields": 4,
+        "correct_fields": 4,
+        "missing_fields": 4,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/consignee",
+          "/country_of_destination",
+          "/export_reference",
+          "/shipper"
+        ],
+        "missing_paths": [
+          "/air_waybill",
+          "/country_of_export",
+          "/export_date",
+          "/total_invoice_value"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 8,
+        "scalar_correct": 4,
+        "scalar_returned": 4,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 18,
+        "processed": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8257,
+        "gpu_samples": 26,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 115676,
+        "child_peak_rss_kib": 4914292,
+        "cgroup_peak_bytes": 3940429824
+      },
+      "candidate": {
+        "air_waybill": "789123456789",
+        "export_date": "06/11/2019",
+        "export_reference": "2786",
+        "shipper": "ABC Company",
+        "consignee": "Anthony Sparks",
+        "country_of_export": "United States",
+        "country_of_destination": "Australia",
+        "total_invoice_value": 150
+      },
+      "grounded_candidate": {
+        "air_waybill": null,
+        "export_date": null,
+        "export_reference": "2786",
+        "shipper": "ABC Company",
+        "consignee": "Anthony Sparks",
+        "country_of_export": null,
+        "country_of_destination": "Australia",
+        "total_invoice_value": null
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-ovrseas-packing",
+      "set": "originals",
+      "family": "packing-list",
+      "pdf_sha256": "78765bd605c128b57ef79f20e2b1f22a317d1473b99fca26f09ed9cb8983d940",
+      "status": "review_required",
+      "wall_seconds": 14.5,
+      "raw_sha256": "2e11682524e26f6bddb25385d1a1519a3621364bb73fc564c722daf1b5e11867",
+      "proposal": {
+        "expected_fields": 24,
+        "returned_fields": 24,
+        "correct_fields": 24,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/buyer_reference",
+          "/consignee",
+          "/exporter",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/measurement",
+          "/items/0/net_weight",
+          "/items/0/packages",
+          "/items/0/quantity",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/measurement",
+          "/items/1/net_weight",
+          "/items/1/packages",
+          "/items/1/quantity",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/measurement",
+          "/items/2/net_weight",
+          "/items/2/packages",
+          "/items/2/quantity",
+          "/reference"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 3,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 24,
+        "returned_fields": 23,
+        "correct_fields": 23,
+        "missing_fields": 1,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/buyer_reference",
+          "/consignee",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/measurement",
+          "/items/0/net_weight",
+          "/items/0/packages",
+          "/items/0/quantity",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/measurement",
+          "/items/1/net_weight",
+          "/items/1/packages",
+          "/items/1/quantity",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/measurement",
+          "/items/2/net_weight",
+          "/items/2/packages",
+          "/items/2/quantity",
+          "/reference"
+        ],
+        "missing_paths": [
+          "/exporter"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 5,
+        "scalar_returned": 5,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 3,
+            "exact": true
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8253,
+        "gpu_samples": 12,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 82120,
+        "child_peak_rss_kib": 4914100,
+        "cgroup_peak_bytes": 1151148032
+      },
+      "candidate": {
+        "invoice_number": "INV-2025-001234",
+        "invoice_date": "11 Jan 2025",
+        "reference": "SHP-2025-0042",
+        "buyer_reference": "PO-78542",
+        "exporter": "ABC Exports Inc.",
+        "consignee": "Global Trading Co.",
+        "items": [
+          {
+            "description": "Stainless Steel Cookware Set",
+            "quantity": 500,
+            "packages": "CTN X 50",
+            "net_weight": 450.0,
+            "gross_weight": 520.0,
+            "measurement": 12.5
+          },
+          {
+            "description": "Non-stick Frying Pan 28cm",
+            "quantity": 1000,
+            "packages": "CTN X 100",
+            "net_weight": 600.0,
+            "gross_weight": 680.0,
+            "measurement": 18.2
+          },
+          {
+            "description": "Kitchen Utensil Set (5pc)",
+            "quantity": 800,
+            "packages": "CTN X 40",
+            "net_weight": 320.0,
+            "gross_weight": 360.0,
+            "measurement": 8.6
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": "INV-2025-001234",
+        "invoice_date": "11 Jan 2025",
+        "reference": "SHP-2025-0042",
+        "buyer_reference": "PO-78542",
+        "exporter": null,
+        "consignee": "Global Trading Co.",
+        "items": [
+          {
+            "description": "Stainless Steel Cookware Set",
+            "quantity": 500,
+            "packages": "CTN X 50",
+            "net_weight": 450.0,
+            "gross_weight": 520.0,
+            "measurement": 12.5
+          },
+          {
+            "description": "Non-stick Frying Pan 28cm",
+            "quantity": 1000,
+            "packages": "CTN X 100",
+            "net_weight": 600.0,
+            "gross_weight": 680.0,
+            "measurement": 18.2
+          },
+          {
+            "description": "Kitchen Utensil Set (5pc)",
+            "quantity": 800,
+            "packages": "CTN X 40",
+            "net_weight": 320.0,
+            "gross_weight": 360.0,
+            "measurement": 8.6
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-tcpdf--scan216",
+      "set": "variants",
+      "family": "invoice",
+      "pdf_sha256": "db698bdb0f601e8cebeb08156b0fb0ecc60cf69f753fc8159ec5313734bd8096",
+      "status": "review_required",
+      "wall_seconds": 13.421999999991385,
+      "raw_sha256": "0d3b74e0ca6ee0a114c07099745b7beab9b30dbd6157e2c327756afee8094615",
+      "proposal": {
+        "expected_fields": 18,
+        "returned_fields": 18,
+        "correct_fields": 18,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/delivery_date",
+          "/grand_total",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/position",
+          "/items/0/quantity",
+          "/items/0/unit",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/position",
+          "/items/1/quantity",
+          "/items/1/unit",
+          "/items/1/unit_price",
+          "/order_reference",
+          "/project"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 2,
+            "returned_rows": 2,
+            "correct_ordered_rows": 2,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 18,
+        "returned_fields": 4,
+        "correct_fields": 4,
+        "missing_fields": 14,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/delivery_date",
+          "/invoice_date",
+          "/order_reference",
+          "/project"
+        ],
+        "missing_paths": [
+          "/grand_total",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/position",
+          "/items/0/quantity",
+          "/items/0/unit",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/position",
+          "/items/1/quantity",
+          "/items/1/unit",
+          "/items/1/unit_price"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 4,
+        "scalar_returned": 4,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 2,
+            "returned_rows": 2,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8257,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 95188,
+        "child_peak_rss_kib": 4914296,
+        "cgroup_peak_bytes": 1158279168
+      },
+      "candidate": {
+        "invoice_number": "181301674",
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail vom 01.09.2024",
+        "project": "13130162",
+        "grand_total": "EUR 300.00",
+        "items": [
+          {
+            "position": "01",
+            "description": "TGA Obermonteur/Monteur Beamermontage",
+            "quantity": 3,
+            "unit": "HUR",
+            "unit_price": 43.2,
+            "amount": 129.6
+          },
+          {
+            "position": "02",
+            "description": "Beamer-Deckenhalterung Außerhalb Angebot",
+            "quantity": 1,
+            "unit": "H87",
+            "unit_price": 122.5,
+            "amount": 122.5
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": null,
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail vom 01.09.2024",
+        "project": "13130162",
+        "grand_total": null,
+        "items": [
+          {
+            "position": null,
+            "description": null,
+            "quantity": null,
+            "unit": null,
+            "unit_price": null,
+            "amount": null
+          },
+          {
+            "position": null,
+            "description": null,
+            "quantity": null,
+            "unit": null,
+            "unit_price": null,
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-tcpdf--lowres",
+      "set": "variants",
+      "family": "invoice",
+      "pdf_sha256": "6018388cb51f4a5efb60b7aa00102c04dc7ed441060939933d3d024fa09ea267",
+      "status": "review_required",
+      "wall_seconds": 13.452999999979511,
+      "raw_sha256": "08935af053f68aa66075d571f3d6a6d3f5d12a4956ad62b4b05342168b43b50c",
+      "proposal": {
+        "expected_fields": 18,
+        "returned_fields": 18,
+        "correct_fields": 18,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/delivery_date",
+          "/grand_total",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/position",
+          "/items/0/quantity",
+          "/items/0/unit",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/position",
+          "/items/1/quantity",
+          "/items/1/unit",
+          "/items/1/unit_price",
+          "/order_reference",
+          "/project"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 2,
+            "returned_rows": 2,
+            "correct_ordered_rows": 2,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 18,
+        "returned_fields": 10,
+        "correct_fields": 10,
+        "missing_fields": 8,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/delivery_date",
+          "/invoice_date",
+          "/items/0/amount",
+          "/items/0/position",
+          "/items/0/unit",
+          "/items/0/unit_price",
+          "/items/1/position",
+          "/items/1/quantity",
+          "/order_reference",
+          "/project"
+        ],
+        "missing_paths": [
+          "/grand_total",
+          "/invoice_number",
+          "/items/0/description",
+          "/items/0/quantity",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/unit",
+          "/items/1/unit_price"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 4,
+        "scalar_returned": 4,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 2,
+            "returned_rows": 2,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8277,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 88736,
+        "child_peak_rss_kib": 4914480,
+        "cgroup_peak_bytes": 1140031488
+      },
+      "candidate": {
+        "invoice_number": "181301674",
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail vom 01.09.2024",
+        "project": "13130162",
+        "grand_total": "EUR 300.00",
+        "items": [
+          {
+            "position": "01",
+            "description": "TGA Obermonteur/Monteur Beamermontage",
+            "quantity": 3,
+            "unit": "HUR",
+            "unit_price": 43.2,
+            "amount": 129.6
+          },
+          {
+            "position": "02",
+            "description": "Beamer-Deckenhalterung Außerhalb Angebot",
+            "quantity": 1,
+            "unit": "H87",
+            "unit_price": 122.5,
+            "amount": 122.5
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": null,
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail vom 01.09.2024",
+        "project": "13130162",
+        "grand_total": null,
+        "items": [
+          {
+            "position": "01",
+            "description": null,
+            "quantity": null,
+            "unit": "HUR",
+            "unit_price": 43.2,
+            "amount": 129.6
+          },
+          {
+            "position": "02",
+            "description": null,
+            "quantity": 1,
+            "unit": null,
+            "unit_price": null,
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-tcpdf--rotated",
+      "set": "variants",
+      "family": "invoice",
+      "pdf_sha256": "6cbca10fd1fdddc4a0d56ec9250edf2d91d8080b0cf3b2ff4f467630a57b419a",
+      "status": "review_required",
+      "wall_seconds": 13.328999999997905,
+      "raw_sha256": "9563c7c1f4bc3866a9682a85475d284fc02a05c1f776da353da216239616e44c",
+      "proposal": {
+        "expected_fields": 18,
+        "returned_fields": 18,
+        "correct_fields": 15,
+        "missing_fields": 0,
+        "wrong_fields": 3,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/delivery_date",
+          "/grand_total",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/position",
+          "/items/0/quantity",
+          "/items/0/unit",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/position",
+          "/items/1/quantity",
+          "/items/1/unit",
+          "/items/1/unit_price",
+          "/project"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [
+          "/items/0/description",
+          "/items/1/description",
+          "/order_reference"
+        ],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 5,
+        "scalar_returned": 6,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 2,
+            "returned_rows": 2,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 18,
+        "returned_fields": 7,
+        "correct_fields": 6,
+        "missing_fields": 11,
+        "wrong_fields": 1,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/delivery_date",
+          "/invoice_date",
+          "/items/1/position",
+          "/items/1/quantity",
+          "/items/1/unit",
+          "/project"
+        ],
+        "missing_paths": [
+          "/grand_total",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/position",
+          "/items/0/quantity",
+          "/items/0/unit",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/unit_price"
+        ],
+        "wrong_paths": [
+          "/order_reference"
+        ],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 3,
+        "scalar_returned": 4,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 2,
+            "returned_rows": 2,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8268,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 95792,
+        "child_peak_rss_kib": 4913908,
+        "cgroup_peak_bytes": 1157521408
+      },
+      "candidate": {
+        "invoice_number": "181301674",
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail",
+        "project": "13130162",
+        "grand_total": "EUR 300.00",
+        "items": [
+          {
+            "position": "01",
+            "description": "TGA Obermonteur/Monteur",
+            "quantity": 3,
+            "unit": "HUR",
+            "unit_price": 43.2,
+            "amount": 129.6
+          },
+          {
+            "position": "02",
+            "description": "Beamer-Deckenhalterung Ausserhalb Angebot",
+            "quantity": 1,
+            "unit": "H87",
+            "unit_price": 122.5,
+            "amount": 122.5
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": null,
+        "invoice_date": "15.11.2024",
+        "delivery_date": "01.11.2024",
+        "order_reference": "per Mail",
+        "project": "13130162",
+        "grand_total": null,
+        "items": [
+          {
+            "position": null,
+            "description": null,
+            "quantity": null,
+            "unit": null,
+            "unit_price": null,
+            "amount": null
+          },
+          {
+            "position": "02",
+            "description": null,
+            "quantity": 1,
+            "unit": "H87",
+            "unit_price": null,
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-examplepdf--scan216",
+      "set": "variants",
+      "family": "invoice",
+      "pdf_sha256": "c29c0b0c5cd19f034c56ebd64b7c47a8b0a3cb26c41a3f1be8a72310feea6a2e",
+      "status": "review_required",
+      "wall_seconds": 13.796999999991385,
+      "raw_sha256": "47e01093290150d4d874a42087985fdc31cfd400c12996685dfb06ae68085fdd",
+      "proposal": {
+        "expected_fields": 23,
+        "returned_fields": 23,
+        "correct_fields": 23,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/amount",
+          "/items/3/description",
+          "/items/3/quantity",
+          "/items/3/unit_price",
+          "/subtotal",
+          "/tax",
+          "/terms",
+          "/total_due"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 4,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 23,
+        "returned_fields": 21,
+        "correct_fields": 21,
+        "missing_fields": 2,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/description",
+          "/items/3/quantity",
+          "/subtotal",
+          "/tax",
+          "/terms",
+          "/total_due"
+        ],
+        "missing_paths": [
+          "/items/3/amount",
+          "/items/3/unit_price"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 3,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8260,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 93988,
+        "child_peak_rss_kib": 4913628,
+        "cgroup_peak_bytes": 1163534336
+      },
+      "candidate": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": "Net 30",
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": 12,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": 40,
+            "unit_price": 0.85,
+            "amount": 34.0
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": 7,
+            "unit_price": 6.75,
+            "amount": 47.25
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1,
+            "unit_price": 15.0,
+            "amount": 15.0
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": "Net 30",
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": 12,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": 40,
+            "unit_price": 0.85,
+            "amount": 34.0
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": 7,
+            "unit_price": 6.75,
+            "amount": 47.25
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-examplepdf--lowres",
+      "set": "variants",
+      "family": "invoice",
+      "pdf_sha256": "69ac002ac96b78f3e88fbc3964da544636d9715334f2f9e0e7cb63c36f52eab6",
+      "status": "review_required",
+      "wall_seconds": 13.437000000005355,
+      "raw_sha256": "98c034351a6f9cd87111946187333b6fb51fddf54a607f6e50fe21f9546f51e1",
+      "proposal": {
+        "expected_fields": 23,
+        "returned_fields": 23,
+        "correct_fields": 23,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/amount",
+          "/items/3/description",
+          "/items/3/quantity",
+          "/items/3/unit_price",
+          "/subtotal",
+          "/tax",
+          "/terms",
+          "/total_due"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 4,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 23,
+        "returned_fields": 14,
+        "correct_fields": 14,
+        "missing_fields": 9,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/unit_price",
+          "/items/1/description",
+          "/items/1/unit_price",
+          "/items/2/description",
+          "/items/2/unit_price",
+          "/items/3/description",
+          "/subtotal",
+          "/tax",
+          "/total_due"
+        ],
+        "missing_paths": [
+          "/items/0/quantity",
+          "/items/1/amount",
+          "/items/1/quantity",
+          "/items/2/amount",
+          "/items/2/quantity",
+          "/items/3/amount",
+          "/items/3/quantity",
+          "/items/3/unit_price",
+          "/terms"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8265,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 87696,
+        "child_peak_rss_kib": 4914296,
+        "cgroup_peak_bytes": 1149304832
+      },
+      "candidate": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": "Net 30",
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": 12,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": 40,
+            "unit_price": 0.85,
+            "amount": 34.0
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": 7,
+            "unit_price": 6.75,
+            "amount": 47.25
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1,
+            "unit_price": 15.0,
+            "amount": 15.0
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": null,
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": null,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": null,
+            "unit_price": 0.85,
+            "amount": null
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": null,
+            "unit_price": 6.75,
+            "amount": null
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": null,
+            "unit_price": null,
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "invoice-examplepdf--rotated",
+      "set": "variants",
+      "family": "invoice",
+      "pdf_sha256": "684e7149d0e16a144b9b5952515e34a86eb1ab940b25f20e0dfdfe55f86ce398",
+      "status": "review_required",
+      "wall_seconds": 13.437999999994645,
+      "raw_sha256": "5ad8ebe1f66d9e30a26fa4d9f5a75a872eb24082277aca347dc09a2d0cedb48c",
+      "proposal": {
+        "expected_fields": 23,
+        "returned_fields": 22,
+        "correct_fields": 22,
+        "missing_fields": 1,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/amount",
+          "/items/3/description",
+          "/items/3/quantity",
+          "/subtotal",
+          "/tax",
+          "/terms",
+          "/total_due"
+        ],
+        "missing_paths": [
+          "/items/3/unit_price"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 3,
+            "exact": false
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 23,
+        "returned_fields": 21,
+        "correct_fields": 21,
+        "missing_fields": 2,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/due_date",
+          "/invoice_date",
+          "/invoice_number",
+          "/items/0/amount",
+          "/items/0/description",
+          "/items/0/quantity",
+          "/items/0/unit_price",
+          "/items/1/amount",
+          "/items/1/description",
+          "/items/1/quantity",
+          "/items/1/unit_price",
+          "/items/2/amount",
+          "/items/2/description",
+          "/items/2/quantity",
+          "/items/2/unit_price",
+          "/items/3/description",
+          "/items/3/quantity",
+          "/subtotal",
+          "/tax",
+          "/terms",
+          "/total_due"
+        ],
+        "missing_paths": [
+          "/items/3/amount",
+          "/items/3/unit_price"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 7,
+        "scalar_correct": 7,
+        "scalar_returned": 7,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 4,
+            "returned_rows": 4,
+            "correct_ordered_rows": 3,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8275,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 94228,
+        "child_peak_rss_kib": 4914104,
+        "cgroup_peak_bytes": 1164648448
+      },
+      "candidate": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": "Net 30",
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": 12,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": 40,
+            "unit_price": 0.85,
+            "amount": 34.0
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": 7,
+            "unit_price": 6.75,
+            "amount": 47.25
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": 15.0
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "invoice_number": "INV-2026-0042",
+        "invoice_date": "2026-07-15",
+        "due_date": "2026-08-14",
+        "terms": "Net 30",
+        "subtotal": 146.65,
+        "tax": 12.1,
+        "total_due": "USD 158.75",
+        "items": [
+          {
+            "description": "Widget Alpha (industrial grade)",
+            "quantity": 12,
+            "unit_price": 4.2,
+            "amount": 50.4
+          },
+          {
+            "description": "Bracket Gamma (galvanized)",
+            "quantity": 40,
+            "unit_price": 0.85,
+            "amount": 34.0
+          },
+          {
+            "description": "Flange Delta (precision)",
+            "quantity": 7,
+            "unit_price": 6.75,
+            "amount": 47.25
+          },
+          {
+            "description": "Shipping and handling",
+            "quantity": 1,
+            "unit_price": null,
+            "amount": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-ovrseas-bill--scan216",
+      "set": "variants",
+      "family": "bill-of-lading",
+      "pdf_sha256": "a4291b5e37d630666731844485600d692458160edc207b96c909a2fae260ed40",
+      "status": "review_required",
+      "wall_seconds": 14.046999999991385,
+      "raw_sha256": "198a9452780aa11246aa5d9ff9bedf22c3c69da50c7a7a5a8ebeadc68e186952",
+      "proposal": {
+        "expected_fields": 24,
+        "returned_fields": 24,
+        "correct_fields": 24,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/bill_number",
+          "/consignee",
+          "/freight_charges",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/marks",
+          "/items/0/measurement",
+          "/items/0/net_weight",
+          "/items/0/packages",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/marks",
+          "/items/1/measurement",
+          "/items/1/net_weight",
+          "/items/1/packages",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/marks",
+          "/items/2/measurement",
+          "/items/2/net_weight",
+          "/items/2/packages",
+          "/port_of_loading",
+          "/shipper",
+          "/vessel"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 3,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 24,
+        "returned_fields": 18,
+        "correct_fields": 18,
+        "missing_fields": 6,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/bill_number",
+          "/consignee",
+          "/freight_charges",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/measurement",
+          "/items/0/net_weight",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/measurement",
+          "/items/1/net_weight",
+          "/items/1/packages",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/measurement",
+          "/port_of_loading",
+          "/shipper",
+          "/vessel"
+        ],
+        "missing_paths": [
+          "/items/0/marks",
+          "/items/0/packages",
+          "/items/1/marks",
+          "/items/2/marks",
+          "/items/2/net_weight",
+          "/items/2/packages"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8280,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 94404,
+        "child_peak_rss_kib": 4914104,
+        "cgroup_peak_bytes": 1168093184
+      },
+      "candidate": {
+        "bill_number": "POLU2501150042",
+        "shipper": "Pacific Trading Co.",
+        "consignee": "Sydney Import Ltd.",
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": "SYDIMP 1-20",
+            "packages": "PLT X 20",
+            "description": "Stainless Steel Cookware Sets",
+            "net_weight": 2400.0,
+            "gross_weight": 2800.0,
+            "measurement": 28.5
+          },
+          {
+            "marks": "SYDIMP 21-40",
+            "packages": "CTN X 500",
+            "description": "Non-stick Frying Pans 28cm",
+            "net_weight": 1800.0,
+            "gross_weight": 2100.0,
+            "measurement": 18.2
+          },
+          {
+            "marks": "SYDIMP 41-60",
+            "packages": "CTN X 400",
+            "description": "Kitchen Utensil Sets (5pc)",
+            "net_weight": 1200.0,
+            "gross_weight": 1400.0,
+            "measurement": 12.8
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "bill_number": "POLU2501150042",
+        "shipper": "Pacific Trading Co.",
+        "consignee": "Sydney Import Ltd.",
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": null,
+            "packages": null,
+            "description": "Stainless Steel Cookware Sets",
+            "net_weight": 2400.0,
+            "gross_weight": 2800.0,
+            "measurement": 28.5
+          },
+          {
+            "marks": null,
+            "packages": "CTN X 500",
+            "description": "Non-stick Frying Pans 28cm",
+            "net_weight": 1800.0,
+            "gross_weight": 2100.0,
+            "measurement": 18.2
+          },
+          {
+            "marks": null,
+            "packages": null,
+            "description": "Kitchen Utensil Sets (5pc)",
+            "net_weight": null,
+            "gross_weight": 1400.0,
+            "measurement": 12.8
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-ovrseas-bill--lowres",
+      "set": "variants",
+      "family": "bill-of-lading",
+      "pdf_sha256": "19c666c62244417e50ff0b9c195e818267d989ea98957e90f2bb0784757d7dec",
+      "status": "review_required",
+      "wall_seconds": 14.01500000001397,
+      "raw_sha256": "ea7b985a64db113f5e5982d9dd56cbdf97f271c5b607613aa1887891e69f4f25",
+      "proposal": {
+        "expected_fields": 24,
+        "returned_fields": 24,
+        "correct_fields": 24,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/bill_number",
+          "/consignee",
+          "/freight_charges",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/marks",
+          "/items/0/measurement",
+          "/items/0/net_weight",
+          "/items/0/packages",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/marks",
+          "/items/1/measurement",
+          "/items/1/net_weight",
+          "/items/1/packages",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/marks",
+          "/items/2/measurement",
+          "/items/2/net_weight",
+          "/items/2/packages",
+          "/port_of_loading",
+          "/shipper",
+          "/vessel"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 6,
+        "scalar_returned": 6,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 3,
+            "exact": true
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 24,
+        "returned_fields": 5,
+        "correct_fields": 5,
+        "missing_fields": 19,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/bill_number",
+          "/freight_charges",
+          "/port_of_loading",
+          "/shipper",
+          "/vessel"
+        ],
+        "missing_paths": [
+          "/consignee",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/marks",
+          "/items/0/measurement",
+          "/items/0/net_weight",
+          "/items/0/packages",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/marks",
+          "/items/1/measurement",
+          "/items/1/net_weight",
+          "/items/1/packages",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/marks",
+          "/items/2/measurement",
+          "/items/2/net_weight",
+          "/items/2/packages"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 5,
+        "scalar_returned": 5,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8325,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 87652,
+        "child_peak_rss_kib": 4914100,
+        "cgroup_peak_bytes": 1153556480
+      },
+      "candidate": {
+        "bill_number": "POLU2501150042",
+        "shipper": "Pacific Trading Co.",
+        "consignee": "Sydney Import Ltd.",
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": "SYDIMP 1-20",
+            "packages": "PLT X 20",
+            "description": "Stainless Steel Cookware Sets",
+            "net_weight": 2400.0,
+            "gross_weight": 2800.0,
+            "measurement": 28.5
+          },
+          {
+            "marks": "SYDIMP 21-40",
+            "packages": "CTN X 500",
+            "description": "Non-stick Frying Pans 28cm",
+            "net_weight": 1800.0,
+            "gross_weight": 2100.0,
+            "measurement": 18.2
+          },
+          {
+            "marks": "SYDIMP 41-60",
+            "packages": "CTN X 400",
+            "description": "Kitchen Utensil Sets (5pc)",
+            "net_weight": 1200.0,
+            "gross_weight": 1400.0,
+            "measurement": 12.8
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "bill_number": "POLU2501150042",
+        "shipper": "Pacific Trading Co.",
+        "consignee": null,
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": null,
+            "packages": null,
+            "description": null,
+            "net_weight": null,
+            "gross_weight": null,
+            "measurement": null
+          },
+          {
+            "marks": null,
+            "packages": null,
+            "description": null,
+            "net_weight": null,
+            "gross_weight": null,
+            "measurement": null
+          },
+          {
+            "marks": null,
+            "packages": null,
+            "description": null,
+            "net_weight": null,
+            "gross_weight": null,
+            "measurement": null
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "logistics-ovrseas-bill--rotated",
+      "set": "variants",
+      "family": "bill-of-lading",
+      "pdf_sha256": "cfb0f8054a74c17a12583a3761631b0468ffe5922e38ae06f2fa5ee50ec401ec",
+      "status": "review_required",
+      "wall_seconds": 14.187000000005355,
+      "raw_sha256": "72c545f73839e2cdfee1b10b726f4af50578ca7f3ad666d8b7e8dd81a14e1b4e",
+      "proposal": {
+        "expected_fields": 24,
+        "returned_fields": 24,
+        "correct_fields": 20,
+        "missing_fields": 0,
+        "wrong_fields": 4,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/consignee",
+          "/freight_charges",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/measurement",
+          "/items/0/net_weight",
+          "/items/0/packages",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/measurement",
+          "/items/1/net_weight",
+          "/items/1/packages",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/measurement",
+          "/items/2/net_weight",
+          "/items/2/packages",
+          "/port_of_loading",
+          "/shipper",
+          "/vessel"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [
+          "/bill_number",
+          "/items/0/marks",
+          "/items/1/marks",
+          "/items/2/marks"
+        ],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 5,
+        "scalar_returned": 6,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "grounded": {
+        "expected_fields": 24,
+        "returned_fields": 17,
+        "correct_fields": 17,
+        "missing_fields": 7,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/freight_charges",
+          "/items/0/description",
+          "/items/0/gross_weight",
+          "/items/0/measurement",
+          "/items/0/net_weight",
+          "/items/1/description",
+          "/items/1/gross_weight",
+          "/items/1/measurement",
+          "/items/1/net_weight",
+          "/items/1/packages",
+          "/items/2/description",
+          "/items/2/gross_weight",
+          "/items/2/measurement",
+          "/items/2/packages",
+          "/port_of_loading",
+          "/shipper",
+          "/vessel"
+        ],
+        "missing_paths": [
+          "/bill_number",
+          "/consignee",
+          "/items/0/marks",
+          "/items/0/packages",
+          "/items/1/marks",
+          "/items/2/marks",
+          "/items/2/net_weight"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 6,
+        "scalar_correct": 4,
+        "scalar_returned": 4,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {
+          "/items": {
+            "expected_rows": 3,
+            "returned_rows": 3,
+            "correct_ordered_rows": 0,
+            "exact": false
+          }
+        }
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8333,
+        "gpu_samples": 11,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 94456,
+        "child_peak_rss_kib": 4914496,
+        "cgroup_peak_bytes": 1170333696
+      },
+      "candidate": {
+        "bill_number": "POL2501150042",
+        "shipper": "Pacific Trading Co.",
+        "consignee": "Sydney Import Ltd.",
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": "SVDMP 1-20",
+            "packages": "PLT X 20",
+            "description": "Stainless Steel Cookware Sets",
+            "net_weight": 2400.0,
+            "gross_weight": 2800.0,
+            "measurement": 28.5
+          },
+          {
+            "marks": "SVDMP 21-40",
+            "packages": "CTN X 500",
+            "description": "Non-stick Frying Pans 28cm",
+            "net_weight": 1800.0,
+            "gross_weight": 2100.0,
+            "measurement": 18.2
+          },
+          {
+            "marks": "SVDMP 41-60",
+            "packages": "CTN X 400",
+            "description": "Kitchen Utensil Sets (5pc)",
+            "net_weight": 1200.0,
+            "gross_weight": 1400.0,
+            "measurement": 12.8
+          }
+        ]
+      },
+      "grounded_candidate": {
+        "bill_number": null,
+        "shipper": "Pacific Trading Co.",
+        "consignee": null,
+        "vessel": "PACIFIC AURORA",
+        "port_of_loading": "Long Beach, USA",
+        "freight_charges": "FREIGHT COLLECT",
+        "items": [
+          {
+            "marks": null,
+            "packages": null,
+            "description": "Stainless Steel Cookware Sets",
+            "net_weight": 2400.0,
+            "gross_weight": 2800.0,
+            "measurement": 28.5
+          },
+          {
+            "marks": null,
+            "packages": "CTN X 500",
+            "description": "Non-stick Frying Pans 28cm",
+            "net_weight": 1800.0,
+            "gross_weight": 2100.0,
+            "measurement": 18.2
+          },
+          {
+            "marks": null,
+            "packages": "CTN X 400",
+            "description": "Kitchen Utensil Sets (5pc)",
+            "net_weight": null,
+            "gross_weight": 1400.0,
+            "measurement": 12.8
+          }
+        ]
+      },
+      "corrections": null,
+      "rereads": 0
+    },
+    {
+      "id": "complex-epa-redacted--page2",
+      "set": "variants",
+      "family": "invoice",
+      "pdf_sha256": "757e55e73bbc032846c2206eaa2ba44ea5f2077f4fb745a969907247d82c976f",
+      "status": "review_required",
+      "wall_seconds": 11.96899999998277,
+      "raw_sha256": "710183f808afa64b831cba99578a12a8c269bc6cc2c314775419eff92505eda3",
+      "proposal": {
+        "expected_fields": 4,
+        "returned_fields": 4,
+        "correct_fields": 4,
+        "missing_fields": 0,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/city",
+          "/commercial",
+          "/service_date",
+          "/state"
+        ],
+        "missing_paths": [],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 4,
+        "scalar_correct": 4,
+        "scalar_returned": 4,
+        "candidate_exact": true,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "grounded": {
+        "expected_fields": 4,
+        "returned_fields": 1,
+        "correct_fields": 1,
+        "missing_fields": 3,
+        "wrong_fields": 0,
+        "extra_fields": 0,
+        "correct_paths": [
+          "/service_date"
+        ],
+        "missing_paths": [
+          "/city",
+          "/commercial",
+          "/state"
+        ],
+        "wrong_paths": [],
+        "extra_paths": [],
+        "scalar_expected": 4,
+        "scalar_correct": 1,
+        "scalar_returned": 1,
+        "candidate_exact": false,
+        "false_acceptance": false,
+        "tables": {}
+      },
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "measurement": {
+        "gpu_peak_used_mib": 8338,
+        "gpu_samples": 9,
+        "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+        "peak_rss_kib": 86872,
+        "child_peak_rss_kib": 4913912,
+        "cgroup_peak_bytes": 1131831296
+      },
+      "candidate": {
+        "service_date": "May 15, 2023",
+        "city": "Chicago",
+        "state": "Illinois",
+        "commercial": true
+      },
+      "grounded_candidate": {
+        "service_date": "May 15, 2023",
+        "city": null,
+        "state": null,
+        "commercial": null
+      },
+      "corrections": null,
+      "rereads": 0
+    }
+  ],
+  "summary": {
+    "originals": {
+      "proposal": {
+        "expected_fields": 486,
+        "returned_fields": 484,
+        "correct_fields": 471,
+        "wrong_fields": 13,
+        "extra_fields": 0,
+        "precision": 0.9731404958677686,
+        "recall": 0.9691358024691358,
+        "exact_documents": 18,
+        "expected_rows": 58,
+        "returned_rows": 58,
+        "correct_ordered_rows": 51,
+        "exact_tables": 11,
+        "tables": 14,
+        "documents": 24
+      },
+      "grounded": {
+        "expected_fields": 486,
+        "returned_fields": 280,
+        "correct_fields": 272,
+        "wrong_fields": 8,
+        "extra_fields": 0,
+        "precision": 0.9714285714285714,
+        "recall": 0.5596707818930041,
+        "exact_documents": 0,
+        "expected_rows": 58,
+        "returned_rows": 58,
+        "correct_ordered_rows": 6,
+        "exact_tables": 1,
+        "tables": 14,
+        "documents": 24
+      }
+    },
+    "variants": {
+      "proposal": {
+        "expected_fields": 199,
+        "returned_fields": 198,
+        "correct_fields": 191,
+        "wrong_fields": 7,
+        "extra_fields": 0,
+        "precision": 0.9646464646464646,
+        "recall": 0.9597989949748744,
+        "exact_documents": 7,
+        "expected_rows": 27,
+        "returned_rows": 27,
+        "correct_ordered_rows": 21,
+        "exact_tables": 6,
+        "tables": 9,
+        "documents": 10
+      },
+      "grounded": {
+        "expected_fields": 199,
+        "returned_fields": 118,
+        "correct_fields": 117,
+        "wrong_fields": 1,
+        "extra_fields": 0,
+        "precision": 0.9915254237288136,
+        "recall": 0.5879396984924623,
+        "exact_documents": 0,
+        "expected_rows": 27,
+        "returned_rows": 27,
+        "correct_ordered_rows": 6,
+        "exact_tables": 0,
+        "tables": 9,
+        "documents": 10
+      }
+    }
+  }
+}

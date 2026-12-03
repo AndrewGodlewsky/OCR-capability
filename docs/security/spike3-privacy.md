@@ -1,6 +1,6 @@
 # Field-confidence runtime privacy review
 
-This review covers the third spike's supported contained batch path. Final evidence is being assembled; the preflight real-model audit passed. It does not certify the Windows host, Docker daemon, browser, GPU driver or arbitrary future workloads.
+This review covers the third spike's supported contained batch path. The final GPU runtime, missing-assets behavior, classifier fitting/inference and CPU portability checks passed. [Audit receipts](spike3-runtime-audit.json) and [dependency/runtime inventory](spike3-runtime-inventory.json) preserve the measured identities. It does not certify the Windows host, Docker daemon, browser, GPU driver or arbitrary future workloads.
 
 ## Enforced boundary
 
@@ -26,10 +26,14 @@ The local inference endpoint binds only to `127.0.0.1:18083` inside that isolate
 
 ## What the tests establish
 
-The preflight traced the actual GPU model worker and its native descendants, including rendering, OCR, inference and scalar rereading. It observed zero forbidden IPv4/IPv6 initiation calls, only the loopback interface, and blocked deliberate external IPv4 and IPv6 probes. Missing assets caused a failure before model startup with zero loopback model connections and zero external initiation calls. Classifier training/inference and final-image audits are separate checks to record alongside the final comparison.
+The final-image audit and its independently invoked replay traced actual GPU model workers and native descendants, including rendering, OCR, inference, scalar rereading and 17 experimental parameter predictions. Each observed zero forbidden IPv4/IPv6 initiation calls, only the loopback interface, and blocked deliberate external IPv4 and IPv6 probes. Missing assets caused the expected failure before model startup with zero loopback model connections and zero external initiation calls. All audited containers were removed.
+
+The actual benchmark confidence pipeline ran under native-call monitoring and network denial. It correctly returned unavailable calibration because its training data contained no wrong proposals. A separate artificial balanced fixture exercised both logistic fitting stages and prediction with zero forbidden initiation calls; this verifies that code path, not calibration quality. The final CPU engine also extracted all 17 fictional values in a separate no-network portability smoke. These checks do not turn the GPU corpus into a full CPU benchmark.
 
 `strace -f -e trace=network` observes the exercised system calls; it is not a proof about every branch of every library. Network denial is enforced independently of Python monkey-patching or telemetry preferences. Offline environment flags are supplementary. GPU/host compromise, kernel flaws, malicious administrators, local result access and host-side backups/sync are outside this container assurance claim. A production review must also address patching, document retention, encrypted storage, authentication, tenant separation and operational monitoring.
 
 ## License and inventory boundary
 
 NuExtract3's pinned official weights carry Apache-2.0; llama.cpp carries MIT. Tesseract, PDFium, pdfplumber, Pillow, NumPy/SciPy/scikit-learn and transitive packages have their own terms. NVIDIA's container and driver terms are separate; an open model license does not relicense CUDA. The runtime inventory records installed versions, available package license metadata, engine and OCR asset hashes, and Debian package versions. Package metadata is a starting point for enterprise review, not legal approval or a vulnerability audit. Preserve notices and assess redistribution terms before shipping a product image.
+
+The separate CPU native-call audit also passed: actual inference, scalar rereading and 17 experimental parameter predictions observed zero forbidden initiation calls; external IPv4/IPv6 probes were blocked. Its missing-assets case failed before a model connection, and both artificial classifier fitting stages passed with zero forbidden calls. CPU and GPU audit identities and confirmed cleanup are retained in the same receipts.

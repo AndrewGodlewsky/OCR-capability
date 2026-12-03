@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "run": "public-a-v2",
+      "cases": 34,
+      "raw_hashes": "matched",
+      "scores": "exact",
+      "summary": "exact",
+      "source_inventory": "matched"
+    },
+    {
+      "run": "public-c-v2",
+      "cases": 34,
+      "raw_hashes": "matched",
+      "scores": "exact",
+      "summary": "exact",
+      "source_inventory": "matched"
+    },
+    {
+      "run": "fictional-a-v2",
+      "cases": 48,
+      "raw_hashes": "matched",
+      "scores": "exact",
+      "summary": "exact",
+      "source_inventory": "matched"
+    }
+  ],
+  "historical_report_sha256": "7b1bf127e649af6bd9b16d8167ff27e6144e580bd3c61ee325a63a1948d8c4cd"
+}

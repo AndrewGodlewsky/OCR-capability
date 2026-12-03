@@ -1,0 +1,522 @@
+{
+  "status": "complete",
+  "gpu_inference_reread_classifier": {
+    "run": {
+      "container": "docjson-spike3-07d6bd341661470cbb5b21966574162b",
+      "image": "sha256:81dff81fca1b971365b37de489821acb369d10e22c000880fa4924e3d85fe3db",
+      "status": "completed",
+      "memory": "10g",
+      "cpus": 4,
+      "timeout_seconds": 600,
+      "cleanup_confirmed": true,
+      "gpu": true,
+      "exit_code": 0,
+      "seconds": 25.437000000005355
+    },
+    "observation": {
+      "workload_exit_code": 0,
+      "workload_status": "review_required",
+      "field_count": 17,
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "forbidden_initiation_calls": 0,
+      "forbidden_call_details": [],
+      "loopback_model_connects": 19,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "external_probes": [
+        {
+          "family": 2,
+          "blocked": {
+            "errno": 101,
+            "type": "OSError"
+          }
+        },
+        {
+          "family": 10,
+          "blocked": {
+            "errno": 101,
+            "type": "OSError"
+          }
+        }
+      ],
+      "scope": "observed contained workload and descendants only; not host/browser certification",
+      "experimental_scored_fields": 17,
+      "reread_calls": 1
+    },
+    "inventory": {
+      "sources": {
+        "spike3/document.py": "7a1dad44316f9ee5bec3fc5fd172ee6ce4117b80376a2b98fd8a9cb0595f62e8",
+        "spike3/corpus.py": "32b2c83b9d48459e3d241e594801c06ec1ff6c50bb3e2f3e78f8668dee7088bd",
+        "spike3/worker.py": "77b0d0e4067104d1aee533a270fffbe4a121f7331d48d71bbd987dcf782bcf61",
+        "spike3/verification.py": "7f4a242601e535d9f86af4a7f3cb5488e7894da8da3222dbaf84161b1b9bdd98",
+        "spike3/__init__.py": "a1f0b38587f01b252fad444a1a821f8e1f7abb275254db9e6169015b4d798adf",
+        "spike3/engine.py": "d8253010759e44ea425b75c3a0b7b5990b62368c0ce10537702d03293d93a222",
+        "spike3/schema.py": "67a3908d82d924b18a83a1ef0cb0d15b09c27edd51309cad2a17eb543d62c312",
+        "spike3/confidence.py": "f5d12c2c29da62aff18d3f4d7296b328f83b8d3b316ba6a89502dc94731550f2",
+        "spike3/legacy_metrics.py": "b069bbe8c7ee00c146d56e40c73b77cf37ef152657314479c298868322c83d2c",
+        "spike3/stage_models.py": "9b02cce64b210f57b59ce13ca998e36ed4ebd22ce7ca19279f1258098fee9479",
+        "spike3/extraction.py": "e7a6eee7e17043409e3d942fb2bc39d4658c04e0c6442e98844455215a163d61",
+        "spike3/audit.py": "af106c5b2171aee5554c7786753267aa570cff0b62e2de3a8eab66c3bddcc30d",
+        "spike3/cli.py": "4ad0f073f6cf4fd048f48edec518c0666c39e1cfe86f865cdfdfa5d08cb40f4d",
+        "spike3/evaluation.py": "468906b1cedd53a5dbf571ae0db25943672a8f158b4b439958f104a43a2910d5",
+        "spike3/container_runtime.py": "ccc5b8580d06b21c77b9c1db2dbdfe41833b6d345a3fdaf8666b30715b2d3793",
+        "spike3/measurement.py": "5761cf1ca3e12177209be8528a8f5d90e8635c4770c4aef430cec8f97e9f6992",
+        "spike3/assets.py": "3b6b5d0b07f2e145c8135c4583a7f977695cba9003025a4a41e5b2d8aa672fe3",
+        "spike3/provenance.py": "9c4f323c6a07c0019cacde757b1f5c5b95da32a4f2133fb68d6f89928e7385f6",
+        "spike3/benchmark.py": "e8e32fc06af5f2c40e56535a3bc9c9265a3ec228423f87395771d949a5d29a00",
+        "spike3/confidence_report.py": "9b683b5256529eef763620fe50aa5e948862a3582743f591c24c87b1f2f2c38b",
+        "spike3/contract.py": "2cdbc444b024bf3f1b7e5a36d7fb9b8475ed062f1da94902e0d3d7c122ec176b",
+        "spike3/comparison.py": "37c7d69428dfb694f916bfbb8c2e41468483fa45250cf38ce2ba54d159a3f79e",
+        "spike3/provision.py": "d10a3c58361e9334e71452df2ad3ba800fae833728928aced695d77da7038085",
+        "uv.lock": "cc7b659f35470be5f20585214e97857e388f57fe8e9f80ed5e44c8b8f0146ad0",
+        "trusted-assets.json": "1cb6bf6b70444b25a2506283edcc659bcee811c8b74dc31aded1e4a21956a358"
+      },
+      "runtime": {
+        "engine.sha256": "b45322121f2d81a5b2bdd97f1d2a86bee4d72404e3feff96954e1c09ab831bdd",
+        "ocr-assets.sha256": "1654ed2823a84954361bd32b8f80be164c56f3704b6c6d1df96bcd9be4a90a91",
+        "debian-packages.txt": "fdfc11a35c5b4f406ec1ec2c445e3a349bc00860682ce8fe3a685a111fef5ca4"
+      }
+    }
+  },
+  "missing_assets": {
+    "run": {
+      "container": "docjson-spike3-f75a6f995a3340c986471f37a753051c",
+      "image": "sha256:81dff81fca1b971365b37de489821acb369d10e22c000880fa4924e3d85fe3db",
+      "status": "failed",
+      "memory": "4g",
+      "cpus": 4,
+      "timeout_seconds": 600,
+      "cleanup_confirmed": true,
+      "gpu": false,
+      "exit_code": 1,
+      "seconds": 0.6559999999881256
+    },
+    "observation": {
+      "workload_exit_code": 1,
+      "workload_status": null,
+      "field_count": 0,
+      "page_coverage": null,
+      "forbidden_initiation_calls": 0,
+      "forbidden_call_details": [],
+      "loopback_model_connects": 0,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "external_probes": [
+        {
+          "family": 2,
+          "blocked": {
+            "errno": 101,
+            "type": "OSError"
+          }
+        },
+        {
+          "family": 10,
+          "blocked": {
+            "errno": 101,
+            "type": "OSError"
+          }
+        }
+      ],
+      "scope": "observed contained workload and descendants only; not host/browser certification"
+    }
+  },
+  "classifier_training": {
+    "run": {
+      "container": "docjson-spike3-36e4ba3fac1d49aa961e3dd57a66be55",
+      "image": "sha256:81dff81fca1b971365b37de489821acb369d10e22c000880fa4924e3d85fe3db",
+      "status": "completed",
+      "memory": "4g",
+      "cpus": 4,
+      "timeout_seconds": 60,
+      "cleanup_confirmed": true,
+      "gpu": false,
+      "exit_code": 0,
+      "seconds": 4.030999999988126
+    },
+    "observation": {
+      "workload_exit_code": 0,
+      "forbidden_initiation_calls": 0,
+      "fit_status": "unavailable",
+      "scope": "Actual frozen data join, fitting gate and reporting inside no-network container"
+    }
+  },
+  "cpu_final": {
+    "run": {
+      "container": "docjson-spike3-298cd32d7c8b4a42a1616e25d2651776",
+      "image": "sha256:2512318f3059eae331c35769b17d778595db6d065c9f742ad3ea3fe5418f9c60",
+      "status": "completed",
+      "memory": "10g",
+      "cpus": 4,
+      "timeout_seconds": 600,
+      "cleanup_confirmed": true,
+      "gpu": false,
+      "exit_code": 0,
+      "seconds": 120.17199999999139
+    },
+    "raw_sha256": "4f71b87f3f0758044f80e8b9b41c7ab386cf933d52aab367a7e4d192fb95f3ed",
+    "status": "review_required",
+    "wall_seconds": 120.17199999999139,
+    "measurement": {
+      "gpu_peak_used_mib": null,
+      "gpu_samples": 0,
+      "gpu_scope": "whole visible devices sampled every second; includes other host workloads",
+      "peak_rss_kib": 81924,
+      "child_peak_rss_kib": 6265864,
+      "cgroup_peak_bytes": 1995395072
+    },
+    "proposal_score": {
+      "expected_fields": 17,
+      "returned_fields": 17,
+      "correct_fields": 17,
+      "missing_fields": 0,
+      "wrong_fields": 0,
+      "extra_fields": 0,
+      "correct_paths": [
+        "/document_number",
+        "/items/0/description",
+        "/items/0/quantity",
+        "/items/0/sku",
+        "/items/0/unit_price",
+        "/items/1/description",
+        "/items/1/quantity",
+        "/items/1/sku",
+        "/items/1/unit_price",
+        "/items/2/description",
+        "/items/2/quantity",
+        "/items/2/sku",
+        "/items/2/unit_price",
+        "/purchase_order",
+        "/recipient",
+        "/sender",
+        "/total"
+      ],
+      "missing_paths": [],
+      "wrong_paths": [],
+      "extra_paths": [],
+      "scalar_expected": 5,
+      "scalar_correct": 5,
+      "scalar_returned": 5,
+      "candidate_exact": true,
+      "false_acceptance": false,
+      "tables": {
+        "/items": {
+          "expected_rows": 3,
+          "returned_rows": 3,
+          "correct_ordered_rows": 3,
+          "exact": true
+        }
+      }
+    },
+    "grounded_score": {
+      "expected_fields": 17,
+      "returned_fields": 16,
+      "correct_fields": 16,
+      "missing_fields": 1,
+      "wrong_fields": 0,
+      "extra_fields": 0,
+      "correct_paths": [
+        "/document_number",
+        "/items/0/description",
+        "/items/0/sku",
+        "/items/0/unit_price",
+        "/items/1/description",
+        "/items/1/quantity",
+        "/items/1/sku",
+        "/items/1/unit_price",
+        "/items/2/description",
+        "/items/2/quantity",
+        "/items/2/sku",
+        "/items/2/unit_price",
+        "/purchase_order",
+        "/recipient",
+        "/sender",
+        "/total"
+      ],
+      "missing_paths": [
+        "/items/0/quantity"
+      ],
+      "wrong_paths": [],
+      "extra_paths": [],
+      "scalar_expected": 5,
+      "scalar_correct": 5,
+      "scalar_returned": 5,
+      "candidate_exact": false,
+      "false_acceptance": false,
+      "tables": {
+        "/items": {
+          "expected_rows": 3,
+          "returned_rows": 3,
+          "correct_ordered_rows": 2,
+          "exact": false
+        }
+      }
+    }
+  },
+  "classifier_fit_fixture": {
+    "run": {
+      "container": "docjson-spike3-87133d0006a4443490d7d0b9af91e76b",
+      "image": "sha256:81dff81fca1b971365b37de489821acb369d10e22c000880fa4924e3d85fe3db",
+      "status": "completed",
+      "memory": "4g",
+      "cpus": 4,
+      "timeout_seconds": 60,
+      "cleanup_confirmed": true,
+      "gpu": false,
+      "exit_code": 0,
+      "seconds": 4.046999999991385
+    },
+    "observation": {
+      "workload_exit_code": 0,
+      "forbidden_initiation_calls": 0,
+      "fixture": {
+        "status": "passed",
+        "scope": "Artificial balanced fixtures exercise model fitting/calibration; not accuracy evidence"
+      }
+    }
+  },
+  "reproduced_gpu_audit": {
+    "run": {
+      "container": "docjson-spike3-430630d6072f4955a81f4b16f0300c2a",
+      "image": "sha256:81dff81fca1b971365b37de489821acb369d10e22c000880fa4924e3d85fe3db",
+      "status": "completed",
+      "memory": "10g",
+      "cpus": 4,
+      "timeout_seconds": 600,
+      "cleanup_confirmed": true,
+      "gpu": true,
+      "exit_code": 0,
+      "seconds": 25.719000000011874
+    },
+    "observation": {
+      "workload_exit_code": 0,
+      "workload_status": "review_required",
+      "field_count": 17,
+      "page_coverage": {
+        "expected": 1,
+        "processed": [
+          1
+        ],
+        "complete": true
+      },
+      "forbidden_initiation_calls": 0,
+      "forbidden_call_details": [],
+      "loopback_model_connects": 19,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "external_probes": [
+        {
+          "family": 2,
+          "blocked": {
+            "errno": 101,
+            "type": "OSError"
+          }
+        },
+        {
+          "family": 10,
+          "blocked": {
+            "errno": 101,
+            "type": "OSError"
+          }
+        }
+      ],
+      "scope": "observed contained workload and descendants only; not host/browser certification",
+      "experimental_scored_fields": 17,
+      "reread_calls": 1
+    }
+  },
+  "reproduced_missing_assets": {
+    "run": {
+      "container": "docjson-spike3-4e7437dbf7e54d66ae111237eb16c9ba",
+      "image": "sha256:81dff81fca1b971365b37de489821acb369d10e22c000880fa4924e3d85fe3db",
+      "status": "failed",
+      "memory": "4g",
+      "cpus": 4,
+      "timeout_seconds": 600,
+      "cleanup_confirmed": true,
+      "gpu": false,
+      "exit_code": 1,
+      "seconds": 0.75
+    },
+    "observation": {
+      "workload_exit_code": 1,
+      "workload_status": null,
+      "field_count": 0,
+      "page_coverage": null,
+      "forbidden_initiation_calls": 0,
+      "forbidden_call_details": [],
+      "loopback_model_connects": 0,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "external_probes": [
+        {
+          "family": 2,
+          "blocked": {
+            "errno": 101,
+            "type": "OSError"
+          }
+        },
+        {
+          "family": 10,
+          "blocked": {
+            "errno": 101,
+            "type": "OSError"
+          }
+        }
+      ],
+      "scope": "observed contained workload and descendants only; not host/browser certification"
+    }
+  },
+  "scope": "GPU real-model inference/rereading, experimental parameter inference, separate classifier fit fixture, actual unavailable calibration run, missing-assets denial and CPU portability smoke. Native-call traces cover executed paths, not whole-host security. The separate CPU native audit also covers real inference/rereading, parameter inference, missing assets and both fitting stages.",
+  "cpu_native_audit": {
+    "image": "sha256:2512318f3059eae331c35769b17d778595db6d065c9f742ad3ea3fe5418f9c60",
+    "runtime": {
+      "engine.sha256": "5bada56b2b2248bfc29520da9cc3004a00c09330881d887654bbf6bc1fc2b80c",
+      "ocr-assets.sha256": "1654ed2823a84954361bd32b8f80be164c56f3704b6c6d1df96bcd9be4a90a91",
+      "debian-packages.txt": "fdfc11a35c5b4f406ec1ec2c445e3a349bc00860682ce8fe3a685a111fef5ca4"
+    },
+    "inference": {
+      "run": {
+        "container": "docjson-spike3-05b99ee2c959419288359567dafacaf1",
+        "image": "sha256:2512318f3059eae331c35769b17d778595db6d065c9f742ad3ea3fe5418f9c60",
+        "status": "completed",
+        "memory": "10g",
+        "cpus": 4,
+        "timeout_seconds": 600,
+        "cleanup_confirmed": true,
+        "gpu": false,
+        "exit_code": 0,
+        "seconds": 236.18700000000536
+      },
+      "observation": {
+        "workload_exit_code": 0,
+        "workload_status": "review_required",
+        "field_count": 17,
+        "page_coverage": {
+          "expected": 1,
+          "processed": [
+            1
+          ],
+          "complete": true
+        },
+        "forbidden_initiation_calls": 0,
+        "forbidden_call_details": [],
+        "loopback_model_connects": 11,
+        "interfaces": [
+          [
+            1,
+            "lo"
+          ]
+        ],
+        "external_probes": [
+          {
+            "family": 2,
+            "blocked": {
+              "errno": 101,
+              "type": "OSError"
+            }
+          },
+          {
+            "family": 10,
+            "blocked": {
+              "errno": 101,
+              "type": "OSError"
+            }
+          }
+        ],
+        "scope": "observed contained workload and descendants only; not host/browser certification",
+        "experimental_scored_fields": 17,
+        "reread_calls": 1
+      }
+    },
+    "missing_assets": {
+      "run": {
+        "container": "docjson-spike3-d8bd501bcef44fccb0fe4bccc7b825ad",
+        "image": "sha256:2512318f3059eae331c35769b17d778595db6d065c9f742ad3ea3fe5418f9c60",
+        "status": "failed",
+        "memory": "4g",
+        "cpus": 4,
+        "timeout_seconds": 600,
+        "cleanup_confirmed": true,
+        "gpu": false,
+        "exit_code": 1,
+        "seconds": 0.6870000000053551
+      },
+      "observation": {
+        "workload_exit_code": 1,
+        "workload_status": null,
+        "field_count": 0,
+        "page_coverage": null,
+        "forbidden_initiation_calls": 0,
+        "forbidden_call_details": [],
+        "loopback_model_connects": 0,
+        "interfaces": [
+          [
+            1,
+            "lo"
+          ]
+        ],
+        "external_probes": [
+          {
+            "family": 2,
+            "blocked": {
+              "errno": 101,
+              "type": "OSError"
+            }
+          },
+          {
+            "family": 10,
+            "blocked": {
+              "errno": 101,
+              "type": "OSError"
+            }
+          }
+        ],
+        "scope": "observed contained workload and descendants only; not host/browser certification"
+      }
+    },
+    "classifier_fit": {
+      "run": {
+        "container": "docjson-spike3-c2fc04804c3347ad9f7cb5e947b1a10e",
+        "image": "sha256:2512318f3059eae331c35769b17d778595db6d065c9f742ad3ea3fe5418f9c60",
+        "status": "completed",
+        "memory": "4g",
+        "cpus": 4,
+        "timeout_seconds": 60,
+        "cleanup_confirmed": true,
+        "gpu": false,
+        "exit_code": 0,
+        "seconds": 4.26500000001397
+      },
+      "observation": {
+        "workload_exit_code": 0,
+        "forbidden_initiation_calls": 0,
+        "fixture": {
+          "status": "passed",
+          "scope": "Artificial balanced fixtures exercise model fitting/calibration; not accuracy evidence"
+        }
+      }
+    }
+  }
+}

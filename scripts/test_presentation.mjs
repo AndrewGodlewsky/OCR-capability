@@ -84,3 +84,29 @@ test('comparison controller uses eight-slide boundaries and its own notes',()=>{
   p.get('next').onclick();assert.equal(p.get('noteText').textContent,'Note 2');
   assert.ok(p.slides[0].inert);
 });
+
+const confidence = await readFile(new URL('../docs/presentation/confidence.html', import.meta.url), 'utf8');
+const confidenceA = JSON.parse(await readFile(new URL('../docs/benchmarks/field-confidence-v2-a.json', import.meta.url), 'utf8'));
+const confidenceC = JSON.parse(await readFile(new URL('../docs/benchmarks/field-confidence-v2-c.json', import.meta.url), 'utf8'));
+const confidenceFit = JSON.parse(await readFile(new URL('../docs/benchmarks/field-confidence-v2-calibration.json', import.meta.url), 'utf8'));
+const confidenceAudit = JSON.parse(await readFile(new URL('../docs/security/spike3-runtime-audit.json', import.meta.url), 'utf8'));
+test('field-confidence briefing uses completed evidence and no external runtime assets',()=>{
+  assert.equal(confidenceA.complete,true);assert.equal(confidenceC.complete,true);
+  assert.equal(confidenceA.cases.length,34);assert.equal(confidenceC.cases.length,34);
+  assert.equal(confidenceAudit.status,'complete');
+  assert.equal((confidence.match(/<section class="slide/g)||[]).length,8);
+  assert.ok(confidence.includes('data:font/ttf;base64,'));
+  assert.ok(!/<(?:script|link|img)[^>]+(?:src|href)=["']https?:/i.test(confidence));
+  const values=confidenceA.summary.originals;
+  assert.ok(confidence.includes(`${values.proposal.correct_fields} / ${values.proposal.expected_fields}`));
+  assert.ok(confidence.includes(`${values.grounded.correct_fields} / ${values.grounded.expected_fields}`));
+  assert.equal(confidenceFit.artifact.status,'unavailable');
+  assert.ok(confidence.includes('Production probabilities remain unavailable'));
+  const ids=[...confidence.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(ids.length,new Set(ids).size);
+});
+test('field-confidence deck uses the verified controller and eight-slide bounds',()=>{
+  assert.equal(confidence.match(/<script>([\s\S]*?)<\/script>/)[1],html.match(/<script>([\s\S]*?)<\/script>/)[1]);
+  const p=setup('#8',confidence);assert.equal(p.get('count').textContent,'8 / 8');
+  p.key('Home');assert.equal(p.get('count').textContent,'1 / 8');
+});

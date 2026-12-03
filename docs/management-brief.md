@@ -1,10 +1,28 @@
 # Can we turn business PDFs into trustworthy data locally?
 
-Presentation material: [current eight-slide comparison](presentation/comparison.html), [new process diagram](diagrams/07-layout-semantic.html), [historical baseline briefing](presentation/index.html), and [presenter guide](presentation/README.md). Open the HTML files locally; GitHub displays their source.
+Presentation material: [third-spike briefing](presentation/confidence.html), [field-confidence architecture](diagrams/08-field-confidence.html), [previous comparison](presentation/comparison.html), [historical baseline briefing](presentation/index.html), and [presenter guide](presentation/README.md). Open the HTML files locally; GitHub displays their source.
 
-**Local processing works. Reliable extraction across varied business documents needs more work.** The baseline provides a working Docker service and upload page; the second spike provides a separate batch tool. Both produce structured JSON on CPU hardware. The broader benchmark shows that the current extraction method is too limited for unattended invoice or shipping automation.
+**The third spike makes local extraction much more promising. Reliable confidence and automatic approval still need work.** The baseline provides a Docker service and upload page; the newer experiments provide separate batch tools. The third uses a local visual model on an optional GPU and retains a CPU path. No cloud document-processing service is involved.
 
-## What the second spike changed
+## What the third spike demonstrates
+
+On the same 24 original PDFs, NuExtract3 recovered **471 of 486 requested values** in its proposed JSON. Eighteen proposed documents were fully correct. The test labels establish those results; the software cannot automatically certify that a new document is complete.
+
+| Source-checked output on those same PDFs | Correct requested values |
+|---|---:|
+| Original baseline | 77/486 |
+| Layout and semantic spike | 153/486 |
+| NuExtract3 spike | **272/486** |
+
+The distinction matters: the model often reads a value correctly, but the independent word-and-position checks cannot confidently associate it with one printed location. Those checks withheld 199 correct proposals while removing five wrong ones. They retained 272 correct values out of 280 returned. Improving evidence and table-cell association is now a major opportunity; choosing another OCR engine alone is not the whole solution.
+
+The field-confidence experiment exposed a different limitation. All 426 fictional training proposals and all 213 calibration proposals were correct, leaving no errors for an error classifier to learn. The system correctly declined to produce calibrated confidence. We need representative mistakes from real supplier layouts, with separate calibration and test groups. This result does not mean confidence modeling is impossible; it means the generated training set was too easy.
+
+A second reading was not beneficial: 93 targeted scalar rereads changed five values, making all five wrong. Rereading remains off by default. The [third-spike comparison](spike3-comparison.md) records extraction, exact rows/documents, failures and limits. It preserves the original labels and separates the ten correlated scan/rotation variants. A's median original-document time was about 13.8 seconds on the installed RTX 5080; comparisons with older CPU timings are not controlled speedup claims. Review effort, operational cost and business savings have not been measured.
+
+The recommended next investment is a supervised pilot with authorized supplier documents, better physical evidence association, and a representative error dataset for confidence. Keep human approval and completeness checks. The local runtime audit supports its container boundary; enterprise host security, retention, access control and licensing/distribution review remain separate gates.
+
+## Historical result: what the second spike changed
 
 The layout-aware reader and local extraction model recover more correct values, but still do not produce dependable complete documents. Both approaches were tested against the same frozen requests and answers.
 

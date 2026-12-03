@@ -50,8 +50,8 @@ These are complementary architecture views, not six separate services. Dashed fu
 `build.py` supplies the historical baseline material; `build_comparison.py` supplies the new eight-slide comparison and diagram 07 from the completed report. `deck.css`, `deck.js` and `viewport-base.css` supply the presentation shell. Generated files are committed for immediate use; edit sources and regenerate rather than changing their embedded copies independently.
 
 ```sh
-python docs/presentation/build.py
-python docs/presentation/build_comparison.py
+python -X utf8 docs/presentation/build.py
+python -X utf8 docs/presentation/build_comparison.py
 python scripts/layout_comparison_report.py docs/benchmarks/layout-semantic-v2.json docs/benchmarks/layout-semantic-v2-tables.md
 node --test scripts/test_presentation.mjs
 uv run --project spikes/layout-semantic ruff check docs/presentation/build.py
@@ -67,3 +67,11 @@ Validation: SVG artwork was rendered offline with resvg and visually inspected; 
 Fonts are redistributed unmodified under their bundled SIL Open Font Licenses. [Font provenance](fonts/README.md) records sources and hashes; complete notices are also embedded in each standalone HTML artifact.
 
 The current comparison is sourced from [the complete report](../benchmarks/layout-semantic-v2.json), [generated tables](../benchmarks/layout-semantic-v2-tables.md), [diagnostics](../benchmarks/layout-semantic-v2-analysis.md) and [privacy scope](../security/spike2-full-privacy.md). All eight new SVG slides were rendered and visually inspected offline; bundled-font text measurements found no overflow. Node tests cover the actual eight-slide controller, notes and boundaries. Browser appearance and printing remain unverified.
+
+## Third-spike presentation
+
+Open [the eight-slide field-confidence briefing](confidence.html), [speaker notes](confidence-notes.md), and [architecture diagram 08](../diagrams/08-field-confidence.html). The deck separates the strong NuExtract3 proposal result, source-check coverage loss, unavailable calibration and harmful rereading. Its inputs are the completed A/C reports and final privacy receipts; it refuses partial measurements.
+
+Regenerate with `python scripts/field_confidence_report.py` and `python -X utf8 docs/presentation/build_confidence.py`. These use the existing offline shell and embedded licensed fonts. CI reproduces the artifacts and tests their actual navigation script without a browser.
+
+All eight third-spike slides and diagram 08 were rendered and inspected offline. Actual embedded-font measurements found no overflow; geometry had no findings. The font-face-sanitized diagram retains 12 conservative text-width warnings in the upstream safety checker, despite fitting with the actual fonts; that is a documented exception, not a claim of an unmodified checker pass. Local links, font bytes, encoding, unique IDs and all 14 Node checks passed. Browser appearance and print layout remain unverified.

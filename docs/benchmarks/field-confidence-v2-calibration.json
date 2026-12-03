@@ -1,0 +1,43 @@
+{
+  "artifact": {
+    "version": 1,
+    "status": "unavailable",
+    "signature": "b10f71bdf2322aebe54dbe64d03a69fdbcef4b72e37f96c8f91f70ed177a4493",
+    "domain": "fictional-v1",
+    "features": [
+      "source_count",
+      "native_match",
+      "ocr_match",
+      "ocr_score",
+      "ocr_score_available",
+      "label_overlap",
+      "numeric",
+      "in_array",
+      "length",
+      "shared_source",
+      "schema_valid"
+    ],
+    "train_groups": [
+      "layout-00",
+      "layout-01",
+      "layout-02",
+      "layout-03",
+      "layout-04",
+      "layout-05"
+    ],
+    "calibration_groups": [
+      "layout-06",
+      "layout-07",
+      "layout-08"
+    ],
+    "training_rows": 426,
+    "calibration_rows": 213,
+    "production_validated": false,
+    "reason": "training needs >=40 fields, >=2 groups and >=5 outcomes of each class"
+  },
+  "synthetic_test": null,
+  "public_transfer": null,
+  "production_validated": false,
+  "note": "Synthetic test groups share a generator; public corpus is previously observed development data. Transfer scores are evaluation-only, not production probabilities.",
+  "public_filtered_extraction": null
+}

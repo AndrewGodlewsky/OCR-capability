@@ -56,3 +56,13 @@ The [completed comparison](spike2-comparison.md) doubles correct values and rows
 The parser JSON-channel defect is a transport correction, with an isolated retest rather than a rewritten benchmark. An engineering fix to that failure does not establish extraction quality or resolve the dropped table cells in the warning. Uniform model-backed CI command registration remains separate from the working batch path and measured result.
 
 The [catalogue-guided review](research/github-catalog-findings.md) narrows the next implementation choices: coherent reading units and packet invariants from ContextGem/ExtractThinker; one gmft/TATR table comparison or pinned Dolphin-1.5 region reader; strict source and advisory reconciliation checks. Keep each intervention separately measured, and keep version-specific model-license and offline-runtime admission ahead of integration. These candidates remain proposed.
+
+## Priorities after the NuExtract3 experiment
+
+The [third spike](spike3-comparison.md) establishes a stronger visual extraction baseline while exposing evidence coverage and confidence-data limitations. Preserve the three independent projects and the exact fictional/public fixtures.
+
+1. Improve association between correct values, physical table cells and printed sources. Measure recovered coverage and newly introduced errors separately. Preserve duplicate rows, page order and unknown completeness.
+2. Collect authorized supplier examples that include actual wrong predictions, ambiguous fields, scans and packet failures. Preassign supplier/layout groups; keep training, calibration and final holdout separate. The current fictional data produced no wrong training/calibration proposals and cannot fit an error detector.
+3. Fit and compare a small correctness classifier only when both outcomes are represented. Evaluate against a simple constant/predefined-rule baseline, report precision and useful coverage, and keep unsupported-domain probabilities unavailable.
+4. Retest any crop/physical-row rereading as a new arm. Index-only table rereading regressed correct values in the initial smoke; scalar rereading has its own saved comparison. Agreement is not independent proof.
+5. Before enterprise use, complete the human correction workflow, retention/access controls, runtime and host security review, representative load tests, and version-specific distribution review. The batch spike is not a production service contract.

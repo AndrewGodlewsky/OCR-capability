@@ -40,6 +40,12 @@ The owner requested polished architectural diagrams and HTML slides explaining t
 
 The owner requires sensitive documents to remain on the local computer. Enforce no new outbound network connections in the supported Docker runtime, audit the invoked application/library paths and test synthetic extraction under packet/native-call monitoring. Separate setup downloads and explicit local result delivery from runtime egress. Never claim that an application audit proves the entire host, browser, every native dependency or future inputs cannot leak. The [privacy report](docs/security/privacy-audit.md) is the evidence and boundary record.
 
+## Third experiment: field confidence
+
+The owner approved a new independent spike to test stronger visual extraction, a local correctness classifier and bounded rereading under the same benchmark standards. The goal is to recover more requested facts while making uncertainty useful to the consuming developer. Measure extraction, confidence-based filtering and actual corrections separately. A high score must not conceal absent fields, missing rows or an incomplete packet.
+
+The [field-confidence runbook](spikes/field-confidence/README.md) describes the local NuExtract3 GPU/CPU batch path. Its fictional training/calibration/test groups demonstrate the method; only a representative supplier holdout could establish reliable production probabilities. Preserve the existing spikes and frozen public truth. Record unavailable calibration, failures and regressions as findings rather than weakening the criteria to manufacture a favorable comparison.
+
 ## Next-spike research
 
 The owner requested deep research into alternative GitHub repositories and methods, followed by a plan. The [recommendation](docs/next-spike.md) compares layout-preserving parsers plus semantic extraction against direct-image extraction, retaining CPU operation, dynamic caller fields, evidence and containment. This research delivery does not implement the proposed stack or establish new accuracy results. The linked design and task plan define the next bounded experiment and its decision gates.

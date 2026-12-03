@@ -1,0 +1,129 @@
+{
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "packages": [
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "license": "MIT"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "license": "MIT-0"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "license": "MIT"
+    },
+    {
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.0",
+      "license": "Apache-2.0 OR BSD-3-Clause"
+    },
+    {
+      "name": "joblib",
+      "version": "1.6.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "license": "MIT"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "license": "MIT"
+    },
+    {
+      "name": "narwhals",
+      "version": "2.30.0",
+      "license": "MIT"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+    },
+    {
+      "name": "pdfminer.six",
+      "version": "20260107",
+      "license": "MIT"
+    },
+    {
+      "name": "pdfplumber",
+      "version": "0.11.11",
+      "license": "unspecified"
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "license": "MIT-CMU"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.15.2",
+      "license": "BSD-3-Clause, Apache-2.0, dependency licenses"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "license": "MIT"
+    },
+    {
+      "name": "reportlab",
+      "version": "5.1.3",
+      "license": "BSD license (see license.txt for details), Copyright (c) 2000-2025, ReportLab Inc."
+    },
+    {
+      "name": "rfc3339-validator",
+      "version": "0.1.4",
+      "license": "MIT license"
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "license": "MIT"
+    },
+    {
+      "name": "scikit-learn",
+      "version": "1.9.1",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "license": "MIT"
+    },
+    {
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license": "PSF-2.0"
+    }
+  ],
+  "engine": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d  /engine/LICENSE\n50d4a34a830369ceee004f78b3dc07f2c8b4173f95ee3f24268502cdeda56a5e  /engine/libggml-base.so\n50d4a34a830369ceee004f78b3dc07f2c8b4173f95ee3f24268502cdeda56a5e  /engine/libggml-base.so.1\n50d4a34a830369ceee004f78b3dc07f2c8b4173f95ee3f24268502cdeda56a5e  /engine/libggml-base.so.1.1.1\nc5a7aee48cecb13e163b6346ea627e3291898f35a9a43b36828df3898257aee1  /engine/libggml-cpu.so\nc5a7aee48cecb13e163b6346ea627e3291898f35a9a43b36828df3898257aee1  /engine/libggml-cpu.so.1\nc5a7aee48cecb13e163b6346ea627e3291898f35a9a43b36828df3898257aee1  /engine/libggml-cpu.so.1.1.1\n8d8ae2f69d6df1377cd14dd935d7568b72382fa080e79e77443c7569fe1b04a8  /engine/libggml-cuda.so\n8d8ae2f69d6df1377cd14dd935d7568b72382fa080e79e77443c7569fe1b04a8  /engine/libggml-cuda.so.1\n8d8ae2f69d6df1377cd14dd935d7568b72382fa080e79e77443c7569fe1b04a8  /engine/libggml-cuda.so.1.1.1\n1c4224a7b16175e17daad67537fee92483e1db9ff8696e5ebfaff59570fff870  /engine/libggml.so\n1c4224a7b16175e17daad67537fee92483e1db9ff8696e5ebfaff59570fff870  /engine/libggml.so.1\n1c4224a7b16175e17daad67537fee92483e1db9ff8696e5ebfaff59570fff870  /engine/libggml.so.1.1.1\nfe65020ce09a2e4c1a1d4c82ccf0a4a33efc5a8a8d2d1215e59f5bd337527159  /engine/libllama-common.so\nfe65020ce09a2e4c1a1d4c82ccf0a4a33efc5a8a8d2d1215e59f5bd337527159  /engine/libllama-common.so.1\nfe65020ce09a2e4c1a1d4c82ccf0a4a33efc5a8a8d2d1215e59f5bd337527159  /engine/libllama-common.so.1.1.0\n975a70e6ccd978baaffe2f6e2eec4b46f004461adcc212bbeda1358f5c2691e2  /engine/libllama-server-impl.so\n235b6b638df509a305838ef0a4019fd1befd14abcdfe43e92b47c0fcbe634ef6  /engine/libllama.so\n235b6b638df509a305838ef0a4019fd1befd14abcdfe43e92b47c0fcbe634ef6  /engine/libllama.so.1\n235b6b638df509a305838ef0a4019fd1befd14abcdfe43e92b47c0fcbe634ef6  /engine/libllama.so.1.1.0\nd1a570d1e90176fa849af8c17a2e76be53d2e76ca7ab05a3504ec74dc92b8685  /engine/libmtmd.so\nd1a570d1e90176fa849af8c17a2e76be53d2e76ca7ab05a3504ec74dc92b8685  /engine/libmtmd.so.1\nd1a570d1e90176fa849af8c17a2e76be53d2e76ca7ab05a3504ec74dc92b8685  /engine/libmtmd.so.1.1.0\n262187f159cb529052bf6b96d1f32e22c468bb4a4dedfa18b496b3c08e5389e8  /engine/llama-server\n",
+  "debian_packages": "adduser\t3.137ubuntu1\napt\t2.7.14build2\nbase-files\t13ubuntu10.1\nbase-passwd\t3.6.3build1\nbash\t5.2.21-2ubuntu4\nbsdutils\t1:2.39.3-9ubuntu6.2\nca-certificates\t20261130ubuntu0.24.04.1\ncoreutils\t9.4-3ubuntu6\ncuda-compat-12-8\t570.124.06-0ubuntu1\ncuda-cudart-12-8\t12.8.90-1\ncuda-libraries-12-8\t12.8.1-1\ncuda-nvrtc-12-8\t12.8.93-1\ncuda-nvtx-12-8\t12.8.90-1\ncuda-opencl-12-8\t12.8.90-1\ncuda-toolkit-12-8-config-common\t12.8.90-1\ncuda-toolkit-12-config-common\t12.8.90-1\ncuda-toolkit-config-common\t12.8.90-1\ndash\t0.5.12-6ubuntu5\ndebconf\t1.5.86ubuntu1\ndebianutils\t5.17build1\ndiffutils\t1:3.10-1build1\ndirmngr\t2.4.4-2ubuntu17\ndpkg\t1.22.6ubuntu6.1\ne2fsprogs\t1.47.0-2.4~exp1ubuntu4.1\nfindutils\t4.9.0-5build1\nfontconfig\t2.15.0-1.1ubuntu2\nfontconfig-config\t2.15.0-1.1ubuntu2\nfonts-dejavu-core\t2.37-8\nfonts-dejavu-mono\t2.37-8\ngcc-14-base:amd64\t14.2.0-4ubuntu2~24.04.1\ngnupg\t2.4.4-2ubuntu17\ngnupg-utils\t2.4.4-2ubuntu17\ngnupg2\t2.4.4-2ubuntu17\ngpg\t2.4.4-2ubuntu17\ngpg-agent\t2.4.4-2ubuntu17\ngpgconf\t2.4.4-2ubuntu17\ngpgsm\t2.4.4-2ubuntu17\ngpgv\t2.4.4-2ubuntu17\ngrep\t3.11-4build1\ngzip\t1.12-1ubuntu3\nhostname\t3.23+nmu2ubuntu2\ninit-system-helpers\t1.66ubuntu1\nkeyboxd\t2.4.4-2ubuntu17\nlibacl1:amd64\t2.3.2-1build1.1\nlibapt-pkg6.0t64:amd64\t2.7.14build2\nlibarchive13t64:amd64\t3.7.2-2ubuntu0.9\nlibassuan0:amd64\t2.5.6-1build1\nlibattr1:amd64\t1:2.5.2-1build1\nlibaudit-common\t1:3.1.2-2.1build1.1\nlibaudit1:amd64\t1:3.1.2-2.1build1.1\nlibblkid1:amd64\t2.39.3-9ubuntu6.2\nlibbrotli1:amd64\t1.1.0-2ubuntu0.1\nlibbsd0:amd64\t0.12.1-1build1.1\nlibbz2-1.0:amd64\t1.0.8-5.1build0.1\nlibc-bin\t2.39-0ubuntu8.3\nlibc6:amd64\t2.39-0ubuntu8.3\nlibcairo2:amd64\t1.18.0-3build1\nlibcap-ng0:amd64\t0.8.4-2build2\nlibcap2:amd64\t1:2.66-5ubuntu2\nlibcom-err2:amd64\t1.47.0-2.4~exp1ubuntu4.1\nlibcrypt1:amd64\t1:4.4.36-4build1\nlibcublas-12-8\t12.8.4.1-1\nlibcufft-12-8\t11.3.3.83-1\nlibcufile-12-8\t1.13.1.3-1\nlibcurand-12-8\t10.3.9.90-1\nlibcurl4t64:amd64\t8.5.0-2ubuntu10.16\nlibcusolver-12-8\t11.7.3.90-1\nlibcusparse-12-8\t12.5.8.93-1\nlibdatrie1:amd64\t0.2.13-3build1\nlibdb5.3t64:amd64\t5.3.28+dfsg2-7\nlibdebconfclient0:amd64\t0.271ubuntu3\nlibdeflate0:amd64\t1.19-1build1.1\nlibexpat1:amd64\t2.6.1-2ubuntu0.8\nlibext2fs2t64:amd64\t1.47.0-2.4~exp1ubuntu4.1\nlibffi8:amd64\t3.4.6-1build1\nlibfontconfig1:amd64\t2.15.0-1.1ubuntu2\nlibfreetype6:amd64\t2.13.2+dfsg-1ubuntu0.2\nlibfribidi0:amd64\t1.0.13-3build1\nlibgcc-s1:amd64\t14.2.0-4ubuntu2~24.04.1\nlibgcrypt20:amd64\t1.10.3-2build1\nlibgif7:amd64\t5.2.2-1ubuntu1.2\nlibglib2.0-0t64:amd64\t2.80.0-6ubuntu3.10\nlibgmp10:amd64\t2:6.3.0+dfsg-2ubuntu6\nlibgnutls30t64:amd64\t3.8.3-1.1ubuntu3.2\nlibgomp1:amd64\t14.2.0-4ubuntu2~24.04.1\nlibgpg-error0:amd64\t1.47-3build2\nlibgraphite2-3:amd64\t1.3.14-2ubuntu0.24.04.1\nlibgssapi-krb5-2:amd64\t1.20.1-6ubuntu2.12\nlibharfbuzz0b:amd64\t8.3.0-2build2\nlibhogweed6t64:amd64\t3.9.1-2.2build1.1\nlibicu74:amd64\t74.2-1ubuntu3.2\nlibidn2-0:amd64\t2.3.7-2build1\nlibjbig0:amd64\t2.1-6.1ubuntu2\nlibjpeg-turbo8:amd64\t2.1.5-2ubuntu2\nlibjpeg8:amd64\t8c-2ubuntu11\nlibk5crypto3:amd64\t1.20.1-6ubuntu2.12\nlibkeyutils1:amd64\t1.6.3-3build1\nlibkrb5-3:amd64\t1.20.1-6ubuntu2.12\nlibkrb5support0:amd64\t1.20.1-6ubuntu2.12\nlibksba8:amd64\t1.6.6-1build1\nlibldap2:amd64\t2.6.7+dfsg-1~exp1ubuntu8.2\nliblept5:amd64\t1.82.0-3build4\nliblerc4:amd64\t4.0.0+ds-4ubuntu2\nliblz4-1:amd64\t1.9.4-1build1.1\nliblzma5:amd64\t5.6.1+really5.4.5-1build0.1\nlibmd0:amd64\t1.1.0-2build1\nlibmount1:amd64\t2.39.3-9ubuntu6.2\nlibnccl2\t2.25.1-1+cuda12.8\nlibncursesw6:amd64\t6.4+20240113-1ubuntu2\nlibnettle8t64:amd64\t3.9.1-2.2build1.1\nlibnghttp2-14:amd64\t1.59.0-1ubuntu0.5\nlibnpp-12-8\t12.3.3.100-1\nlibnpth0t64:amd64\t1.6-3.1build1\nlibnvfatbin-12-8\t12.8.90-1\nlibnvjitlink-12-8\t12.8.93-1\nlibnvjpeg-12-8\t12.3.5.92-1\nlibopenjp2-7:amd64\t2.5.0-2ubuntu0.5\nlibp11-kit0:amd64\t0.25.3-4ubuntu2.1\nlibpam-modules:amd64\t1.5.3-5ubuntu5.1\nlibpam-modules-bin\t1.5.3-5ubuntu5.1\nlibpam-runtime\t1.5.3-5ubuntu5.1\nlibpam0g:amd64\t1.5.3-5ubuntu5.1\nlibpango-1.0-0:amd64\t1.52.1+ds-1build1\nlibpangocairo-1.0-0:amd64\t1.52.1+ds-1build1\nlibpangoft2-1.0-0:amd64\t1.52.1+ds-1build1\nlibpcre2-8-0:amd64\t10.42-4ubuntu2\nlibpixman-1-0:amd64\t0.42.2-1build1\nlibpng16-16t64:amd64\t1.6.43-5ubuntu0.7\nlibproc2-0:amd64\t2:4.0.4-4ubuntu3.2\nlibpsl5t64:amd64\t0.21.2-1.1build1\nlibpython3-stdlib:amd64\t3.12.3-0ubuntu2.1\nlibpython3.12-minimal:amd64\t3.12.3-1ubuntu0.18\nlibpython3.12-stdlib:amd64\t3.12.3-1ubuntu0.18\nlibreadline8t64:amd64\t8.2-4build1\nlibrtmp1:amd64\t2.4+20151223.gitfa8646d.1-2build7\nlibsasl2-2:amd64\t2.1.28+dfsg1-5ubuntu3.1\nlibsasl2-modules-db:amd64\t2.1.28+dfsg1-5ubuntu3.1\nlibseccomp2:amd64\t2.5.5-1ubuntu3.1\nlibselinux1:amd64\t3.5-2ubuntu2\nlibsemanage-common\t3.5-1build5\nlibsemanage2:amd64\t3.5-1build5\nlibsepol2:amd64\t3.5-2build1\nlibsharpyuv0:amd64\t1.3.2-0.4build3\nlibsmartcols1:amd64\t2.39.3-9ubuntu6.2\nlibsqlite3-0:amd64\t3.45.1-1ubuntu2.1\nlibss2:amd64\t1.47.0-2.4~exp1ubuntu4.1\nlibssh-4:amd64\t0.10.6-2ubuntu0.6\nlibssl3t64:amd64\t3.0.13-0ubuntu3.5\nlibstdc++6:amd64\t14.2.0-4ubuntu2~24.04.1\nlibsystemd0:amd64\t255.4-1ubuntu8.4\nlibtasn1-6:amd64\t4.19.0-3build1\nlibtesseract5:amd64\t5.3.4-1build5\nlibthai-data\t0.1.29-2build1\nlibthai0:amd64\t0.1.29-2build1\nlibtiff6:amd64\t4.5.1+git230720-4ubuntu2.6\nlibtinfo6:amd64\t6.4+20240113-1ubuntu2\nlibudev1:amd64\t255.4-1ubuntu8.4\nlibunistring5:amd64\t1.1-2build1\nlibunwind8:amd64\t1.6.2-3build1.1\nlibuuid1:amd64\t2.39.3-9ubuntu6.2\nlibwebp7:amd64\t1.3.2-0.4build3\nlibwebpmux3:amd64\t1.3.2-0.4build3\nlibx11-6:amd64\t2:1.8.7-1ubuntu0.1\nlibx11-data\t2:1.8.7-1ubuntu0.1\nlibxau6:amd64\t1:1.0.9-1build6\nlibxcb-render0:amd64\t1.15-1ubuntu2\nlibxcb-shm0:amd64\t1.15-1ubuntu2\nlibxcb1:amd64\t1.15-1ubuntu2\nlibxdmcp6:amd64\t1:1.1.3-0ubuntu6\nlibxext6:amd64\t2:1.3.4-1build2\nlibxml2:amd64\t2.9.14+dfsg-1.3ubuntu3.10\nlibxrender1:amd64\t1:0.9.10-1.1ubuntu0.1\nlibxxhash0:amd64\t0.8.2-2build1\nlibzstd1:amd64\t1.5.5+dfsg2-2build1.1\nlogin\t1:4.13+dfsg1-4ubuntu3.2\nlogsave\t1.47.0-2.4~exp1ubuntu4.1\nmawk\t1.3.4.20240123-1build1\nmedia-types\t10.1.0\nmount\t2.39.3-9ubuntu6.2\nncurses-base\t6.4+20240113-1ubuntu2\nncurses-bin\t6.4+20240113-1ubuntu2\nnetbase\t6.4\nopenssl\t3.0.13-0ubuntu3.5\npasswd\t1:4.13+dfsg1-4ubuntu3.2\nperl-base\t5.38.2-3.2build2\npinentry-curses\t1.2.1-3ubuntu5\nprocps\t2:4.0.4-4ubuntu3.2\npython3\t3.12.3-0ubuntu2.1\npython3-minimal\t3.12.3-0ubuntu2.1\npython3-pip-whl\t24.0+dfsg-1ubuntu1.3\npython3-setuptools-whl\t68.1.2-2ubuntu1.2\npython3-venv\t3.12.3-0ubuntu2.1\npython3.12\t3.12.3-1ubuntu0.18\npython3.12-minimal\t3.12.3-1ubuntu0.18\npython3.12-venv\t3.12.3-1ubuntu0.18\nreadline-common\t8.2-4build1\nsed\t4.9-2build1\nsensible-utils\t0.0.22\nstrace\t6.8-0ubuntu2\nsysvinit-utils\t3.08-6ubuntu3\ntar\t1.35+dfsg-3build1\ntesseract-ocr\t5.3.4-1build5\ntesseract-ocr-eng\t1:4.1.0-2\ntesseract-ocr-osd\t1:4.1.0-2\ntzdata\t2026f-0ubuntu0.24.04.1\nubuntu-keyring\t2023.11.28.1\nunminimize\t0.2.1\nutil-linux\t2.39.3-9ubuntu6.2\nzlib1g:amd64\t1:1.3.dfsg-3.1ubuntu2.1\n",
+  "ocr_assets": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff  /usr/share/tesseract-ocr/5/tessdata/osd.traineddata\n7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2  /usr/share/tesseract-ocr/5/tessdata/eng.traineddata\nc7845420925a23d88ed830a63957b8af85a66a8daf8d9fc90e843673b2ef1a59  /usr/share/tesseract-ocr/5/tessdata/pdf.ttf\n0ed753a05ea60766f4269d81873b6390e937ea2df1758de91c57db7e92429555  /usr/share/tesseract-ocr/5/tessdata/tessconfigs/msdemo\n01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b  /usr/share/tesseract-ocr/5/tessdata/tessconfigs/nobatch\n5acabb534cfd4fd8fe111c854955e1ffa9390619ef43775b1a5fbaf5283f68bb  /usr/share/tesseract-ocr/5/tessdata/tessconfigs/batch.nochop\n7ec19f77f8c76b4dfb33ec8b13e11d7685ae5c9cf6eca4e7333cce0513ddac56  /usr/share/tesseract-ocr/5/tessdata/tessconfigs/segdemo\nd91107c3a8c1c311b00c64aee56cbce4d48894c6e5762165f1ec7871c7b7bf4e  /usr/share/tesseract-ocr/5/tessdata/tessconfigs/batch\nd098cdf6ffe691ccc9dfa4490603f6ae33cdd313010cedfa50007ebde3ddd2d0  /usr/share/tesseract-ocr/5/tessdata/tessconfigs/matdemo\n9bcbdbe285fd3a024be563cb237751ceb3435d86610e231f08894023321af5d7  /usr/share/tesseract-ocr/5/tessdata/configs/txt\neb0279527b009a53432a9e1dde85bf42814901393546bc365bb61837f83355c9  /usr/share/tesseract-ocr/5/tessdata/configs/linebox\n8a93fad8251f61b5f17b8628203a0e068c71e0907cd63012ab22afb7b560fce3  /usr/share/tesseract-ocr/5/tessdata/configs/quiet\n54d56e81dfefe289b0d2e4c7bc9bbe662711f5b8255c128b73bcd66efb6bba1a  /usr/share/tesseract-ocr/5/tessdata/configs/pdf\n61255d1b7c9df76b673ff43d2d91cda7f4c3c2e7d7f0643a71b212739833017e  /usr/share/tesseract-ocr/5/tessdata/configs/lstmbox\n7d34fec99283142a3a22d157dc5cc8824b93ee923e576e6bfd1b026039c2e8f0  /usr/share/tesseract-ocr/5/tessdata/configs/kannada\n65e6583abc617a34d4091285181f2493d312c296a85629ac3c092d3b93b6e554  /usr/share/tesseract-ocr/5/tessdata/configs/bigram\na421355e3488bf3fdfc14a1bdcca08c6f6414ec92c53f0eea22317c868c1a623  /usr/share/tesseract-ocr/5/tessdata/configs/box.train\n9d1787cdce085ad36dc9d6ba6b2702ac262beaf06a0bb4a0b84355f6458261e5  /usr/share/tesseract-ocr/5/tessdata/configs/wordstrbox\ne757d95bb1e51444860ea10d7f2c8bb8a0c9c4ccc58a0e8c67e8dc2933a56e2e  /usr/share/tesseract-ocr/5/tessdata/configs/digits\n62d40d7a7d80315e10cdca2561d2ddf2981f53dfdbd567513b04d36f3add7f4e  /usr/share/tesseract-ocr/5/tessdata/configs/lstmdebug\n3e62cd37d2383abf0c6dfa5ba39fd1187fcff6856c4f4f27ea1554cb4c1874d2  /usr/share/tesseract-ocr/5/tessdata/configs/box.train.stderr\na8fe20a2bc9ff1e9e8ed06d56845336c978627b8e965600abd63f1f412c18ffe  /usr/share/tesseract-ocr/5/tessdata/configs/makebox\n28c774c157a2f48d835a1d58f5a35dd70106c136e176572ee43bbf46f3d65c92  /usr/share/tesseract-ocr/5/tessdata/configs/get.images\n1b02e7801de71f0757a26ba6d749e9182a0d9971929966bebb67f99db8733f40  /usr/share/tesseract-ocr/5/tessdata/configs/unlv\n23a038ff290c7471a1a8aa4b5d23e310b0bf49f718480dad6b619a7d06eca330  /usr/share/tesseract-ocr/5/tessdata/configs/alto\n59d079bb75d8b3d7c839a3564580cb559e362c93a9d70f234e421c0c3e767e04  /usr/share/tesseract-ocr/5/tessdata/configs/tsv\n2929bc0f1d2ba77f28cfc230f7b835b2b54038c0f9d2e8e4c5ada43803c999fd  /usr/share/tesseract-ocr/5/tessdata/configs/api_config\n717e534fd4330ed3f9bdb006f0465aa2633cca866786a8f8d469dbd4b01c10c2  /usr/share/tesseract-ocr/5/tessdata/configs/ambigs.train\nd6a7ec7c5143317a59fce2393054f6b7a8261824b934e7426fdd24febc929ad6  /usr/share/tesseract-ocr/5/tessdata/configs/hocr\n5eed5e41e5fbbf0862836c0e4cda7821f8e08441645858ec6821ab41d926e195  /usr/share/tesseract-ocr/5/tessdata/configs/logfile\n3d1f8e5ab4e41467fdd938dc4d266eea081b477f8d74ab6b198dd1d854b5301c  /usr/share/tesseract-ocr/5/tessdata/configs/lstm.train\n73ca35d7d71084fb88e2eb9a5c53ad91682754b3aecb918dece7591ec22a0b26  /usr/share/tesseract-ocr/5/tessdata/configs/rebox\nffb140aadd3e26d0d9b3b355d592b50cff8b2c3ce0394b4a6de4fabc1c0942c9  /usr/share/tesseract-ocr/5/tessdata/configs/strokewidth\n46303bf83668e446f4966d1ebf7418ad9f0c5e08836bc59d98cae3bbfc3aee9d  /usr/share/tesseract-ocr/5/tessdata/configs/inter\n",
+  "image": "sha256:81dff81fca1b971365b37de489821acb369d10e22c000880fa4924e3d85fe3db"
+}

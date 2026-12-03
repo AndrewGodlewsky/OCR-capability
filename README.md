@@ -4,6 +4,7 @@ A monorepo for independently built and tested PDF-to-JSON spikes. [Spike catalog
 
 - **[Baseline](spikes/baseline/README.md): implemented.** The existing local service and measured results described below.
 - **[Layout + semantic extraction](spikes/layout-semantic/README.md): full-schema batch implemented.** Local typed/nested fields and ordered line items, with [the frozen comparison](docs/spike2-comparison.md) tracked separately from pilot readiness.
+- **[Field confidence](spikes/field-confidence/README.md): independent NuExtract3 batch experiment.** Optional local GPU, independent source checks, a correctness-classifier experiment and bounded scalar rereading. Its CLI and comparison remain separate from the baseline demo below.
 
 Each implemented spike owns its dependency lock, source, tests and Dockerfile. CI discovers runnable spikes from their manifests. The root Docker command still launches the baseline.
 
@@ -11,7 +12,9 @@ Upload a PDF and a JSON Schema; get a JSON result with source evidence. Runs loc
 
 **This is a working spike, not an enterprise-ready product.** Native PDFs with explicit labels and regular tables can produce accepted payloads. Scanned/mixed documents produce review candidates because the experiment found high-scoring OCR mistakes. GLiNER2 is a separate local experiment; it does not silently override the baseline.
 
-**Completed comparison:** On the same 24 originals, the layout/semantic spike recovered 153/486 values versus baseline 77/486, but neither produced a fully correct document. The ten correlated variants improved from 20/199 to 47/199. [Full results and limitations](docs/spike2-comparison.md).
+**Newest completed experiment:** NuExtract3 proposes 471/486 correct original values (18/24 exact documents), while source checks retain 272/486. Scalar rereading regressed five values. Confidence fitting correctly remained unavailable because fictional training/calibration produced no errors. [Third-spike results](docs/spike3-comparison.md), [runbook](spikes/field-confidence/README.md), and [management slides](docs/presentation/confidence.html). This is a separate local batch CLI; the demo below still runs baseline.
+
+**Previous completed comparison:** On the same 24 originals, the layout/semantic spike recovered 153/486 values versus baseline 77/486, but neither produced a fully correct document. The ten correlated variants improved from 20/199 to 47/199. [Full results and limitations](docs/spike2-comparison.md).
 
 **Historical baseline benchmark:** 24 originals plus 10 controlled variants exposed major layout/table gaps. No original produced a complete correct candidate. See the [feasibility findings](docs/public-benchmark.md) and [management brief](docs/management-brief.md).
 

@@ -32,10 +32,12 @@ jobs:
         run: node --test scripts/test_ui.mjs scripts/test_presentation.mjs
       - name: Verify presentation sources reproduce the committed artifacts
         run: |
-          python docs/presentation/build.py
-          python docs/presentation/build_comparison.py
+          python -X utf8 docs/presentation/build.py
+          python -X utf8 docs/presentation/build_comparison.py
+          python scripts/field_confidence_report.py
+          python -X utf8 docs/presentation/build_confidence.py
           python scripts/layout_comparison_report.py docs/benchmarks/layout-semantic-v2.json docs/benchmarks/layout-semantic-v2-tables.md
-          git diff --exit-code -- docs/diagrams docs/presentation docs/benchmarks/layout-semantic-v2-tables.md
+          git diff --exit-code -- docs/diagrams docs/presentation docs/benchmarks/layout-semantic-v2-tables.md docs/benchmarks/field-confidence-v2-tables.md
   cpu-spike:
     needs: repository
     strategy:
